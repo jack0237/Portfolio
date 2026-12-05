@@ -1,9 +1,9 @@
 // Client de l'API du portfolio (https://api.jack0237.com, Fastify + PostgreSQL), remplace Firebase.
 //
 // Deux usages :
-// - Lectures publiques côté serveur (Server Components, sitemap) : fetch ISR, revalidate 300 s et tags
-//   identiques au contrat de revalidation de l'API (`blogs`, `blog-<id>`, `projects`, `experiences`,
-//   `skills`, `certifications`). Une écriture dans l'API appelle /api/revalidate avec ces tags.
+// - Lectures publiques côté serveur (Server Components, sitemap) : seuls les articles (`blogs`) sont lus,
+//   en fetch ISR, revalidate 300 s, tags `blogs` et `blog-<id>`. Une écriture dans l'API appelle
+//   /api/revalidate avec les tags de sa collection.
 //   API injoignable ou en erreur : liste vide (jamais d'échec de build, jamais de contenu inventé).
 // - Admin (navigateur) : `adminFetch` envoie le cookie de session de api.jack0237.com
 //   (`credentials: "include"`) et remonte les erreurs de l'API sous forme d'`ApiError`.
@@ -16,6 +16,7 @@ export const REVALIDATE_SECONDS = 300;
 /** Au-delà, une lecture est abandonnée : l'API down ne doit pas bloquer le build ni une page. */
 const READ_TIMEOUT_MS = 8000;
 
+// projects, experiences, skills, certifications : collections conservées par l'API, plus lues par le site (lots 2 et 3).
 export const COLLECTIONS = ["blogs", "projects", "experiences", "skills", "certifications"] as const;
 export type CollectionName = (typeof COLLECTIONS)[number];
 
@@ -38,25 +39,6 @@ export type BlogPost = Meta & {
   publishedAt?: string;
   /** Horodatage de publication (ms), dérivé de `publishedAt`, sinon d'un identifiant `Date.now()`. */
   timestamp?: number;
-};
-
-export type Experience = Meta & {
-  title: string;
-  company?: string;
-  date?: string;
-  description?: string;
-  sortOrder?: number;
-};
-
-export type Skill = Meta & { label: string; level?: number; sortOrder?: number };
-
-export type Certification = Meta & {
-  title: string;
-  issuer?: string;
-  date?: string;
-  status?: "completed" | "ongoing";
-  link?: string;
-  sortOrder?: number;
 };
 
 type ListResponse<T> = { items?: T[]; total?: number };
@@ -140,10 +122,6 @@ export async function getBlogPost(id: string): Promise<BlogPost | null> {
   if (!res.ok) throw new Error(`[api] article ${id} : HTTP ${res.status}`);
   return toPost((await res.json()) as Partial<BlogPost>);
 }
-
-export const getExperiences = () => readList<Experience>("experiences");
-export const getSkills = () => readList<Skill>("skills");
-export const getCertifications = () => readList<Certification>("certifications");
 
 /** Date ISO 8601 de publication (JSON-LD, sitemap, Open Graph). */
 export function postDateISO(post: BlogPost): string | undefined {

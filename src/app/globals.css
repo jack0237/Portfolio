@@ -97,6 +97,10 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
 
 /* Surfaces de la charte : bande jaune (haut de chaque page, appel final) et section encre (une par page) */
 .band { background: var(--color-brand); color: var(--color-text); }
+/* Bande de page (DESIGN 8, règle commune) : H1 de page + une phrase (+ bouton éventuel) sous l'en-tête */
+.page-band { padding-block: var(--page-band-pad-top) var(--page-band-pad-bottom); }
+.page-band__intro { margin-top: var(--space-4); max-width: var(--measure-lead); }
+.page-band__actions { margin-top: var(--space-7); }
 .section--ink,
 .site-footer {
   background: var(--color-ink);
@@ -332,7 +336,8 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
   /* La colonne Profils prend la largeur de l'adresse e-mail quand elle tient (60 % au plus) */
   grid-template-columns: minmax(0, 1fr) fit-content(60%);
 }
-.site-footer__id { grid-column: 1 / -1; }
+.site-footer__id,
+.site-footer__cv { grid-column: 1 / -1; } /* sous 960 px, CV sur toute la largeur (sinon coupé à 320 px) */
 .site-footer__role { margin-top: var(--space-2); }
 .site-footer__title { font-weight: var(--weight-strong); color: var(--color-text-on-ink); margin-bottom: var(--space-1); }
 /* Cible de 44 px obtenue par le rembourrage : un lien sur deux lignes garde sa première ligne
@@ -361,7 +366,8 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
 
 @media (min-width: 960px) {
   .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-  .site-footer__id { grid-column: auto; }
+  .site-footer__id,
+  .site-footer__cv { grid-column: auto; }
 }
 
 /* ---------- 404 (restylée au lot 5, ici seulement adaptée aux tokens) ---------- */

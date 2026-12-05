@@ -1,0 +1,54 @@
+/* Page CV (DESIGN.md 8). Réutilise la bande de page (globals.css), les lignes à filets, les puces et
+   les listes de définitions de home.css ; ce fichier n'ajoute que la colonne de 680 px et les entrées. */
+
+.cv { padding-block: var(--section-pad); }
+.cv > * { max-width: var(--measure-read); }
+.cv__section + .cv__section { margin-top: var(--automations-gap); }
+.cv__title { margin-bottom: var(--space-7); }
+
+/* Entrée d'expérience ou de formation : intitulé (Mona 600) et organisme à gauche, dates grises à droite
+   au bureau, sous l'organisme en mobile */
+.cv-entry { gap: var(--space-4); }
+.cv-entry__head { display: grid; gap: var(--space-1); }
+.cv-entry__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-post);
+  line-height: var(--leading-job);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+}
+.cv-entry__dates { font-variant-numeric: tabular-nums; }
+.cv-entry__stack-label { font-weight: var(--weight-strong); }
+.cv-entry__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target-min);
+}
+
+/* Produits et automatisations : une ligne par produit, texte et stack, dates à droite au bureau */
+.cv-products { display: grid; gap: var(--space-5); }
+.cv-products__item { display: grid; gap: var(--space-1); }
+.cv-products__text { display: grid; gap: var(--space-2); }
+
+/* Compétences : libellé en encre sur papier (la Stack de l'Accueil le met en jaune sur encre) */
+.cv-skills__label { font-size: var(--text-body); }
+
+/* Lien GitHub, à la place du calendrier de contributions */
+.cv__github { margin-top: var(--space-9); }
+.cv__github a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+@media (min-width: 960px) {
+  .cv-entry__head,
+  .cv-products__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-1) var(--gutter);
+  }
+  .cv-products__text { grid-row: 1; grid-column: 1; }
+  .cv-products__item > .cv-entry__dates { grid-row: 1; grid-column: 2; }
+}

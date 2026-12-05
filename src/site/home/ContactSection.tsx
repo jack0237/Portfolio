@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/i18n/dictionaries";
-import { CONTACT_EMAIL, CONTACT_MAILTO, CV_PATH, SOCIALS } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIALS, cvPath } from "@/lib/site";
 import { ExternalLink } from "@/site/components/ExternalLink";
 import { Icon } from "@/site/components/Icon";
 
@@ -18,7 +18,7 @@ export function ContactSection({ dict, id }: { dict: Dictionary; id: string }) {
           <a className="btn btn--primary" href={CONTACT_MAILTO}>
             {c.cta}
           </a>
-          <a className="btn" href={CV_PATH} download>
+          <a className="btn" href={cvPath(dict.locale)} download>
             {c.cv}
             <span className="sr-only">{c.cvSuffix}</span>
             <Icon name="arrowDown" className="ext" />

@@ -95,45 +95,6 @@
   margin: 0;
 }
 
-/* Tabs */
-.admin-tabs {
-  display: flex;
-  gap: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 1rem;
-}
-
-.admin-tab {
-  background: transparent;
-  border: none;
-  color: var(--on-surface-variant);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem;
-  padding: 0.5rem 1rem;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.admin-tab:hover {
-  color: var(--on-surface);
-}
-
-.admin-tab.active {
-  color: var(--primary-container);
-  font-weight: 700;
-}
-
-.admin-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1rem;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--primary-container);
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
-}
-
 /* Content Container */
 .admin-content-card {
   background: var(--glass-bg);
@@ -157,22 +118,6 @@
   color: var(--on-surface);
   font-weight: 600;
   margin: 0;
-}
-
-.admin-table {
-  background: transparent !important;
-  color: var(--on-surface) !important;
-}
-
-.admin-table th {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-family: monospace;
-  color: var(--primary-container);
-}
-
-.admin-table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  vertical-align: middle;
 }
 
 /* Messages de l'admin (succès / erreur des appels à l'API). */

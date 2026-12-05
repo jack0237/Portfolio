@@ -3,8 +3,8 @@ import {
   BUILD_DATE_ISO,
   CONTACT_EMAIL,
   CONTACT_MAILTO,
-  CV_PATH,
   SOCIALS,
+  cvPath,
   homePath,
   localePath,
   type Locale,
@@ -79,9 +79,9 @@ export function Footer({
               </li>
             </ul>
           </div>
-          <div>
+          <div className="site-footer__cv">
             <p className="site-footer__title">{f.cvTitle}</p>
-            <a href={CV_PATH} download>
+            <a href={cvPath(locale)} download>
               {f.cv}
             </a>
           </div>

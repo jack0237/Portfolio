@@ -1,5 +1,6 @@
 // Textes publics FR / EN. Accueil repris de docs/CONTENT.md (refonte 2, validé le 2026-12-05 :
-// phrase de valeur V3, Flux gardé, aucune mention de gratuité).
+// phrase de valeur V3, Flux gardé, aucune mention de gratuité) ; Projets (CONTENT 6) et CV (CONTENT 7)
+// sont gérés ici, plus dans l'API.
 // Règles : aucun tiret cadratin, aucune donnée inventée, casse normale (aucune capitale forcée en CSS).
 // Espaces insécables (U+00A0) avant « ? », « : » et « ! » dans les textes français.
 import { KIBLEO_URL, type Locale } from "@/lib/site";
@@ -43,6 +44,26 @@ export type OtherProject = {
 
 export type Service = { title: string; text: string; stack: string };
 export type StackGroup = { label: string; tools: string };
+
+/** Poste du CV (CONTENT.md 7.3) : intitulé, entreprise, dates, puces, stack. */
+export type CvJob = {
+  kind: "job";
+  id: string;
+  title: string;
+  org: string;
+  dates: string;
+  bullets: string[];
+  stack: string;
+};
+/** Rubrique « Produits et automatisations » du CV (CONTENT.md 7.3), séparée de l'emploi. */
+export type CvProducts = {
+  kind: "products";
+  id: string;
+  title: string;
+  items: { id: string; text: string; stack: string; dates?: string }[];
+};
+/** Ligne de formation du CV (CONTENT.md 7.4) : diplôme, école, dates, sans puces. */
+export type CvEducation = { id: string; title: string; org: string; dates: string };
 
 const fr = {
   locale: "fr" as Locale,
@@ -330,6 +351,115 @@ const fr = {
       ] as OtherProject[],
     },
   },
+  resume: {
+    meta: {
+      title: "CV de Wilfried NGUEGUIM, développeur full-stack",
+      description:
+        "CV de Wilfried NGUEGUIM (Jack0237), développeur full-stack : expérience, formation et compétences en React, Node.js, React Native et n8n.",
+      ogDescription: "Parcours, formation et compétences de Wilfried NGUEGUIM, dev full-stack. CV en PDF.",
+    },
+    title: "CV",
+    intro:
+      "Développeur full-stack et automatisation : mon parcours, ma formation et mes compétences, avec le CV à télécharger.",
+    download: "Télécharger mon CV (PDF)",
+    /** Complément lu après le texte visible (nom accessible : « Télécharger mon CV (PDF), en français »). */
+    downloadSuffix: ", en français",
+    stackLabel: "Stack :",
+    experience: {
+      title: "Expérience",
+      items: [
+        {
+          kind: "job",
+          id: "edgd",
+          title: "Développeur IT automatisation, alternance",
+          org: "EDGD Conseil",
+          dates: "Depuis juillet 2025",
+          bullets: [
+            "Automatisation de processus avec n8n et Monday.",
+            "Développement d'applications avec NestJS, React, Next.js, PostgreSQL et MySQL.",
+            "Mise en production de ComparFacture, un comparateur de factures fournisseurs avec extraction par IA (Gemini), conteneurisé avec Docker et déployé par GitHub Actions.",
+          ],
+          stack: "NestJS, React, Next.js, PostgreSQL, MySQL, Docker, GitHub, n8n, Monday",
+        },
+        {
+          kind: "products",
+          id: "produits",
+          title: "Produits et automatisations",
+          items: [
+            {
+              id: "relanceo",
+              text: "Relanceo, SaaS de suivi de factures et de relance des impayés pour TPE et indépendants, en ligne sur relanceo.cloud. Conception, développement et déploiement.",
+              stack: "React, TypeScript, Node.js, Fastify, PostgreSQL, Docker",
+              dates: "Depuis septembre 2026",
+            },
+            {
+              id: "n8n",
+              text: "Automatisations n8n et IA pour mes propres outils : publication de blog, recaps manga en vidéo, pipeline éditorial.",
+              stack: "n8n, Gemini, Telegram, FFmpeg, Python",
+            },
+          ],
+        },
+        {
+          kind: "job",
+          id: "sklf-mobile",
+          title: "Développeur d'application mobile, stage",
+          org: "SKLF Group",
+          dates: "Avril 2024 à juillet 2024",
+          bullets: [
+            "Conception et développement d'une application mobile de covoiturage avec React Native.",
+            "Intégration de services via une API REST entre l'application et le serveur.",
+            "Animation de formations à la création et à la gestion de sites WordPress.",
+          ],
+          stack: "React Native, API REST, WordPress, Git, GitHub, Postman, Figma",
+        },
+        {
+          kind: "job",
+          id: "sklf-web",
+          title: "Développeur web, stage",
+          org: "SKLF Group",
+          dates: "Juillet 2023 à septembre 2023",
+          bullets: [
+            "Conception et développement d'une application web de préparation aux concours.",
+            "Rédaction des spécifications fonctionnelles et techniques.",
+            "Développement, avec l'équipe, du back end d'un micro-service de gestion des cours.",
+          ],
+          stack: "Angular, Spring Boot, MySQL, Git, GitHub, Figma",
+        },
+      ] as (CvJob | CvProducts)[],
+      projectsLink: "Voir tous les projets",
+    },
+    education: {
+      title: "Formation",
+      items: [
+        {
+          id: "sup-de-vinci",
+          title: "Master Développement Full stack",
+          org: "Sup de Vinci, Nantes (alternance)",
+          dates: "Depuis septembre 2025",
+        },
+        {
+          id: "saint-jean",
+          title: "Licence en informatique",
+          org: "Institut Universitaire Saint Jean, Yaoundé (Cameroun)",
+          dates: "Septembre 2021 à juillet 2024",
+        },
+      ] as CvEducation[],
+    },
+    skills: {
+      title: "Compétences",
+      groups: [
+        { label: "Langages", tools: "TypeScript, JavaScript, Python" },
+        { label: "Front", tools: "React, Next.js" },
+        { label: "Mobile", tools: "React Native, Expo" },
+        { label: "Back", tools: "Node.js, NestJS, Fastify, API REST" },
+        { label: "Bases de données", tools: "PostgreSQL, MySQL" },
+        { label: "Automatisation / IA", tools: "n8n, Monday, API Gemini, API Claude" },
+        { label: "Infra et outils", tools: "Docker, Traefik, Git, GitHub, GitHub Actions, CI/CD" },
+        { label: "Langues", tools: "Français et anglais : langues maternelles" },
+      ] as StackGroup[],
+    },
+    github: "Mon activité sur GitHub",
+  },
   notFound: {
     title: "Page introuvable",
     text: "Cette page n'existe pas, ou plus.",
@@ -369,7 +499,7 @@ const en: Dictionary = {
     pages: "Pages",
     profiles: "Profiles",
     cvTitle: "Resume",
-    cv: "Download my resume (PDF, in French)",
+    cv: "Download my resume (PDF)",
     updated: "Updated:",
   },
   home: {
@@ -489,8 +619,8 @@ const en: Dictionary = {
       title: "Let's talk",
       text: "Hiring, or have a project to start? Write to me: it helps to include the context, what you expect and the deadline if there is one.",
       cta: "Write to me",
-      cv: "Download my resume (in French)",
-      cvSuffix: ", PDF",
+      cv: "Download my resume",
+      cvSuffix: " (PDF)",
       profilesLabel: "Profiles and email",
     },
   },
@@ -621,6 +751,113 @@ const en: Dictionary = {
         },
       ],
     },
+  },
+  resume: {
+    meta: {
+      title: "Wilfried NGUEGUIM resume, full-stack developer",
+      description:
+        "Resume of Wilfried NGUEGUIM (Jack0237), full-stack developer: experience, education and skills in React, Node.js, React Native and n8n.",
+      ogDescription: "Experience, education and skills of Wilfried NGUEGUIM, full-stack developer. Resume as a PDF.",
+    },
+    title: "Resume",
+    intro: "Full-stack and automation developer: my experience, education and skills, with the resume to download.",
+    download: "Download my resume (PDF)",
+    downloadSuffix: ", in English",
+    stackLabel: "Stack:",
+    experience: {
+      title: "Experience",
+      items: [
+        {
+          kind: "job",
+          id: "edgd",
+          title: "IT automation developer, work-study",
+          org: "EDGD Conseil",
+          dates: "Since July 2025",
+          bullets: [
+            "Process automation with n8n and Monday.",
+            "Application development with NestJS, React, Next.js, PostgreSQL and MySQL.",
+            "Took ComparFacture live, a supplier-invoice comparison tool with AI extraction (Gemini), containerised with Docker and deployed through GitHub Actions.",
+          ],
+          stack: "NestJS, React, Next.js, PostgreSQL, MySQL, Docker, GitHub, n8n, Monday",
+        },
+        {
+          kind: "products",
+          id: "produits",
+          title: "Products and automations",
+          items: [
+            {
+              id: "relanceo",
+              text: "Relanceo, an invoice-tracking and late-payment reminder SaaS for small businesses and freelancers, live at relanceo.cloud. Design, development and deployment.",
+              stack: "React, TypeScript, Node.js, Fastify, PostgreSQL, Docker",
+              dates: "Since September 2026",
+            },
+            {
+              id: "n8n",
+              text: "n8n and AI automations for my own tools: blog publishing, manga recap videos, an editorial pipeline.",
+              stack: "n8n, Gemini, Telegram, FFmpeg, Python",
+            },
+          ],
+        },
+        {
+          kind: "job",
+          id: "sklf-mobile",
+          title: "Mobile app developer, internship",
+          org: "SKLF Group",
+          dates: "April 2024 to July 2024",
+          bullets: [
+            "Designed and built a carpooling mobile app with React Native.",
+            "Integrated services through a REST API between the app and the server.",
+            "Ran training sessions on building and managing WordPress websites.",
+          ],
+          stack: "React Native, REST API, WordPress, Git, GitHub, Postman, Figma",
+        },
+        {
+          kind: "job",
+          id: "sklf-web",
+          title: "Web developer, internship",
+          org: "SKLF Group",
+          dates: "July 2023 to September 2023",
+          bullets: [
+            "Designed and built a web app for exam preparation.",
+            "Wrote the functional and technical specifications.",
+            "Built, with the team, the back end of a course-management microservice.",
+          ],
+          stack: "Angular, Spring Boot, MySQL, Git, GitHub, Figma",
+        },
+      ],
+      projectsLink: "See all projects",
+    },
+    education: {
+      title: "Education",
+      items: [
+        {
+          id: "sup-de-vinci",
+          title: "Master's in Full-stack Development",
+          org: "Sup de Vinci, Nantes (work-study)",
+          dates: "Since September 2025",
+        },
+        {
+          id: "saint-jean",
+          title: "Bachelor's in Computer Science",
+          org: "Institut Universitaire Saint Jean, Yaoundé (Cameroon)",
+          dates: "September 2021 to July 2024",
+        },
+      ],
+    },
+    skills: {
+      title: "Skills",
+      groups: [
+        { label: "Languages", tools: "TypeScript, JavaScript, Python" },
+        { label: "Front end", tools: "React, Next.js" },
+        { label: "Mobile", tools: "React Native, Expo" },
+        { label: "Back end", tools: "Node.js, NestJS, Fastify, REST API" },
+        { label: "Databases", tools: "PostgreSQL, MySQL" },
+        { label: "Automation / AI", tools: "n8n, Monday, Gemini API, Claude API" },
+        { label: "Infra and tools", tools: "Docker, Traefik, Git, GitHub, GitHub Actions, CI/CD" },
+        { label: "Spoken languages", tools: "French and English: native" },
+      ],
+    },
+    github: "My activity on GitHub",
   },
   notFound: {
     title: "Page not found",

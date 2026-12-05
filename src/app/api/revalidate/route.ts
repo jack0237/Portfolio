@@ -16,6 +16,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// projects, experiences, skills, certifications : collections conservées par l'API, plus lues par le site (lots 2 et 3).
 const COLLECTIONS = new Set(["blogs", "projects", "experiences", "skills", "certifications"]);
 const ACTIONS = new Set(["create", "update", "delete"]);
 const TAG_RE = /^[A-Za-z0-9_-]{1,160}$/;

@@ -1,10 +1,8 @@
-/* Page Projets (DESIGN.md 8). Réutilise la carte Relanceo, les lignes à filets, les pastilles et la
-   capture de home.css ; ce fichier n'ajoute que la bande de page et l'ordre des sections. */
+/* Page Projets (DESIGN.md 8). Réutilise la bande de page (globals.css), la carte Relanceo, les lignes
+   à filets, les pastilles et la capture de home.css ; ce fichier n'ajoute que l'ordre des sections. */
 
-/* Bande jaune de page (en-tête + H1 + intro) ; ici prolongée de --overlap pour la carte Relanceo */
-.page-band { padding-block: var(--page-band-pad-top) var(--page-band-pad-bottom); }
+/* Bande de page prolongée de --overlap pour la carte Relanceo */
 .page-band--overlap { padding-bottom: calc(var(--page-band-pad-bottom) + var(--overlap)); }
-.page-band__intro { margin-top: var(--space-4); max-width: var(--measure-lead); }
 
 .projects-page { padding-bottom: var(--section-pad); }
 .projects-page__section { margin-top: var(--automations-gap); }

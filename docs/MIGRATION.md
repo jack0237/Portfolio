@@ -116,6 +116,14 @@ Firebase est abandonné (le projet exige la facturation, toutes les lectures éc
 - [x] Firebase retiré : `src/utils/firebase.js`, `src/utils/storage.js`, `src/lib/firestore.ts`, relais `REACT_APP_FIREBASE_*` de `next.config.ts`, bloc `images.remotePatterns` (next/image n'est pas utilisé), dépendance `firebase` désinstallée. Plus aucun import Firebase dans `src/`. Restent à la racine, non utilisés par le site : `firebase.json`, `firestore.rules`, `storage.rules`, `deploy_log.txt` (à supprimer quand le projet Firebase sera fermé).
 - [x] Vérifié : `npm run build` OK avec l'API réelle (vide) et avec `NEXT_PUBLIC_API_URL` injoignable (toutes les pages en état vide, ISR 5 min conservé). `next start` : `/`, `/en`, `/blog`, `/en/blog`, `/projects`, `/en/projects`, `/resume`, `/en/resume`, `/admin`, `/sitemap.xml` en 200, `/blog/<inconnu>` en 404 ; `/api/revalidate` 401 sans secret ou mauvais secret, 200 avec le secret de test, 400 pour un corps invalide. Aucune erreur console. Admin servi sous `localhost:3000` : `GET /v1/auth/me` = 401, formulaire affiché. Aucune écriture faite dans l'API réelle. Captures : `docs/screenshots/api-switch/`.
 
+## Refonte 2, lot 3 : page CV (branche `redesign/v2`, 2026-12-05)
+
+- [x] `/resume` et `/en/resume` sortis de `LegacyShell` : `src/site/resume/ResumePage.tsx` + `resume.css`, contenu dans `src/i18n/dictionaries.ts` (clé `resume`, CONTENT 7), métadonnées `resumeMetadata` (CONTENT 7.1). Plus de lecture API ni d'ISR sur cette page (collections `experiences`, `skills`, `certifications` vides, BRIEF lot 3).
+- [x] Supprimés : `src/components/Resume/`, `src/components/Certifications/`, getters `getExperiences`, `getSkills`, `getCertifications` et leurs types dans `src/lib/api.ts`, onglets Expériences, Compétences et Certifications de l'admin (avec la barre d'onglets, l'admin ne gère plus que les articles), dépendance `react-icons` (plus aucun import), poids du CV injecté au build (`NEXT_PUBLIC_CV_SIZE`, plus lu). Les tags `experiences`, `skills`, `certifications` restent acceptés par `/api/revalidate` (contrat de l'API).
+- [x] Redirection `/certifications` et `/en/certifications` vers `/resume` et `/en/resume`, sans ancre.
+- [x] Liens CV selon la langue de la page (`cvPath` de `src/lib/site.ts`) : FR `/CV-Wilfried-NGUEGUIM.pdf`, EN `/Resume-Wilfried-NGUEGUIM-EN.pdf`. **Le PDF anglais n'existe pas encore** (généré après validation de la page) : liens EN en 404 jusque-là. Le PDF FR actuel est périmé (BRIEF) et sera régénéré.
+- Restent sur `LegacyShell` : `/blog`, `/en/blog`, `/blog/[id]` (lot 4). Bootstrap reste pour l'admin.
+
 ### Variables Vercel
 
 | Variable | Environnements | Rôle |

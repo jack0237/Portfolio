@@ -95,3 +95,48 @@ Aucun.
 ## Verdict lot 2
 
 Prêt : 0 bloquant, 0 à corriger, 3 améliorations. Serveur du port 3145 arrêté, fichiers temporaires uniquement dans le répertoire de session, aucun commit.
+
+---
+
+# Lot 3 : CV (`/resume`, `/en/resume`)
+
+Audit QA du 2026-12-05, changements non commités de `redesign/v2`, build de production sur le port 3132 (arrêté ensuite). Spec : DESIGN §8, CONTENT §7. Écarts validés : pas de bio, section Formation, pas de Certifications. Connus et non comptés : PDF EN absent (`/Resume-Wilfried-NGUEGUIM-EN.pdf`), PDF FR ancien.
+
+## Scores Lighthouse mobile (3 passes par page)
+
+| Page | Perf (passes) | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/resume` | 100 / 99 / 99 | 100 | 100 | 100 | 0,9 s | 0 | 80 à 130 ms |
+| `/en/resume` | 100 / 100 / 99 | 100 | 100 | 100 | 0,9 s | 0 | 90 à 100 ms |
+
+## Vérifié (preuve)
+
+- **Rendus 1440, 960, 600, 390, 320 px, FR et EN** : `scrollWidth` = largeur de fenêtre partout, 0 élément qui dépasse, police mini 15 px, H1 56 px (>= 960) puis 40 px. Colonne de 680 px alignée avec l'en-tête ; bande jaune et pied de page encre identiques à Projets.
+- **axe-core** (WCAG 2 A/AA, 2.1 AA, 2.2 AA, bonnes pratiques) à 1440 et 390, FR et EN : 0 violation, 0 incomplete.
+- **Bouton de téléchargement** : texte visible « Télécharger mon CV (PDF) » + complément masqué « , en français » ; nom accessible « Télécharger mon CV (PDF), en français » (EN : « Download my resume (PDF), in English »), commence par le texte visible (WCAG 2.5.3), pas d'`aria-label`, 48 px de haut, attribut `download`.
+- **Clavier** (Tab réel, 1440 FR/EN et 390) : ordre logique (lien d'évitement, logo, navigation, FR/EN, bouton CV, « Voir tous les projets », GitHub, pied de page). `:focus-visible` plein 3 px : encre sur bande jaune et papier, jaune `rgb(255,212,59)` dans le pied de page encre. À 390 : FR/EN avant « Menu » ; le menu s'ouvre (`aria-expanded=true`), Tab parcourt Projets, CV, Blog, Contact puis sort du panneau ; Échap ferme et rend le focus au bouton Menu.
+- **Liens** : `/certifications` 308 vers `/resume`, `/en/certifications` 308 vers `/en/resume`. « Voir tous les projets » vers `/projects`, « See all projects » vers `/en/projects`. GitHub `https://github.com/jack0237`, `_blank`, nom « (nouvel onglet) ». Liens CV du pied de page et de l'Accueil : PDF FR sur `/` et `/resume`, PDF EN sur `/en` et `/en/resume`. Bascule FR/EN dans les deux sens correcte.
+- **Texte** : 0 tiret cadratin, 0 « À COMPLÉTER », 0 « Soumyajit » sur les deux pages.
+- **Non-régression** (axe à 1440 et 390, console sans erreur, 0 débordement) : `/`, `/en`, `/projects`, `/en/projects`, `/blog`, `/en/blog` : 0 violation. `.page-band` jaune (rembourrage bas 184 px bureau, 144 px mobile) intact sur Projets ; Blog reste en style hérité (lot 4), sans article pour le moment.
+
+## Non vérifié
+
+Lecteur d'écran réel, Safari, Firefox, `prefers-reduced-motion`, téléchargement effectif des PDF (EN absent).
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+- **Q3-01 Pied de page, lien CV coupé en pleine lettre à 320 et 360 px** (`src/site/components/Footer.tsx` et son CSS, `overflow-wrap: anywhere` sur le lien). À 320 px la colonne « CV » fait 80 px : « Télécharge / r mon CV / (PDF) », lien haut de 89 px (`docs/screenshots/v2/cv-fr-320.png`, bas de page) ; 96 px de large à 360. À 390 : 66 px, sans coupure de mot. Défaut présent sur toutes les pages. Cause : grille à 3 colonnes à 320 px. Rôle : `frontend-dev`. **Corrigé le 2026-12-05** : colonne CV (`.site-footer__cv`) sur toute la largeur sous 960 px ; lien sur une ligne à 320 px, rendu bureau inchangé (contrôle par capture).
+
+### Amélioration
+- **M-01 Colonne de 680 px à 1440 px** : moitié droite vide (conforme à DESIGN §8). À juger par `design-director`.
+- **M-02 Date de Relanceo** : « Depuis septembre 2026 » est à droite du paragraphe, la ligne Automatisations n'a pas de date (prévu). Rôle : `design-director`.
+- **M-03 Performance** : 99 à 100 en local, à confirmer en production.
+- **M-04 PDF** : générer le PDF EN et remplacer le PDF FR avant mise en ligne, sinon le bouton EN et les liens `/en` mènent à un 404. Rôle : orchestrateur.
+
+## Verdict lot 3
+
+Prêt sous réserve de Q3-01 (mineur) : 0 bloquant, 1 à corriger, 4 améliorations. Captures ajoutées : `docs/screenshots/v2/cv-fr-600.png`, `cv-fr-320.png`, `cv-en-600.png`, `cv-en-320.png`. Aucun commit.

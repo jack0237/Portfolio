@@ -47,6 +47,20 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
   - Mass Gain est en « test interne Google Play » ;
   - Flux est archivé.
 
+**Projets validé par l'utilisateur le 2026-12-05.**
+
+**Lot 3 CV, décisions du 2026-12-05** :
+- Les collections `experiences`, `skills` et `certifications` de l'API sont **vides**. Comme Projets, le contenu du CV est **géré dans le code** (textes FR/EN versionnés), plus lu dans l'API.
+- Le PDF actuel (`public/CV-Wilfried-NGUEGUIM.pdf`) est **périmé** : objectif « alternance rentrée 2025 », e-mail faux (`jasonnguegum@`), langues inversées, rien sur Relanceo ni n8n. Il sera **régénéré à partir du contenu validé de la page**, dans la charte, en **FR et en EN** (deux fichiers). Le téléphone reste uniquement dans le PDF, jamais sur la page.
+- Situation : **alternance en cours chez EDGD Conseil depuis juillet 2025** (nommable sur le CV ; Master Sup de Vinci Nantes depuis septembre 2025). Automatisation avec n8n et Monday ; dev en NestJS, React, Next.js, PostgreSQL, MySQL, Docker, GitHub. L'utilisateur **n'est plus en recherche d'alternance** : pas de bio sur la page.
+- Formation : CESI Toulouse retiré (diplôme non obtenu). Section « Formation » ajoutée entre Expérience et Compétences.
+- Compétences : **écosystème JS** uniquement (Java, Spring Boot, Angular retirés). Langues : français et anglais, toutes deux maternelles.
+- Rubrique « Produits et automatisations » (Relanceo depuis septembre 2026, n8n) séparée de l'emploi. PDF : `CV-Wilfried-NGUEGUIM.pdf` (FR) et `Resume-Wilfried-NGUEGUIM-EN.pdf` (EN).
+- **Textes du lot 3 (CONTENT §7) validés par l'utilisateur le 2026-12-05**, avec Python dans les compétences et ComparFacture nommé dans la puce EDGD.
+- **Page CV validée par l'utilisateur le 2026-12-05** (stack sous chaque poste, diplôme en h3 et école dessous, date de Relanceo avant le texte en mobile). Reste : régénérer les deux PDF.
+- **Aucune certification** : la section est masquée tant qu'il n'y en a pas ; `/certifications` redirige alors vers `/resume`.
+- Page EN traduite (`/en/resume`) + PDF anglais.
+
 **Données** : Firebase est abandonné depuis le 2026-09-27. Le site lit l'API auto-hébergée `https://api.jack0237.com` (repo `portfolio-api`, voir `docs/MIGRATION.md`). Les mentions de Firebase plus bas sont historiques.
 
 ## Objectifs

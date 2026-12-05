@@ -1,4 +1,4 @@
-/* Pages héritées (Projets, CV + Certifications, Blog, Article) portées telles quelles
+/* Pages héritées (Blog, Article) portées telles quelles
    en attendant leur refonte. Variables et utilitaires de l'ancien src/style.css / Bootstrap,
    limités à .legacy pour ne rien changer au socle (navbar, footer, accueil). */
 .legacy {
@@ -43,18 +43,9 @@
   padding-inline: 12px;
   position: relative;
 }
-.legacy-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; }
-@media (min-width: 768px) { .legacy-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 992px) { .legacy-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.legacy .d-flex { display: flex; }
-.legacy .justify-content-between { justify-content: space-between; }
-.legacy .align-items-center { align-items: center; }
-.legacy .mb-0 { margin-bottom: 0; }
-.legacy .mb-2 { margin-bottom: 0.5rem; }
 .legacy .mb-4 { margin-bottom: 1rem; }
 .legacy .mb-8 { margin-bottom: 2rem; }
-.legacy .mt-5 { margin-top: 3rem; }
 
 .legacy .page-transition { animation: legacyFadeInSlide 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
 @keyframes legacyFadeInSlide {

@@ -510,3 +510,143 @@ Note : l'erreur n'a de sens que si la liste vient d'une source distante ; la lis
 Relanceo : `30_Resources/Relanceo.md`, section 2.2. Automatisations : section 2.2, `10_Projects/Manga Recap Pipeline`, archive Flux, repo `ad-studio` (README, SPEC, package.json), note de session Ad Studio. Manga Recap Studio : repo `manga-recap` (README, pyproject, frontend/package.json). Mass Gain : note vault et repo (README, package.json). Kibleo : note vault (journal jusqu'au 2026-11-25) et package.json des apps. Pacy Gaming Studio : note vault et package.json. Non ouverts : fichiers de secrets.
 
 Complément (info `visual-asset-curator`, 2026-12-05) : Manga Recap Studio est « en service, accès privé », sans lien. Aucune capture pour Manga Recap Studio ni Mass Gain Tracker (lignes sans image). Captures disponibles : Pacy Gaming Studio (maquette locale, site non publié : légende « maquette locale, site non publié » / « local mockup, site not published ») et Kibleo (application, données fictives : légende « données fictives » / « sample data »).
+
+---
+
+## 7. Page CV (lot 3, `/resume` et `/en/resume`)
+
+Rédigé par `content-writer` le 2026-12-05 d'après `docs/BRIEF.md` (« Lot 3 CV »), `docs/DESIGN.md` 8 (puce « CV + Certifications »), `docs/SEO.md`, l'ancien PDF (`pdftotext`, relu et recoupé) et la note vault `10_Projects/Candidatures/CV maître - brouillon.md` (réponses de l'utilisateur du 2026-11-02). Statut : **à valider par l'utilisateur**. Contenu géré dans le code (textes FR/EN versionnés). Les chiffres de l'ancien PDF (« coûts de déplacement -30 % », « engagement +20 % ») ne sont **pas repris** (invérifiables, et l'utilisateur les a déjà fait retirer du CV maître). Le téléphone n'apparaît pas sur la page.
+
+### 7.1 Métadonnées
+
+Longueurs vérifiées (title ≤ 60, description ≤ 160).
+
+| Champ | FR (`/resume`) | EN (`/en/resume`) |
+|---|---|---|
+| `title` (absolu) | CV de Wilfried NGUEGUIM, développeur full-stack (47) | Wilfried NGUEGUIM resume, full-stack developer (46) |
+| `description` | CV de Wilfried NGUEGUIM (Jack0237), développeur full-stack : expérience, formation et compétences en React, Node.js, React Native et n8n. (137) | Resume of Wilfried NGUEGUIM (Jack0237), full-stack developer: experience, education and skills in React, Node.js, React Native and n8n. (135) |
+| `og:title` | identique au `title` | identique au `title` |
+| `og:description` | Parcours, formation et compétences de Wilfried NGUEGUIM, dev full-stack. CV en PDF. | Experience, education and skills of Wilfried NGUEGUIM, full-stack developer. Resume as a PDF. |
+
+### 7.2 Bande jaune
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre de page | **H1** | CV | Resume |
+| Phrase | `p` | Développeur full-stack et automatisation : mon parcours, ma formation et mes compétences, avec le CV à télécharger. | Full-stack and automation developer: my experience, education and skills, with the resume to download. |
+| Bouton primaire (`a download`) | `a` | Télécharger mon CV (PDF) | Download my resume (PDF) |
+| Libellé accessible (texte visible + complément `sr-only`, WCAG 2.5.3) | | Télécharger mon CV (PDF), en français | Download my resume (PDF), in English |
+| Fichier | | `/CV-Wilfried-NGUEGUIM.pdf` | `/Resume-Wilfried-NGUEGUIM-EN.pdf` |
+
+Le H1 EN est « Resume » (le slug reste `/en/resume`). Le bouton « Télécharger mon CV » de l'Accueil (section 2.6) devra pointer vers le PDF de la langue de la page. **Pas de bio** (décision de l'utilisateur) : la page passe de la bande directement à Expérience. Plus aucune phrase de recherche d'alternance ou de poste.
+
+### 7.3 Expérience
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre | **H2** | Expérience | Experience |
+
+Lignes à filets : poste (600) et entreprise à gauche, dates à droite (`tabular-nums`), puces en dessous. Poste en H3.
+
+**EDGD Conseil, alternance en cours**
+
+| Élément | FR | EN |
+|---|---|---|
+| H3 | Développeur IT automatisation, alternance | IT automation developer, work-study |
+| Entreprise | EDGD Conseil | EDGD Conseil |
+| Dates | Depuis juillet 2025 | Since July 2025 |
+| Puce 1 | Automatisation de processus avec n8n et Monday. | Process automation with n8n and Monday. |
+| Puce 2 | Développement d'applications avec NestJS, React, Next.js, PostgreSQL et MySQL. | Application development with NestJS, React, Next.js, PostgreSQL and MySQL. |
+| Puce 3 | Mise en production de ComparFacture, un comparateur de factures fournisseurs avec extraction par IA (Gemini), conteneurisé avec Docker et déployé par GitHub Actions. | Took ComparFacture live, a supplier-invoice comparison tool with AI extraction (Gemini), containerised with Docker and deployed through GitHub Actions. |
+| Stack | NestJS, React, Next.js, PostgreSQL, MySQL, Docker, GitHub, n8n, Monday | NestJS, React, Next.js, PostgreSQL, MySQL, Docker, GitHub, n8n, Monday |
+
+Sources : réponse de l'utilisateur (nom, début, stack) et CV maître du vault + `30_Resources/ComparFacture.md` (projet du dépôt d'organisation EDGD, mis en production et déployé par CI/CD). Le client final de ComparFacture n'est pas cité. Le rythme 3 semaines / 1 semaine n'est pas affiché.
+
+**Produits et automatisations** (H3 commun, deux lignes, liens internes)
+
+| Élément | FR | EN |
+|---|---|---|
+| H3 | Produits et automatisations | Products and automations |
+| Relanceo (dates : « Depuis septembre 2026 » / « Since September 2026 ») | Relanceo, SaaS de suivi de factures et de relance des impayés pour TPE et indépendants, en ligne sur relanceo.cloud. Conception, développement et déploiement. Stack : React, TypeScript, Node.js, Fastify, PostgreSQL, Docker. | Relanceo, an invoice-tracking and late-payment reminder SaaS for small businesses and freelancers, live at relanceo.cloud. Design, development and deployment. Stack: React, TypeScript, Node.js, Fastify, PostgreSQL, Docker. |
+| Automatisations n8n (sans date) | Automatisations n8n et IA pour mes propres outils : publication de blog, recaps manga en vidéo, pipeline éditorial. Stack : n8n, Gemini, Telegram, FFmpeg, Python. | n8n and AI automations for my own tools: blog publishing, manga recap videos, an editorial pipeline. Stack: n8n, Gemini, Telegram, FFmpeg, Python. |
+| Lien | Voir tous les projets | See all projects |
+
+**SKLF Group, stage, développeur d'application mobile**
+
+| Élément | FR | EN |
+|---|---|---|
+| H3 | Développeur d'application mobile, stage | Mobile app developer, internship |
+| Entreprise | SKLF Group | SKLF Group |
+| Dates | Avril 2024 à juillet 2024 | April 2024 to July 2024 |
+| Puce 1 | Conception et développement d'une application mobile de covoiturage avec React Native. | Designed and built a carpooling mobile app with React Native. |
+| Puce 2 | Intégration de services via une API REST entre l'application et le serveur. | Integrated services through a REST API between the app and the server. |
+| Puce 3 | Animation de formations à la création et à la gestion de sites WordPress. | Ran training sessions on building and managing WordPress websites. |
+| Stack | React Native, API REST, WordPress, Git, GitHub, Postman, Figma | React Native, REST API, WordPress, Git, GitHub, Postman, Figma |
+
+**SKLF Group, stage, développeur web**
+
+| Élément | FR | EN |
+|---|---|---|
+| H3 | Développeur web, stage | Web developer, internship |
+| Entreprise | SKLF Group | SKLF Group |
+| Dates | Juillet 2023 à septembre 2023 | July 2023 to September 2023 |
+| Puce 1 | Conception et développement d'une application web de préparation aux concours. | Designed and built a web app for exam preparation. |
+| Puce 2 | Rédaction des spécifications fonctionnelles et techniques. | Wrote the functional and technical specifications. |
+| Puce 3 | Développement, avec l'équipe, du back end d'un micro-service de gestion des cours. | Built, with the team, the back end of a course-management microservice. |
+| Stack | Angular, Spring Boot, MySQL, Git, GitHub, Figma | Angular, Spring Boot, MySQL, Git, GitHub, Figma |
+
+Les stacks de stage restent fidèles à ce qui a été utilisé (Angular et Spring Boot y figurent) ; seule la liste de Compétences est recentrée sur l'écosystème JS. Écartés de l'ancien PDF : « -30 % » et « +20 % », « facilitant une réduction des délais », la rubrique « Projets et réalisations » (projets d'études anciens).
+
+### 7.4 Formation (non prévue par DESIGN 8, à signaler à `frontend-developer` et `ui-designer`)
+
+H2 « Formation » / « Education » **entre Expérience et Compétences**, même composant en lignes à filets (diplôme et école à gauche, dates à droite), sans puces. La ligne CESI est retirée (diplôme non obtenu).
+
+| Diplôme et école FR | Dates FR | Diplôme et école EN | Dates EN |
+|---|---|---|---|
+| Master Développement Full stack, Sup de Vinci, Nantes (alternance) | Depuis septembre 2025 | Master's in Full-stack Development, Sup de Vinci, Nantes (work-study) | Since September 2025 |
+| Licence en informatique, Institut Universitaire Saint Jean, Yaoundé (Cameroun) | Septembre 2021 à juillet 2024 | Bachelor's in Computer Science, Institut Universitaire Saint Jean, Yaoundé (Cameroon) | September 2021 to July 2024 |
+
+### 7.5 Compétences
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre | **H2** | Compétences | Skills |
+
+`<dl>` sur papier, texte seul, pas de niveaux, chaque outil une seule fois. Recentrée sur l'écosystème JS, alignée sur la Stack de l'Accueil (2.4). Retirés : Java, Spring Boot, Angular, MongoDB, GitLab, Jira, UML, Agile Scrum, Clean Architecture (stages et études seulement). Python est gardé (Manga Recap, récent).
+
+| Libellé FR | Libellé EN | Valeurs |
+|---|---|---|
+| Langages | Languages | TypeScript, JavaScript, Python |
+| Front | Front end | React, Next.js |
+| Mobile | Mobile | React Native, Expo |
+| Back | Back end | Node.js, NestJS, Fastify, API REST |
+| Bases de données | Databases | PostgreSQL, MySQL |
+| Automatisation / IA | Automation / AI | n8n, Monday, API Gemini, API Claude |
+| Infra et outils | Infra and tools | Docker, Traefik, Git, GitHub, GitHub Actions, CI/CD |
+| Langues | Spoken languages | Français et anglais : langues maternelles | French and English: native |
+
+« Spoken languages » évite la confusion avec « Languages » (programmation).
+
+### 7.6 Lien GitHub
+
+| Élément | FR | EN |
+|---|---|---|
+| Lien (`https://github.com/jack0237`) | Mon activité sur GitHub ↗ | My activity on GitHub ↗ |
+| Libellé accessible | Mon activité sur GitHub (nouvel onglet) | My activity on GitHub (opens in a new tab) |
+
+### 7.7 Certifications et états
+
+- **Certifications** : section **absente du DOM** tant qu'il n'y en a aucune. `/certifications` redirige vers `/resume` (BRIEF). Si une certification arrive : H2 « Certifications », titre, organisme, date, pastille « en cours » / « in progress ».
+- **Pas d'état vide ni d'erreur** : le contenu est dans le code.
+
+### 7.8 Questions pour l'utilisateur
+
+Réponses reçues le 2026-12-05 et intégrées (EDGD, juillet 2025, CESI retiré, langues, bio supprimée, compétences JS, rubrique Produits, noms de PDF). Restent :
+1. **Formation** : ajout validé par défaut (7.4). Contre-ordre possible.
+2. **Python** gardé dans Langages (Manga Recap, récent) : à retirer si vous voulez un CV 100 % JS.
+3. **ComparFacture** nommé dans la puce EDGD (client final non cité) : OK pour le nommer ?
+4. **Titre du PDF** : le PDF doit suivre cette page (pas de bio, pas de téléphone sur la page ; téléphone seulement dans le PDF).
+
+### 7.9 Contrôle
+
+Recherche du tiret cadratin sur 7.1 à 7.8 : zéro occurrence. Plus aucun marqueur `[À COMPLÉTER]` ni `[À CONFIRMER]` dans la §7.

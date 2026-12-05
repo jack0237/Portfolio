@@ -71,23 +71,15 @@ export const homeMetadata = (locale: Locale) =>
 export const projectsMetadata = (locale: Locale) =>
   refreshedMetadata(locale, { fr: "/projects", en: "/en/projects" }, getDictionary(locale).projects.meta);
 
-type PageKey = "resume" | "blog";
+/** Métadonnées de la page CV (CONTENT.md 7.1). */
+export const resumeMetadata = (locale: Locale) =>
+  refreshedMetadata(locale, { fr: "/resume", en: "/en/resume" }, getDictionary(locale).resume.meta);
+
+type PageKey = "blog";
 
 // Pages héritées portées (SEO.md 2.2). Titres : propositions de seo-strategist ;
 // descriptions provisoires, à finaliser par content-writer avec la refonte de chaque page.
 const PAGES: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
-  resume: {
-    fr: {
-      title: "CV de Wilfried NGUEGUIM, développeur full-stack",
-      description:
-        "CV de Wilfried NGUEGUIM (Jack0237), développeur full-stack : expériences, compétences techniques et certifications, avec le CV PDF à télécharger.",
-    },
-    en: {
-      title: "Wilfried NGUEGUIM resume, full-stack developer",
-      description:
-        "Resume of Wilfried NGUEGUIM (Jack0237), full-stack developer: experience, technical skills and certifications, with the PDF resume to download.",
-    },
-  },
   blog: {
     fr: {
       title: "Blog de Jack0237 : automatisation, IA et dev web",
