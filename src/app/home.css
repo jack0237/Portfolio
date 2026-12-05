@@ -81,6 +81,7 @@
 /* Ligne d'étapes d'une automatisation */
 .steps { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .steps li { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.steps__arrow { flex: none; align-self: center; width: 0.875em; height: 0.875em; }
 
 /* ---------- Sections ---------- */
 /* Filet de section porté par le conteneur intérieur (largeur utile), pas par toute la page. */

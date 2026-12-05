@@ -136,8 +136,15 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
 /* Lien de section (« Tous les projets », « Tout le blog ») */
 .link-strong { font-weight: var(--weight-strong); }
 
-/* Suffixe « ↗ » des liens externes, décoratif */
-.ext { text-decoration: none; display: inline-block; margin-inline-start: 0.2em; }
+/* Suffixe « ↗ » des liens externes, décoratif (SVG à la taille du texte, voir Icon.tsx) */
+.ext {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: 0.05em;
+  vertical-align: -0.1em;
+}
 
 /* ---------- En-tête (DESIGN 5, composants globaux) ---------- */
 .site-header {

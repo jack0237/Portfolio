@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { Icon } from "./Icon";
 
 // Lien externe (DESIGN.md 2.5) : nouvel onglet, suffixe « ↗ » décoratif,
-// « (nouvel onglet) » ajouté au nom accessible sans masquer le texte visible.
+// dessiné en SVG (voir Icon.tsx), « (nouvel onglet) » ajouté au nom accessible sans masquer le texte visible.
 export function ExternalLink({
   href,
   newTab,
@@ -16,9 +17,7 @@ export function ExternalLink({
   return (
     <a className={className} href={href} target="_blank" rel="noopener">
       {children}
-      <span className="ext" aria-hidden="true">
-        ↗
-      </span>
+      <Icon name="arrowUpRight" className="ext" />
       <span className="sr-only"> ({newTab})</span>
     </a>
   );

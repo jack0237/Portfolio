@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/i18n/dictionaries";
+import { Icon } from "@/site/components/Icon";
 
 // Automatisations n8n / IA (DESIGN.md 5.1, variante « texte ») : trois lignes à filets.
 // La ligne d'étapes est une liste ordonnée ; ses flèches sont décoratives.
@@ -23,11 +24,7 @@ export function Automations({ dict }: { dict: Dictionary }) {
               <ol className="steps text-small text-muted" role="list" aria-label={item.diagramLabel}>
                 {item.steps.map((step, i) => (
                   <li key={step}>
-                    {i > 0 ? (
-                      <span className="steps__arrow" aria-hidden="true">
-                        →
-                      </span>
-                    ) : null}
+                    {i > 0 ? <Icon name="arrowRight" className="steps__arrow" /> : null}
                     {step}
                   </li>
                 ))}
