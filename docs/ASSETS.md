@@ -307,3 +307,23 @@ Aucune attribution visible n'est requise sur le site pour ces assets.
 
 ### À retirer lors de l'implémentation (section 11 de DESIGN.md)
 `home-main.svg`, `home-bg.jpg`, `pre.svg`, `avatar.svg`, `about.png` si non réutilisé, `blog-img-1/2/3.jpg` (remplacés par la section 9), `logo.png`, `logo.svg`, `icon.ico` (remplacés par la section 11), `Soumyajit_Behera-BIT_MESRA.pdf`.
+
+---
+
+## Refonte 2 : assets n° 1, 5 et 6 (2026-12-05)
+
+Tous créés pour ce site, sans banque d'images. Licence : captures de la page publique de Relanceo (produit de l'utilisateur) ; Mona Sans sous SIL OFL 1.1 (`src/fonts/OFL-mona-sans.txt`), glyphe « J » extrait de `src/fonts/mona-sans-var-latin.woff2` (wght 600, wdth 100). Attribution : non.
+
+| Fichier | Emplacement | Spécification | Poids |
+|---|---|---|---|
+| `public/images/projects/relanceo-accueil-{1440,1080,720}.{avif,webp}` | Accueil, Projets (carte Relanceo, desktop) | capture https://relanceo.cloud/ du 2026-12-05, Chrome 1440 x 900 DPR 2 (source 2880 x 1800), sans connexion ; déclinaisons de 1440, 1080, 720 px de large | AVIF 29,7 / 20,8 / 10,5 Ko ; WebP 49,3 / 33,4 / 17,6 Ko |
+| `public/images/projects/relanceo-accueil-mobile-{1200,600}.{avif,webp}` | idem, mobile | recadrage 4:3 (1200 x 900 px de la source 2x) centré sur titre et boutons | AVIF 25 / 13 Ko ; WebP 45 / 21 Ko |
+| `public/og/og-home-fr.png`, `og-home-en.png` | partage social, Accueil | 1200 x 630, fond `#FAFAF8`, nom Mona Sans 600 64 px, sous-titre 32 px `#4A535E`, URL 28 px `#2846C4`, capture n° 1 (cadre 1 px `#E3E1DB`, rayon 8 px), marges 64 px | 37 Ko chacun |
+| `public/icon.svg` | favicon vectoriel | carré `#16191D` rayon 12/64, « J » `#FAFAF8` en contour (pas de dépendance à la police) | 0,3 Ko |
+| `public/favicon.ico` (16 + 32), `icon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180, plein cadre sans coins arrondis), `icon-512-maskable.png` (plein cadre, « J » à 85 %, dans la zone sûre) | onglet, écran d'accueil, manifest | idem | 5,4 / 0,4 / 2,2 / 6,8 / 1,0 / 3,4 Ko |
+
+Variante cobalt `#2846C4` : aperçu seulement, non installée (`docs/assets-staging/favicon-preview.png`, `icon-cobalt-preview.svg`). Source 2x conservée en local : `docs/assets-staging/relanceo-accueil-2880x1800-2026-12-05.png`.
+
+Alt proposés : capture, « Page d'accueil de Relanceo : titre « Le copilote calme de votre trésorerie » et boutons de création de compte » ; légende « Capture de relanceo.cloud, 5 décembre 2026 ». Contenu de la capture : un encart « Exemple illustratif » de la page elle-même, aucune donnée réelle.
+
+Points à signaler : l'ancien manifest référence peut-être `icon-512.png` comme maskable, à remplacer par `icon-512-maskable.png` (frontend-developer). Les OG ne montrent que la capture n° 1 (le n° 2 n'existe pas).
