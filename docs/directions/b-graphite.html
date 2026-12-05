@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B, Graphite | Wilfried NGUEGUIM</title>
+<!--
+  Direction B « Graphite ». Maquette statique, page partielle (navigation, hero, carte Relanceo).
+  Principe : on garde le sombre de l'identité actuelle, mais sans néon ni décor : la zone la plus claire de la page est toujours la capture d'un vrai produit.
+  Une famille (Mona Sans 400 et 600, fichier local), un cyan désaturé réservé à l'action, aucune animation.
+-->
+<style>
+@font-face { font-family: "Mona Sans"; src: url("../../src/fonts/mona-sans-var-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0F1216;        /* graphite, pas noir pur */
+  --surface: #161A20;   /* cartes */
+  --raised: #1D222A;    /* survol */
+  --line: #262C34;      /* filets (décoratif) */
+  --line-strong: #6E7883; /* bordure du bouton secondaire, 3,9:1 sur surface */
+  --text: #E8ECF0;      /* 15,8:1 sur bg */
+  --text-2: #A1AAB5;    /* 8,0:1 sur bg, 7,4:1 sur surface */
+  --accent: #6FC8D4;    /* cyan désaturé : bouton principal, liens, focus. 9,7:1 sur bg */
+  --accent-hover: #9ADCE5;
+  --on-accent: #0F1216; /* texte sur le bouton, 9,7:1 */
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.evitement { position: absolute; left: 16px; top: -100px; background: var(--surface); padding: 10px 14px; border-radius: var(--radius); font-weight: 600; }
+.evitement:focus { top: 12px; }
+.lien { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; }
+.lien:hover { text-decoration-thickness: 2px; }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--radius); font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--text); background: transparent; }
+.btn:hover { background: var(--raised); }
+.btn-primaire { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primaire:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* En-tête */
+.entete { border-bottom: 1px solid var(--line); }
+.entete .wrap { display: flex; align-items: center; gap: 36px; min-height: 64px; }
+.marque { font-weight: 600; font-size: 16px; text-decoration: none; }
+.marque span { color: var(--text-2); font-weight: 400; }
+.nav-large ul { display: flex; gap: 4px; list-style: none; }
+.nav-large a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; color: var(--text-2); text-decoration: none; }
+.nav-large a:hover { color: var(--text); }
+.nav-large a[aria-current] { color: var(--text); }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.langue { display: flex; font-size: 14px; border: 1px solid var(--line); border-radius: var(--radius); padding: 2px; }
+.langue a { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 34px; text-decoration: none; color: var(--text-2); border-radius: 4px; }
+.langue a[aria-current] { background: var(--raised); color: var(--text); font-weight: 600; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-weight: 600; font-size: 15px; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu nav { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 8px; z-index: 10; }
+.menu nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; border-radius: var(--radius); }
+.menu nav a:hover { background: var(--raised); }
+
+/* Hero : texte à gauche, fiche de faits à droite (lire, puis agir) */
+.hero { padding: 88px 0 80px; }
+.hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+.hero h1 { font-size: 52px; line-height: 1.06; }
+.titre { margin-top: 10px; font-size: 22px; line-height: 1.3; color: var(--text-2); }
+.valeur { margin-top: 28px; font-size: 19px; max-width: 33em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.fiche { border-top: 1px solid var(--line); }
+.fiche div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.fiche dt { color: var(--text-2); }
+.fiche dd a { text-decoration: underline; text-decoration-color: var(--line-strong); }
+.fiche dd a:hover { text-decoration-color: currentColor; }
+
+/* Projets */
+.projets { padding: 0 0 96px; }
+.tete { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.tete h2 { font-size: 28px; line-height: 1.2; }
+.carte { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.carte figure { margin: 0; padding: 32px 32px 0; }
+.capture { border-radius: 8px 8px 0 0; overflow: hidden; }
+.capture img { width: 100%; aspect-ratio: 1440 / 570; object-fit: cover; object-position: 0 0; }
+.corps { display: grid; grid-template-columns: 4fr 4fr 3fr; gap: 40px; padding: 32px; border-top: 1px solid var(--line); }
+.carte h3 { font-size: 30px; line-height: 1.1; }
+.meta { margin-top: 8px; font-size: 15px; color: var(--text-2); }
+.sous-titre { margin-top: 16px; font-size: 18px; line-height: 1.5; }
+.bloc h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+.bloc p, .bloc li { font-size: 16px; color: var(--text-2); }
+.bloc + .bloc { margin-top: 24px; }
+.bloc ul { list-style: none; display: grid; gap: 8px; }
+.bloc li { padding-left: 16px; position: relative; }
+.bloc li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1.5px; background: var(--text-2); }
+.carte .cta { margin-top: 24px; }
+figcaption { padding: 10px 0 0; font-size: 14px; color: var(--text-2); display: none; }
+.legende { font-size: 14px; color: var(--text-2); margin-top: 12px; }
+
+.note-maquette { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--text-2); }
+
+@media (max-width: 1024px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+  .corps { grid-template-columns: 1fr 1fr; }
+  .corps > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .nav-large, .langue-large { display: none; }
+  .menu { display: block; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 20px; }
+  .entete .wrap { min-height: 60px; gap: 12px; }
+  .hero { padding: 44px 0 48px; }
+  .hero h1 { font-size: 36px; }
+  .titre { font-size: 19px; }
+  .valeur { font-size: 17px; margin-top: 20px; }
+  .cta .btn { flex: 1 1 100%; }
+  .fiche div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+  .tete h2 { font-size: 24px; }
+  .carte figure { padding: 16px 16px 0; }
+  /* mobile : recadrage sur le titre de la capture pour qu'elle reste lisible */
+  .capture { aspect-ratio: 4 / 3; }
+  .capture img { width: 230%; max-width: none; aspect-ratio: auto; margin: -16% 0 0 -23%; }
+  .corps { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .carte h3 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="#">Wilfried NGUEGUIM <span>· Jack0237</span></a>
+    <nav class="nav-large" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#">Projets</a></li>
+        <li><a href="#">CV</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <div class="langue langue-large" role="group" aria-label="Langue du site">
+        <a href="#" aria-current="page" lang="fr">FR</a>
+        <a href="#" lang="en">EN</a>
+      </div>
+      <details class="menu">
+        <summary aria-label="Ouvrir le menu">Menu</summary>
+        <nav aria-label="Navigation principale">
+          <a href="#">Projets</a>
+          <a href="#">CV</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+          <a href="#" lang="en">English</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Wilfried NGUEGUIM</h1>
+        <p class="titre">Dev full-stack &amp; automatisation IA</p>
+        <p class="valeur">Je construis des applis web et mobiles, et des automatisations n8n et IA. Mon dernier produit, Relanceo, est en ligne.</p>
+        <div class="cta">
+          <a class="btn btn-primaire" href="#projets">Voir mes projets</a>
+          <a class="btn" href="#">Me contacter</a>
+        </div>
+      </div>
+      <dl class="fiche" aria-label="En bref">
+        <div><dt>Disponibilité</dt><dd>CDI et freelance</dd></div>
+        <div><dt>Je livre</dt><dd>Sites et applis web, applis mobiles, automatisations n8n / IA</dd></div>
+        <div><dt>En production</dt><dd><a href="https://relanceo.cloud/">relanceo.cloud</a></dd></div>
+        <div><dt>Profils</dt><dd><a href="https://github.com/jack0237">GitHub</a>, <a href="https://www.linkedin.com/in/ngueguim-wilfried/">LinkedIn</a>, <a href="https://x.com/Jason_0237">X</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:jasonngueguim@gmail.com">jasonngueguim@gmail.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="projets" id="projets" aria-labelledby="titre-projets">
+    <div class="wrap">
+      <div class="tete">
+        <h2 id="titre-projets">Projets</h2>
+        <a class="lien" href="#">Tous les projets</a>
+      </div>
+
+      <article class="carte" aria-labelledby="titre-relanceo">
+        <figure>
+          <div class="capture"><img src="assets/relanceo-accueil-1440.jpg" width="1440" height="900" alt="Page d'accueil de relanceo.cloud : titre « Le copilote calme de votre trésorerie », bouton de création de compte et aperçu du tableau de bord."></div>
+        </figure>
+        <div class="corps">
+          <div>
+            <h3 id="titre-relanceo">Relanceo</h3>
+            <p class="meta">SaaS, en production</p>
+            <p class="sous-titre">Le suivi des factures et la relance des impayés, pour les TPE et les indépendants.</p>
+            <div class="cta">
+              <a class="btn btn-primaire" href="https://relanceo.cloud/" aria-label="Voir Relanceo en ligne (nouvel onglet)">Voir Relanceo en ligne<span aria-hidden="true">&nbsp;↗</span></a>
+            </div>
+            <p class="legende">Capture : relanceo.cloud, le 5 décembre 2026.</p>
+          </div>
+          <div>
+            <div class="bloc">
+              <h4>Le problème</h4>
+              <p>Relancer un client qui tarde à payer prend du temps et finit souvent par passer à la trappe. Pour une TPE ou un indépendant, chaque retard pèse directement sur la trésorerie.</p>
+            </div>
+          </div>
+          <div>
+            <div class="bloc">
+              <h4>Ce que ça fait</h4>
+              <ul>
+                <li>Suit chaque facture et envoie les relances par e-mail au bon moment, au nom de l'entreprise.</li>
+                <li>Arrête les relances dès qu'une facture est marquée payée.</li>
+                <li>Permet de travailler à plusieurs sur un même compte, avec invitations et rôles.</li>
+              </ul>
+            </div>
+            <div class="bloc">
+              <h4>Stack</h4>
+              <p>React, TypeScript, Node.js, Fastify, PostgreSQL, Docker</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="wrap"><p class="note-maquette">Maquette de direction B, page partielle. La suite (automatisations, services, stack, blog, contact) reprendrait la même carte, capture en haut et texte en colonnes.</p></div>
+</body>
+</html>

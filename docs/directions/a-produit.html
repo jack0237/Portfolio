@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A, Produit clair | Wilfried NGUEGUIM</title>
+<!--
+  Direction A « Produit clair ». Maquette statique, page partielle (navigation, hero, carte Relanceo).
+  Principe : le portfolio se présente comme la page d'un produit sérieux, et le premier écran laisse déjà voir la preuve.
+  Une famille (Mona Sans 400 et 600, fichier local), un accent cobalt réservé à l'action, aucune animation.
+-->
+<style>
+@font-face { font-family: "Mona Sans"; src: url("../../src/fonts/mona-sans-var-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+
+:root {
+  --bg: #FAFAF8;        /* fond de page */
+  --surface: #FFFFFF;   /* cartes */
+  --ink: #16191D;       /* texte 16,9:1 sur bg */
+  --ink-2: #4A535E;     /* texte secondaire 7,5:1 sur bg */
+  --line: #E3E1DB;      /* filets (décoratif) */
+  --line-strong: #6B7480; /* bordure du bouton secondaire 4,7:1 */
+  --accent: #2846C4;    /* cobalt : bouton principal, liens, focus. 7,3:1 sur bg */
+  --accent-hover: #1E369B;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.evitement { position: absolute; left: 16px; top: -100px; background: var(--surface); padding: 10px 14px; border-radius: var(--radius); font-weight: 600; }
+.evitement:focus { top: 12px; }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--radius); font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid var(--line-strong); color: var(--ink); background: var(--surface); }
+.btn:hover { background: #F1F0EC; }
+.btn-primaire { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primaire:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* En-tête */
+.entete { background: var(--surface); border-bottom: 1px solid var(--line); }
+.entete .wrap { display: flex; align-items: center; gap: 32px; min-height: 68px; }
+.marque { font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+.nav-large ul { display: flex; gap: 4px; list-style: none; }
+.nav-large a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; color: var(--ink-2); text-decoration: none; border-radius: var(--radius); }
+.nav-large a:hover { color: var(--ink); text-decoration: underline; }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.langue { display: flex; gap: 2px; font-size: 14px; }
+.langue a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; text-decoration: none; color: var(--ink-2); border-radius: 6px; }
+.langue a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); font-weight: 600; font-size: 15px; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu nav { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 8px; box-shadow: 0 8px 24px rgba(22, 25, 29, .12); z-index: 10; }
+.menu nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; border-radius: var(--radius); }
+.menu nav a:hover { background: #F1F0EC; }
+
+/* Hero : volontairement court, la carte Relanceo commence dans le premier écran */
+.hero { padding: 72px 0 56px; }
+.dispo { font-size: 15px; color: var(--ink-2); margin-bottom: 20px; }
+.hero h1 { font-size: 56px; line-height: 1.05; }
+.titre { margin-top: 12px; font-size: 24px; line-height: 1.3; color: var(--ink-2); font-weight: 400; }
+.valeur { margin-top: 24px; font-size: 19px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.profils { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: var(--ink-2); list-style: none; }
+.profils a { display: inline-flex; min-height: 32px; align-items: center; }
+
+/* Projets */
+.projets { padding: 0 0 96px; }
+.tete { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-top: 40px; border-top: 1px solid var(--line); margin-bottom: 28px; }
+.tete h2 { font-size: 32px; line-height: 1.15; }
+.tete a { font-weight: 600; color: var(--accent); }
+.carte { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 40px; }
+.meta { font-size: 15px; color: var(--ink-2); }
+.carte h3 { margin-top: 6px; font-size: 32px; line-height: 1.1; }
+.sous-titre { margin-top: 12px; font-size: 19px; line-height: 1.5; }
+.bloc { margin-top: 24px; }
+.bloc h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.bloc p, .bloc li { font-size: 16px; color: var(--ink-2); }
+.bloc ul { list-style: none; display: grid; gap: 6px; }
+.bloc li { padding-left: 18px; position: relative; }
+.bloc li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; background: var(--ink); border-radius: 1px; }
+.stack { font-size: 15px; color: var(--ink-2); }
+.carte .cta { margin-top: 28px; }
+figure { margin: 0; }
+.capture { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(22, 25, 29, .05), 0 12px 32px rgba(22, 25, 29, .08); }
+figcaption { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+
+.note-maquette { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 960px) {
+  .nav-large, .langue-large { display: none; }
+  .menu { display: block; }
+  .carte { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
+  .carte figure { order: -1; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 20px; }
+  .entete .wrap { min-height: 60px; gap: 12px; }
+  .hero { padding: 40px 0 36px; }
+  .hero h1 { font-size: 38px; }
+  .titre { font-size: 20px; }
+  .valeur { font-size: 17px; }
+  .cta .btn { flex: 1 1 100%; }
+  .tete { padding-top: 28px; }
+  .tete h2 { font-size: 26px; }
+  .carte { padding: 20px; border-radius: 10px; margin: 0 -4px; }
+  .carte h3 { font-size: 28px; }
+  .sous-titre { font-size: 17px; }
+  /* mobile : recadrage sur le titre de la capture pour qu'elle reste lisible */
+  .capture { aspect-ratio: 4 / 3; }
+  .capture img { width: 230%; max-width: none; margin: -16% 0 0 -23%; }
+}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="#">Jack0237</a>
+    <nav class="nav-large" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#">Projets</a></li>
+        <li><a href="#">CV</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <div class="langue langue-large" role="group" aria-label="Langue du site">
+        <a href="#" aria-current="page" lang="fr">FR</a>
+        <a href="#" lang="en">EN</a>
+      </div>
+      <details class="menu">
+        <summary aria-label="Ouvrir le menu">Menu</summary>
+        <nav aria-label="Navigation principale">
+          <a href="#">Projets</a>
+          <a href="#">CV</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+          <a href="#" lang="en">English</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero">
+    <div class="wrap">
+      <p class="dispo">Disponible en CDI et en freelance</p>
+      <h1>Wilfried NGUEGUIM</h1>
+      <p class="titre">Dev full-stack &amp; automatisation IA</p>
+      <p class="valeur">Je construis des applis web et mobiles, et des automatisations n8n et IA. Mon dernier produit, Relanceo, est en ligne.</p>
+      <div class="cta">
+        <a class="btn btn-primaire" href="#projets">Voir mes projets</a>
+        <a class="btn" href="#">Me contacter</a>
+      </div>
+      <ul class="profils" aria-label="Profils">
+        <li><a href="https://github.com/jack0237">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ngueguim-wilfried/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jason_0237">X</a></li>
+        <li><a href="mailto:jasonngueguim@gmail.com">jasonngueguim@gmail.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="projets" id="projets" aria-labelledby="titre-projets">
+    <div class="wrap">
+      <div class="tete">
+        <h2 id="titre-projets">Projets</h2>
+        <a href="#">Tous les projets</a>
+      </div>
+
+      <article class="carte" aria-labelledby="titre-relanceo">
+        <div>
+          <p class="meta">SaaS, en production</p>
+          <h3 id="titre-relanceo">Relanceo</h3>
+          <p class="sous-titre">Le suivi des factures et la relance des impayés, pour les TPE et les indépendants.</p>
+          <div class="bloc">
+            <h4>Le problème</h4>
+            <p>Relancer un client qui tarde à payer prend du temps et finit souvent par passer à la trappe. Pour une TPE ou un indépendant, chaque retard pèse directement sur la trésorerie.</p>
+          </div>
+          <div class="bloc">
+            <h4>Ce que ça fait</h4>
+            <ul>
+              <li>Suit chaque facture et envoie les relances par e-mail au bon moment, au nom de l'entreprise.</li>
+              <li>Arrête les relances dès qu'une facture est marquée payée.</li>
+              <li>Permet de travailler à plusieurs sur un même compte, avec invitations et rôles.</li>
+            </ul>
+          </div>
+          <div class="bloc">
+            <h4>Stack</h4>
+            <p class="stack">React, TypeScript, Node.js, Fastify, PostgreSQL, Docker</p>
+          </div>
+          <div class="cta">
+            <a class="btn" href="https://relanceo.cloud/" aria-label="Voir Relanceo en ligne (nouvel onglet)">Voir Relanceo en ligne<span aria-hidden="true">&nbsp;↗</span></a>
+          </div>
+        </div>
+        <figure>
+          <div class="capture"><img src="assets/relanceo-accueil-1440.jpg" width="1440" height="900" alt="Page d'accueil de relanceo.cloud : titre « Le copilote calme de votre trésorerie », bouton de création de compte et aperçu du tableau de bord."></div>
+          <figcaption>relanceo.cloud, page d'accueil, capturée le 5 décembre 2026.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="wrap"><p class="note-maquette">Maquette de direction A, page partielle. La suite (automatisations, services, stack, blog, contact) reprendrait la même carte en plus petit.</p></div>
+</body>
+</html>

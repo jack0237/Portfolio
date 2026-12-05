@@ -1,6 +1,36 @@
 # Brief de refonte du portfolio
 
-Source de vérité des choix de l'utilisateur. Tous les agents de l'équipe lisent ce fichier avant d'agir. Décisions prises le 2026-09-25.
+Source de vérité des choix de l'utilisateur. Tous les agents de l'équipe lisent ce fichier avant d'agir. Décisions prises le 2026-09-25, révisées le 2026-12-05 (section « Refonte 2 » ci-dessous, prioritaire en cas de conflit).
+
+## Refonte 2 (2026-12-05) : moins « IA », niveau professionnel
+
+**Demande de l'utilisateur** : « rendre le portfolio moins IA » et lui donner une interface professionnelle, au niveau de ses sites **Kibleo**, **Pacy Gaming Studio (PGS)** et **Relanceo**.
+
+**Ce qui est rouvert** : toute la direction visuelle validée en septembre (ambiance « Expédition cinématique », mot géant « NGUEGUIM », relief 3D topographique, italique serif de « voix », accent braise, scènes épinglées au défilement, onglet « Me contacter » vertical, cyan sur noir). Elle est implémentée sur l'Accueil et c'est précisément elle qui fait « généré par IA ». Les sections « Direction visuelle » et « Choix d'assets » plus bas ne font donc plus foi.
+
+**Ce qui reste valable** : objectifs, identité, profils, langue (FR à `/`, EN à `/en`), Next.js, pages, projets phares, services, structure de l'Accueil (à réexaminer, pas imposée), règles de contenu.
+
+**Marqueurs « IA » relevés sur l'Accueil actuel** (à ne pas reproduire, liste non exhaustive) :
+- mot géant pleine largeur et titres en capitales condensées partout (« SERVICES ») ;
+- citation en italique serif entre guillemets comme « voix personnelle » ;
+- micro-étiquettes monospace en capitales (« ÉTAPE 01 », « 01 / 06 »), cartes numérotées 01/02/03 ;
+- décor de grille : lignes verticales, croix « + » aux coins, connecteurs à points ;
+- néon cyan sur noir, paysage 3D « cinématique », scènes épinglées au défilement ;
+- onglet flottant vertical coloré ;
+- slogans courts et sentencieux (« Ce que je livre tourne en production », « Dites-moi ce qui vous ralentit, on part de là »).
+
+**Références de qualité (internes)** : ce qui rend Kibleo, PGS et Relanceo professionnels est à analyser par `design-director` dans leurs dépôts locaux :
+- Kibleo : `/home/jason/Documents/GitHub/kibleo` (charte `docs/MARQUE.md`, dossier `brand/`, site public dans le code) ;
+- PGS : `/home/jason/Documents/GitHub/pacy-gaming-studio` (`docs/BRIEF.md`, `docs/MAQUETTE-ACCUEIL.md`, captures `docs/captures/`) ;
+- Relanceo : `/home/jason/Documents/GitHub/relanceo` (charte `docs/BRAND.md`, landing `apps/landing/`) et en ligne sur https://relanceo.cloud/.
+Le point commun attendu : une charte écrite d'abord (positionnement, « ce que la marque n'est pas », palette courte avec un accent rare, typographie argumentée), une mise en page sobre et lisible, de vraies captures de produits, aucun effet sans fonction.
+
+**Décisions du 2026-12-05 (après la phase 1)** :
+- Direction **A « Produit clair »** choisie (`docs/directions/a-produit.html`) : fond clair, accent cobalt `#2846C4` rare, Mona Sans seule, aucune animation, la vraie capture du produit comme image principale. La rigueur de C (« Index ») peut servir aux pages CV et article.
+- En-tête : **« Jack0237 » seul** ; le nom complet reste le titre du hero.
+- Questions encore ouvertes : capture du tableau de bord Relanceo avec un compte de démonstration, slogan de remplacement à valider, captures réelles des workflows n8n à la place des schémas.
+
+**Données** : Firebase est abandonné depuis le 2026-09-27. Le site lit l'API auto-hébergée `https://api.jack0237.com` (repo `portfolio-api`, voir `docs/MIGRATION.md`). Les mentions de Firebase plus bas sont historiques.
 
 ## Objectifs
 - Vitrine / personal branding (blog vivant, projets).
