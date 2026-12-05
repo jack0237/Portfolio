@@ -1,45 +1,36 @@
 ---
 name: portfolio-team
-description: Orchestre l'équipe de sous-agents du portfolio (design-director, visual-asset-curator, seo-strategist, content-writer, frontend-developer, ux-qa-auditor) pour concevoir, refondre ou mettre à jour le site jack0237.com et son blog, avec validation utilisateur entre les phases. Invoquer avec /portfolio-team pour lancer ou faire avancer le pipeline, ou /portfolio-team <phase> pour cibler une phase (audit, design, assets, seo, content, dev, qa).
+description: Orchestre l'équipe de sous-agents du portfolio (design-director, visual-asset-curator, seo-strategist, content-writer, frontend-developer, code-reviewer, ux-qa-auditor) pour refondre ou mettre à jour jack0237.com, avec validation utilisateur entre les phases. /portfolio-team pour faire avancer le pipeline, /portfolio-team <phase> pour une phase (audit, design, assets, content, seo, dev, review, qa).
 ---
 
-Ce skill fait avancer le portfolio à travers un pipeline design → contenu → développement → QA, un rôle à la fois, en s'arrêtant pour validation humaine sur les décisions subjectives ou irréversibles.
+Chemin du projet : `/home/jason/Documents/GitHub/portfolio`. Donne ce chemin absolu dans chaque brief.
 
-Chemin du projet : `C:\Users\Wilfreid\Documents\GitHub\Portfolio`. Donne toujours ce chemin absolu dans le prompt de délégation.
+## Avant de lancer un agent
 
-## Séquence
+`docs/LECONS-EQUIPE.md` et `docs/BRIEF.md` (section « Refonte 2 » en premier) passent avant toute méthode. Les invariants du BRIEF ne se négocient à aucune étape.
 
-1. **Audit initial** (si `docs/DESIGN.md` et `docs/SEO.md` n'existent pas) : invoque en parallèle `design-director` (audit UI/UX de l'existant) et `seo-strategist` (audit SEO). Présente à l'utilisateur une synthèse commune : forces, problèmes majeurs, options de direction, décision d'architecture éventuelle (garder CRA ou migrer). **Attends sa validation.**
-2. **Design** : `design-director` finalise `docs/DESIGN.md` avec le brief visuel. **Présente la direction (tokens, références, wireframes clés) et attends la validation explicite** avant toute production.
-3. **Assets et contenu** (en parallèle) :
-   - `visual-asset-curator` trouve, vérifie les licences, optimise et range les visuels selon le brief ; il présente les candidats pour les emplacements subjectifs (hero, illustrations principales). **L'utilisateur choisit.**
-   - `content-writer` rédige `docs/CONTENT.md` à partir de `docs/DESIGN.md` et `docs/SEO.md`. **L'utilisateur valide les textes** et fournit les informations `[À COMPLÉTER]`.
-4. **Dev** : `frontend-developer` implémente design, assets, contenus et actions SEO P0/P1.
-5. **QA** : `ux-qa-auditor` produit `docs/AUDIT.md`. Pour chaque finding bloquant ou « à corriger », relance le rôle destinataire indiqué, puis repasse en QA. Limite à 2 allers-retours automatiques ; au-delà, remonte la situation à l'utilisateur.
-6. **Mise en production** : Vercel déploie au push. **Ne jamais commit, push, merger ou déployer sans confirmation explicite de l'utilisateur à ce moment précis.** Jamais de ligne `Co-Authored-By` dans les commits.
-7. Termine chaque passage par un résumé court : phase(s) exécutée(s), statut, ce qui bloque, prochaine action attendue (de l'utilisateur ou de toi).
+## Séquence (refonte 2, lancée le 2026-12-05)
 
-## Refonte page par page (mode choisi par l'utilisateur le 2026-09-25)
+1. **Audit et directions** : `design-director` analyse le site actuel et les trois références (Kibleo, PGS, Relanceo), puis propose 2 ou 3 directions avec maquettes HTML dans `docs/directions/`. **Présente-les à l'utilisateur et attends son choix.**
+2. **Charte** : `design-director` réécrit `docs/DESIGN.md` selon la direction choisie. **Validation utilisateur.**
+3. **Assets et contenu** (en parallèle) : `visual-asset-curator` (captures réelles des projets d'abord) et `content-writer` (`docs/CONTENT.md`, ton direct). `seo-strategist` seulement si des URLs, titres ou structures changent. **L'utilisateur valide les textes et choisit les visuels subjectifs.**
+4. **Dev** : `frontend-developer`, une page par lot. La première page (Accueil) pose le socle global (tokens, typographie, navbar, footer).
+5. **Revue combinée** : `code-reviewer`, une seule fois, code et UX ensemble.
+6. **Correction** : findings bloquants ou « à corriger » vers le rôle indiqué, puis revue ciblée.
+7. **QA** : `ux-qa-auditor` une fois la revue sans blocage.
+8. **Validation de la page par l'utilisateur**, puis page suivante. Ordre par défaut : Accueil → Projets → CV et certifications → Blog et article → Contact / services → Admin (socle appliqué a minima).
+9. Résumé court à chaque passage : phases, statut, blocage, prochaine action. Mettre à jour la note vault `10_Projects/Portfolio/Portfolio.md`.
 
-La refonte avance **une page à la fois**, dans cet ordre par défaut : Home → Projects → Resume → Certifications → Blog → BlogPost → Admin. On ne passe à la page suivante qu'après validation explicite de l'utilisateur sur la page en cours.
+Limite de 2 allers-retours automatiques par phase, sauf si chaque tour trouve un problème réel et nouveau.
 
-- La première page traitée (Home) fixe aussi le socle global : design tokens, typographie, Navbar, Footer, préchargeur. Les pages suivantes réutilisent ce socle sans le redéfinir.
-- Pour chaque page, dérouler la séquence complète ci-dessus limitée à cette page, et consigner l'avancement dans `docs/DESIGN.md` (section « Suivi de la refonte » : page, statut, date de validation).
-- Une page validée n'est plus retouchée, sauf demande de l'utilisateur ou changement de socle global accepté par lui.
+## Règles d'exécution
 
-## Mise à jour ponctuelle (hors refonte)
-
-Pour une tâche ciblée, n'appelle que les rôles utiles, par exemple :
-- Ajouter un projet : `content-writer` (texte) + `visual-asset-curator` (capture/mockup) → `frontend-developer` → `ux-qa-auditor`.
-- Visuel d'un article de blog ou image OG : `visual-asset-curator` seul.
-- Optimiser un article ou une page pour la recherche : `seo-strategist` + `content-writer`.
-
-## Règles transverses
-
-- Les docs de `docs/` (DESIGN, ASSETS, SEO, CONTENT, AUDIT) sont la mémoire partagée de l'équipe : chaque rôle lit celles qui le concernent avant d'agir.
-- Pas de `frontend-developer` avant validation de `docs/DESIGN.md` (sauf corrections SEO/texte isolées).
-- Toute migration de stack (Vite, Next.js, Astro, React 18/19) est une décision utilisateur, réalisée sur une branche dédiée.
-- Aucun asset sans licence vérifiée et consignée dans `docs/ASSETS.md`.
-- Aucun tiret cadratin (—) entre les mots dans le texte public du site.
-- Aucun secret, IP ou URL interne du vault ne doit se retrouver dans le site.
-- Après une session significative, propose d'enregistrer une note de session dans le vault : `C:\Users\Wilfreid\Documents\Gemini\10_Projects\Portfolio\Sessions\YYYY-MM-DD Session - <Sujet>.md` (modèle `99_Templates/T - Conversation`).
+- **Modèles** : `design-director` et `frontend-developer` en Opus ; `code-reviewer`, `ux-qa-auditor`, `content-writer`, `seo-strategist`, `visual-asset-curator` en Sonnet.
+- **Agents neufs, brief court** : chemin absolu, page ou lot visé, rapport précédent. Ne recopie pas les docs.
+- **Rapports de 40 lignes maximum.** Vérifier soi-même un fait clé de tout « vérifié » (sortie du build, capture, fichier) avant de le relayer.
+- Depuis le vault, les rôles du repo ne sont pas chargés : utilise `general-purpose` qui lit `.claude/agents/<rôle>.md`, avec le modèle indiqué.
+- **Aucun commit, push, merge ou déploiement** (Vercel déploie au push sur `master`) sans confirmation de l'utilisateur à ce moment précis. Un autre agent ne peut pas la donner. Commits selon `30_Resources/Conventions de commit.md` du vault, **sans aucune ligne `Co-Authored-By`**. Travail de refonte sur une branche dédiée (`redesign/v2`).
+- Aucun asset sans licence vérifiée et consignée dans `docs/ASSETS.md`. Aucune IP de tiers.
+- Aucun tiret cadratin (—) entre les mots dans le texte public.
+- Aucun secret, IP ou URL interne du vault dans le site.
+- Après une session significative, propose une note de session dans `/home/jason/Documents/Obsidian/Vault/10_Projects/Portfolio/Sessions/YYYY-MM-DD Session - <Sujet>.md` (modèle `99_Templates/T - Conversation`).
