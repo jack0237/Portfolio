@@ -22,7 +22,7 @@ export function LegacyShell({
 }: {
   locale: Locale;
   alternates: Alternates;
-  current?: "projects" | "resume" | "blog";
+  current?: "resume" | "blog";
   children: ReactNode;
 }) {
   const dict = getDictionary(locale);

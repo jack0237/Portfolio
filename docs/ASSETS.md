@@ -345,3 +345,16 @@ Sources SVG des icônes et planche d'aperçu : `docs/assets-staging/favicon-touc
 `alt` de la capture (un seul pour les deux sources du `<picture>`) : « Page d'accueil de relanceo.cloud : présentation du produit et aperçu illustratif du tableau de bord (total impayé, factures en retard, retard moyen). » / « relanceo.cloud home page: product overview and an illustrative dashboard preview (total unpaid, overdue invoices, average delay). »
 
 Reste à faire (asset n° 4, `visual-asset-curator`) : images OG `public/og/og-home-{fr,en}.png` encore aux couleurs de « Produit clair ».
+
+## Lot 2 : Projets, captures « Autres projets » (2026-12-05, `visual-asset-curator`)
+
+Licence : captures de produits de l'utilisateur, propriété de l'utilisateur. Attribution : non. Posées sur la plaque `--color-brand-pale`. Aucun floutage ni recadrage de données personnelles nécessaire (recadrages de cadrage seulement, indiqués).
+
+| Fichier | Projet | Source | Spécification | Poids |
+|---|---|---|---|---|
+| `public/images/projects/pgs-accueil-{1080,540}.{avif,webp}` | Pacy Gaming Studio | `/home/jason/Documents/GitHub/pacy-gaming-studio/docs/captures/home-desktop.png` (build local, 2026-11-04), recadrée en 1440 x 800 (haut de page : menu et carrousel) ; master `docs/assets-staging/pgs-accueil-1440x800-2026-12-05.png` | Visuel : « Maya : Ultimate Adventure », illustration IA originale (`hero-neon-warrior`, `design/source-images/`, conforme à la règle « aucune IP de tiers » du BRIEF de PGS). Textes du studio fictifs côté PGS. Site non publié : indiquer « maquette locale » dans la légende | AVIF 46 / 17 Ko ; WebP 57 / 21 Ko |
+| `public/images/projects/kibleo-pipeline-{1080,540}.{avif,webp}` | Kibleo | `/home/jason/Documents/GitHub/kibleo/brand/site/v2/assets/captures/pipeline-trois.png`, recadrée en 1572 x 833 (3 premières colonnes du pipeline, 4e colonne coupée retirée) ; master `docs/assets-staging/kibleo-pipeline-1572x833-2026-12-05.png` | Vraie capture de l'app (pile locale de QA) ; données SIRENE fictives des fixtures, organisation et utilisateur remplacés par « Camille » (« CM »). Aucun e-mail, IP ni URL | AVIF 27 / 12 Ko ; WebP 38 / 15 Ko |
+
+Alt proposés : PGS, « Page d'accueil du site de Pacy Gaming Studio : menu et carrousel du jeu Maya : Ultimate Adventure » ; Kibleo, « Pipeline de prospection de Kibleo : colonnes À contacter, Contacté et Relance avec des entreprises de démonstration ».
+
+Sans capture réelle (pas d'image) : **Manga Recap Studio** (recap.siperizer.com répond 401, authentification Basic derrière Traefik, aucune page publique) ; **Mass Gain Tracker** (aucune capture dans le repo, le vault ni ailleurs ; ne pas en fabriquer).

@@ -341,3 +341,172 @@ Déjà réglés : contact par e-mail, disponibilité CDI et freelance, Relanceo 
 - `design-director` : le H2 « Parlons-en » est visible ; l'intro de la section Services et la phrase de contact sont des phrases normales, sans italique.
 - `seo-strategist` : la description (section 0) reprend « Relanceo est en ligne » ; `SEO.md` 3.2 et 3.3 mentionnent encore des scènes et des étiquettes mono, à aligner.
 - `visual-asset-curator` : capture Relanceo 16:10 et fichier dédié 4:3 mobile, légende source + date.
+
+---
+
+## 6. Page Projets (lot 2, `/projets` et `/en/projects`)
+
+Rédigé par `content-writer` le 2026-12-05 d'après `docs/BRIEF.md` (« Lot 2 Projets »), `docs/DESIGN.md` 8 et les sources listées en 6.9. Statut : **à valider par l'utilisateur**. Liste gérée dans le code (textes FR/EN versionnés). Aucun chiffre, client ni témoignage ; aucun lien interne.
+
+### 6.1 Métadonnées
+
+Longueurs vérifiées (title ≤ 60, description ≤ 160).
+
+| Champ | FR | EN |
+|---|---|---|
+| `title` (absolu) | Projets : Relanceo, automatisations n8n et IA, apps (51) | Projects: Relanceo, n8n and AI automations, apps (48) |
+| `description` | Les projets de Wilfried NGUEGUIM (Jack0237) : Relanceo en ligne, automatisations n8n et IA, apps web et mobiles, avec leur stack. (129) | Projects by Wilfried NGUEGUIM (Jack0237): Relanceo is live, n8n and AI automations, web and mobile apps, with their stack. (122) |
+| `og:title` | identique au `title` | identique au `title` |
+| `og:description` | Relanceo, automatisations n8n et IA, apps web et mobiles : ce que j'ai construit et avec quoi. | Relanceo, n8n and AI automations, web and mobile apps: what I built and with what. |
+
+### 6.2 Bande jaune
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre de page | **H1** | Projets | Projects |
+| Intro | `p` | Un SaaS en ligne, des automatisations qui tournent sur mes propres outils, et quelques applications à différents stades. Pour chacun : le problème, ce que ça fait, la stack. | A live SaaS, automations running on my own tools, and a few apps at different stages. For each one: the problem, what it does, the stack. |
+
+### 6.3 Relanceo (composant `RelanceoCard`, chevauche la bande)
+
+Textes identiques à la section 2.2 (carte Relanceo : méta, H3, sous-titre, problème, trois puces, stack, bouton `https://relanceo.cloud/`, libellé accessible). Aucune mention de gratuité (décision lot 1). Même capture que sur l'Accueil.
+
+Paragraphe supplémentaire (optionnel, fait réel : l'isolation multi-organisations est un invariant de sécurité du produit, vault `30_Resources/Relanceo.md`) :
+
+| FR | EN |
+|---|---|
+| Chaque entreprise ne voit que ses propres factures : les données sont isolées entre comptes, et un tableau de bord d'administration séparé permet de suspendre un compte. | Each company only sees its own invoices: data is isolated between accounts, and a separate admin dashboard can suspend an account. |
+
+Variante sans ce paragraphe = carte de l'Accueil à l'identique (recommandé si l'on veut un seul composant sans option).
+
+### 6.4 Automatisations n8n / IA (version détaillée)
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre de bloc | **H2** | Automatisations n8n / IA | n8n / AI automations |
+| Intro | `p` | Des workflows et outils construits pour mes propres besoins ou pour un usage interne. Chacun décrit ce qui entre, ce qui se passe au milieu et ce qui sort. | Workflows and tools built for my own needs or for internal use. Each one describes what goes in, what happens in between and what comes out. |
+
+(Une intro disant « une personne valide avant publication » a été écartée : fausse pour le blog, voir question 3.)
+
+Cartes à lignes 4/8 (nom H3 et stack à gauche ; description, `<ol>` d'étapes, `diagramLabel` à droite). Les étapes et `diagramLabel` reprennent la section 2.2 sauf indication.
+
+**Blog automatique** (H3 « Blog automatique » / « Self-publishing blog »)
+
+| Élément | FR | EN |
+|---|---|---|
+| Stack | n8n, Gemini, Telegram, API du site | n8n, Gemini, Telegram, site API |
+| Problème | Publier régulièrement demande de rédiger, mettre en forme et poster à la main. | Publishing regularly means writing, formatting and posting by hand. |
+| Ce que ça fait | J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le workflow l'enregistre via l'API du site, le blog l'affiche, et le bot me renvoie le lien. | I send a topic to a Telegram bot. Gemini writes the article, the workflow saves it through the site API, the blog displays it, and the bot replies with the link. |
+| Détail | Le workflow publie en appelant la même API que celle qui alimente ce site. Les articles de la section Blog arrivent par ce chemin. | The workflow publishes by calling the same API that feeds this site. The posts in the Blog section come in this way. |
+| Étapes | Telegram → Gemini → API → Lien | Telegram → Gemini → API → Link |
+
+**Recaps manga en vidéo** (H3 « Recaps manga en vidéo » / « Manga recap videos »)
+
+| Élément | FR | EN |
+|---|---|---|
+| Stack | n8n, Gemini, ElevenLabs, FFmpeg, Python | n8n, Gemini, ElevenLabs, FFmpeg, Python |
+| Problème | Un recap vidéo demande de lire le chapitre, écrire un script, enregistrer une voix et monter l'image : plusieurs heures pour une seule vidéo. | A recap video means reading the chapter, writing a script, recording a voice and editing the footage: hours of work for a single video. |
+| Ce que ça fait | J'envoie le titre d'un manga et un chapitre sur Telegram. Le workflow récupère les pages, fait écrire le script par Gemini, génère la voix off, puis monte une vidéo verticale sous-titrée qu'il me renvoie, prête pour TikTok. | I send a manga title and a chapter number on Telegram. The workflow fetches the pages, has Gemini write the script, generates the voice-over, then edits a subtitled vertical video and sends it back, ready for TikTok. |
+| Détail | Le montage est fait par des scripts Python et FFmpeg appelés depuis le workflow. Une version web du même outil existe, voir « Autres projets ». | The editing is done by Python and FFmpeg scripts called from the workflow. A web version of the same tool exists, see "Other projects". |
+| Étapes | Telegram → Pages → Gemini → Voix off → Montage → Vidéo | Telegram → Pages → Gemini → Voice-over → Editing → Video |
+
+**Pipeline éditorial Flux** (H3 « Pipeline éditorial Flux » / « Flux editorial pipeline »)
+
+| Élément | FR | EN |
+|---|---|---|
+| Stack | n8n, Gemini, Telegram, PostgreSQL | n8n, Gemini, Telegram, PostgreSQL |
+| Problème | Alimenter une appli de culture générale en contenus courts demande de suivre beaucoup de sources et de trier. | Feeding a general-knowledge app with short content means following many sources and sorting through them. |
+| Ce que ça fait | Le workflow lit une sélection de flux RSS, écarte les doublons et fait rédiger un résumé court par Gemini. Chaque carte m'arrive sur Telegram avec deux boutons, publier ou rejeter : rien n'est publié sans validation humaine. | The workflow reads a set of RSS feeds, drops duplicates and has Gemini draft a short summary. Each card reaches me on Telegram with two buttons, publish or reject, so nothing goes live without a human check. |
+| Contexte | Conçu pour Flux, un projet d'appli mobile de culture générale (projet archivé, le workflow reste une réalisation). | Built for Flux, a general-knowledge mobile app project (archived; the workflow stays as a finished piece of work). |
+| Étapes | Déclenchement planifié → RSS → Doublons → Gemini → Telegram → Publication | Scheduled trigger → RSS → Duplicates → Gemini → Telegram → Publication |
+
+**Ad Studio** (nouveau, **sans nom de client**)
+
+| Élément | FR | EN |
+|---|---|---|
+| Nom (H3) | Ad Studio | Ad Studio |
+| Stack | React, Vite, TypeScript, Fastify, PostgreSQL, API Claude, Docker | React, Vite, TypeScript, Fastify, PostgreSQL, Claude API, Docker |
+| Problème | Produire des visuels publicitaires fidèles à une charte graphique demande un graphiste, ou donne des résultats génériques avec les outils grand public. | Producing ad visuals that match a brand guide takes a designer, or gives generic results with mainstream tools. |
+| Ce que ça fait | Application web interne qui compose des fiches publicitaires pour Facebook à partir d'une charte de marque : gabarits à mises en page variées, bibliothèque d'images de fond, aperçu dans le fil Facebook, export en PNG. | Internal web app that builds Facebook ad cards from a brand guide: templates with varied layouts, a library of background images, a preview in the Facebook feed, PNG export. |
+| Détail | La mise en page suit des règles de design écrites ; l'IA est limitée à l'aide à la rédaction du texte, avec un plafond de dépense mensuel. | Layout follows written design rules; AI is limited to help with writing the copy, with a monthly spending cap. |
+| Étapes | Charte → Gabarit → Texte → Aperçu → Export PNG | Brand guide → Template → Copy → Preview → PNG export |
+| `diagramLabel` | Choix de la charte, d'un gabarit, rédaction du texte avec aide de l'IA, aperçu Facebook, export en image PNG. | Brand guide chosen, template picked, copy written with AI help, Facebook preview, PNG export. |
+
+Note : Ad Studio n'est pas un workflow n8n. Il est rangé ici parce que le BRIEF le demande ; le titre de bloc dit « workflows et outils » (intro ci-dessus).
+
+### 6.5 Autres projets
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre de bloc | **H2** | Autres projets | Other projects |
+| Libellé du lien | `a` | Voir ↗ | View ↗ |
+
+Chaque ligne : titre (H3, Bricolage 24), statut (pastille jaune), catégorie et tags (15, gris), 1 à 2 phrases. Aucune ligne n'a de lien public confirmé (voir 6.7) : **le lien « Voir ↗ » est absent partout** tant que l'utilisateur n'a pas répondu.
+
+**Manga Recap Studio**
+
+| Élément | FR | EN |
+|---|---|---|
+| Statut | En service, accès privé | In use, private access |
+| Catégorie | Application web, vidéo | Web app, video |
+| Texte | Version web du pipeline de recaps manga. On donne un titre et un chapitre, l'app écrit le script scène par scène avec Claude, on le corrige dans l'interface, puis elle génère la voix et monte une vidéo verticale avec sous-titres mot par mot. | Web version of the manga recap pipeline. You give a title and a chapter, the app writes the script scene by scene with Claude, you edit it in the interface, then it generates the voice and edits a vertical video with word-by-word subtitles. |
+| Tags | Python, FastAPI, React, Tailwind, FFmpeg, ElevenLabs, Docker | Python, FastAPI, React, Tailwind, FFmpeg, ElevenLabs, Docker |
+
+**Mass Gain Tracker**
+
+| Élément | FR | EN |
+|---|---|---|
+| Statut | Test interne Google Play | Internal testing on Google Play |
+| Catégorie | Application mobile (Android) | Mobile app (Android) |
+| Texte | Application Android de suivi de prise de masse : objectifs de calories et de macros ajustés toutes les deux semaines selon le poids, idées de repas par créneau, dîners préparés le dimanche et rappels pour ne plus oublier de manger. | Android app for tracking a muscle-gain diet: calorie and macro targets adjusted every two weeks from body weight, meal ideas for each slot, Sunday batch-cooked dinners, and reminders so meals are not forgotten. |
+| Tags | React Native, Expo, TypeScript, Fastify, PostgreSQL | React Native, Expo, TypeScript, Fastify, PostgreSQL |
+
+**Kibleo**
+
+| Élément | FR | EN |
+|---|---|---|
+| Statut | En production, pilote | Live, pilot phase |
+| Catégorie | SaaS B2B | B2B SaaS |
+| Texte | Outil de prospection pour trouver des TPE et PME à partir de l'annuaire officiel des entreprises françaises (SIRENE), avec filtres, fiche entreprise, listes, pipeline et relances. L'utilisateur contacte lui-même ses prospects : Kibleo n'envoie aucun e-mail à leur place. | Prospecting tool to find small and mid-sized French companies from the official business register (SIRENE), with filters, company pages, lists, a pipeline and follow-ups. Users contact prospects themselves: Kibleo sends no email on their behalf. |
+| Tags | TypeScript, React, Fastify, PostgreSQL (PostGIS), Docker | TypeScript, React, Fastify, PostgreSQL (PostGIS), Docker |
+
+**Pacy Gaming Studio**
+
+| Élément | FR | EN |
+|---|---|---|
+| Statut | En développement | In development |
+| Catégorie | Site vitrine | Showcase website |
+| Texte | Site vitrine d'un studio de jeux vidéo : catalogue de jeux, fiches, actualités, compte utilisateur, en français et en anglais. Pas encore en ligne. | Showcase website for a video game studio: game catalogue, game pages, news, user accounts, in French and English. Not online yet. |
+| Tags | Next.js, TypeScript, Tailwind, next-intl, Drizzle, SQLite | Next.js, TypeScript, Tailwind, next-intl, Drizzle, SQLite |
+
+### 6.6 États (DESIGN 8)
+
+| État | FR | EN |
+|---|---|---|
+| Vide (« Autres projets ») | Aucun autre projet publié pour le moment. | No other projects published yet. |
+| Erreur | La liste des projets n'a pas pu être chargée. Réessayez plus tard. | The project list could not be loaded. Please try again later. |
+| Lien d'erreur (`https://github.com/jack0237`) | Voir mes projets sur GitHub ↗ | See my projects on GitHub ↗ |
+| Libellé accessible | Voir mes projets sur GitHub (nouvel onglet) | See my projects on GitHub (opens in a new tab) |
+
+Note : l'erreur n'a de sens que si la liste vient d'une source distante ; la liste étant dans le code, ces états ne servent que si le développeur la charge autrement. Texte prêt si besoin.
+
+### 6.7 Liens retenus et écartés
+
+- **Retenu** : `https://relanceo.cloud/` (site public, noté comme tel dans le vault et le BRIEF).
+- **Écartés** : recap.siperizer.com (HTTP 401, authentification basique confirmée par `visual-asset-curator` : pas public) ; lien d'inscription au test interne Google Play de Mass Gain (réservé aux testeurs) ; app.kibleo.com et kibleo.com (le vault ne dit pas explicitement que le site est public et ouvert) ; dépôts GitHub de Kibleo, Mass Gain, Ad Studio (privés) ; Pacy Gaming Studio (pas déployé).
+
+### 6.8 Questions pour l'utilisateur
+
+1. **Kibleo** : kibleo.com est-il public, peut-on le lier ? Dire « en production, pilote » est-il acceptable ? Le texte ne cite ni EDGD ni les clients pilotes : c'est volontaire, à confirmer.
+2. **Pacy Gaming Studio** : est-ce un projet pour un client ou un tiers ? Peut-on publier le nom, et le site (non annoncé, local) peut-il être montré ? La ville (Yaoundé) n'est pas citée.
+3. **Blog automatique** : l'article part-il sans relecture ? Si oui, c'est ce que dit le texte ; sinon préciser une étape de validation.
+4. **Mass Gain Tracker** : accord pour le nommer en « test interne Google Play » alors que l'app est personnelle ? Le testeur (compte tiers) n'est pas cité.
+5. **Ad Studio** : mention « usage interne » et « en ligne » exactes ? Le client n'est pas nommé. Le type d'entreprise (conseil) non plus.
+6. **Manga Recap Studio** : le nom MangaDex et les titres de manga ne sont pas cités (droits). OK pour la mention « Claude » comme sur Kibleo ? La version n8n de l'Accueil dit « Gemini » : les deux outils diffèrent, le texte ne le masque pas.
+7. **Relanceo** : garder le paragraphe optionnel sur l'isolation des comptes (6.3) ?
+8. **Flux** : statut (archivé) et déclencheur planifié, toujours à confirmer (question 5 de la section 4).
+
+### 6.9 Sources utilisées
+
+Relanceo : `30_Resources/Relanceo.md`, section 2.2. Automatisations : section 2.2, `10_Projects/Manga Recap Pipeline`, archive Flux, repo `ad-studio` (README, SPEC, package.json), note de session Ad Studio. Manga Recap Studio : repo `manga-recap` (README, pyproject, frontend/package.json). Mass Gain : note vault et repo (README, package.json). Kibleo : note vault (journal jusqu'au 2026-11-25) et package.json des apps. Pacy Gaming Studio : note vault et package.json. Non ouverts : fichiers de secrets.
+
+Complément (info `visual-asset-curator`, 2026-12-05) : Manga Recap Studio est « en service, accès privé », sans lien. Aucune capture pour Manga Recap Studio ni Mass Gain Tracker (lignes sans image). Captures disponibles : Pacy Gaming Studio (maquette locale, site non publié : légende « maquette locale, site non publié » / « local mockup, site not published ») et Kibleo (application, données fictives : légende « données fictives » / « sample data »).

@@ -113,6 +113,8 @@
   --header-h: 64px;
   --hero-pad-top: var(--space-7);
   --hero-pad-bottom: var(--space-9);
+  --page-band-pad-top: var(--space-7);
+  --page-band-pad-bottom: var(--space-9);
   --section-pad: var(--space-10);
   --overlap: var(--space-11);
   --card-pad: var(--space-6) var(--space-5);
@@ -150,6 +152,8 @@
     --header-h: 76px;
     --hero-pad-top: 56px;
     --hero-pad-bottom: var(--space-10);
+    --page-band-pad-top: var(--space-9);
+    --page-band-pad-bottom: var(--space-10);
     --section-pad: var(--space-12);
     --overlap: 120px;
     --card-pad: 44px;

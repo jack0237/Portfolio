@@ -12,20 +12,31 @@ const desktop = (ext: string) =>
 const mobile = (ext: string) =>
   `${IMG}/relanceo-apercu-tableau-480.${ext} 480w, ${IMG}/relanceo-apercu-tableau-960.${ext} 960w`;
 
-// Carte Relanceo (DESIGN.md 6.2), réutilisée telle quelle par la page Projets au lot 2.
+// Carte Relanceo (DESIGN.md 6.2), réutilisée par la page Projets (DESIGN.md 8) : nom en h2 sous le H1
+// de la page (h3 sur l'Accueil, sous le h2 « Projets ») et paragraphe sur l'isolation des données.
 // Colonne gauche : accroche, problème, ce que ça fait. Colonne droite : capture, légende, Stack en
 // pastilles (comme les étapes des automatisations) et bouton ; sous 960 px, même ordre en une colonne.
 // Capture : page d'accueil de relanceo.cloud en 16:10 au bureau, recadrage de son aperçu du tableau
 // de bord sous 960 px (ASSETS.md), d'où <picture> plutôt que next/image ; un seul alt décrit les deux.
-export function RelanceoCard({ dict }: { dict: Dictionary }) {
+export function RelanceoCard({
+  dict,
+  headingLevel = 3,
+  note,
+}: {
+  dict: Dictionary;
+  headingLevel?: 2 | 3;
+  /** Paragraphe ajouté après « Ce que ça fait » (page Projets). */
+  note?: string;
+}) {
   const r = dict.home.projects.relanceo;
+  const Name = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="relanceo" aria-labelledby="relanceo-title">
       <div className="relanceo__text">
         <p className="pill">{r.meta}</p>
-        <h3 id="relanceo-title" className="relanceo__name">
+        <Name id="relanceo-title" className="relanceo__name">
           {r.name}
-        </h3>
+        </Name>
         <p className="relanceo__subtitle text-lead">{r.subtitle}</p>
 
         <div className="relanceo__block">
@@ -40,6 +51,7 @@ export function RelanceoCard({ dict }: { dict: Dictionary }) {
             ))}
           </ul>
         </div>
+        {note ? <p className="relanceo__block text-muted">{note}</p> : null}
       </div>
 
       <div className="relanceo__aside">

@@ -24,16 +24,24 @@ export const baseViewport: Viewport = {
   colorScheme: "light",
 };
 
-/** Métadonnées de l'Accueil (SEO.md 3.2, CONTENT.md 0) : hreflang réciproques + x-default. */
-export function homeMetadata(locale: Locale): Metadata {
-  const m = getDictionary(locale).meta;
-  const url = locale === "fr" ? "/" : "/en";
+/**
+ * Métadonnées d'une page refaite : title absolu, description, Open Graph et Twitter avec l'image de
+ * partage de l'Accueil, canonical propre à la langue, hreflang réciproques + x-default (FR).
+ */
+function refreshedMetadata(
+  locale: Locale,
+  paths: { fr: string; en: string },
+  m: { title: string; description: string; ogDescription: string }
+): Metadata {
+  const { ogLocale, ogAlt } = getDictionary(locale).meta;
+  const url = paths[locale];
+  const image = `/og/og-home-${locale}.png`;
   return {
     title: { absolute: m.title },
     description: m.description,
     alternates: {
       canonical: url,
-      languages: { fr: "/", en: "/en", "x-default": "/" },
+      languages: { fr: paths.fr, en: paths.en, "x-default": paths.fr },
     },
     openGraph: {
       type: "website",
@@ -41,45 +49,33 @@ export function homeMetadata(locale: Locale): Metadata {
       siteName: "Jack0237",
       title: m.title,
       description: m.ogDescription,
-      locale: m.ogLocale,
+      locale: ogLocale,
       alternateLocale: locale === "fr" ? ["en_US"] : ["fr_FR"],
-      images: [
-        {
-          url: `/og/og-home-${locale}.png`,
-          width: 1200,
-          height: 630,
-          alt: m.ogAlt,
-          type: "image/png",
-        },
-      ],
+      images: [{ url: image, width: 1200, height: 630, alt: ogAlt, type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
       creator: "@Jason_0237",
       title: m.title,
       description: m.ogDescription,
-      images: [{ url: `/og/og-home-${locale}.png`, alt: m.ogAlt }],
+      images: [{ url: image, alt: ogAlt }],
     },
   };
 }
 
-type PageKey = "projects" | "resume" | "blog";
+/** Métadonnées de l'Accueil (SEO.md 3.2, CONTENT.md 0). */
+export const homeMetadata = (locale: Locale) =>
+  refreshedMetadata(locale, { fr: "/", en: "/en" }, getDictionary(locale).meta);
+
+/** Métadonnées de la page Projets (CONTENT.md 6.1). */
+export const projectsMetadata = (locale: Locale) =>
+  refreshedMetadata(locale, { fr: "/projects", en: "/en/projects" }, getDictionary(locale).projects.meta);
+
+type PageKey = "resume" | "blog";
 
 // Pages héritées portées (SEO.md 2.2). Titres : propositions de seo-strategist ;
 // descriptions provisoires, à finaliser par content-writer avec la refonte de chaque page.
 const PAGES: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
-  projects: {
-    fr: {
-      title: "Projets de Wilfried NGUEGUIM, SaaS et automatisations",
-      description:
-        "Projets de Wilfried NGUEGUIM (Jack0237) : applications web, SaaS et automatisations n8n et IA, avec les liens vers les réalisations en ligne.",
-    },
-    en: {
-      title: "Wilfried NGUEGUIM projects: SaaS and automations",
-      description:
-        "Projects by Wilfried NGUEGUIM (Jack0237): web apps, SaaS products and n8n / AI automations, with links to the live work.",
-    },
-  },
   resume: {
     fr: {
       title: "CV de Wilfried NGUEGUIM, développeur full-stack",

@@ -34,6 +34,19 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
 
 **Choix du 2026-12-05 parmi les chartes colorées (`docs/directions/v2-couleur/`)** : mélange. **Hero et section Projets disposés comme A « Cobalt plein »** (hero pleine largeur coloré, carte Relanceo blanche qui chevauche le bas du hero). **Tout le reste disposé comme C « Jaune signal »**, et **couleurs + typographie de C** sur toute la page (jaune `#FFD43B`, encre `#16140F`, papier `#F7F5EE`, Bricolage Grotesque pour les titres, Mona Sans pour le texte, logo touche « J »). Remplace la direction A « Produit clair » pour la charte ; l'absence d'animation reste.
 
+**Accueil validé par l'utilisateur le 2026-12-05** (charte Jaune signal, stack et lien Relanceo sous la capture).
+
+**Lot 2 Projets, décisions du 2026-12-05** : « Autres projets » = **Manga Recap Studio, Mass Gain Tracker, Kibleo, Pacy Gaming Studio** (en plus de Relanceo et des automatisations n8n, Ad Studio sans nom de client). La liste est **gérée dans le code** (textes FR/EN versionnés, comme Relanceo), pas dans la collection `projects` de l'API (vide). Après les textes (CONTENT §6) :
+- **Kibleo** est lié à https://kibleo.com/, statut « En production, pilote », sans EDGD ni clients.
+- **PGS** est présenté avec sa capture, légende « maquette locale, site non publié », statut « en développement ».
+- **Mass Gain Tracker** et **Manga Recap Studio** n'ont pas d'image pour l'instant.
+- La description d'**Ad Studio** est confirmée exacte.
+- Autres points de CONTENT §6 tranchés par défaut :
+  - le paragraphe Relanceo sur l'isolation des données est gardé ;
+  - le blog est décrit sans relecture ;
+  - Mass Gain est en « test interne Google Play » ;
+  - Flux est archivé.
+
 **Données** : Firebase est abandonné depuis le 2026-09-27. Le site lit l'API auto-hébergée `https://api.jack0237.com` (repo `portfolio-api`, voir `docs/MIGRATION.md`). Les mentions de Firebase plus bas sont historiques.
 
 ## Objectifs

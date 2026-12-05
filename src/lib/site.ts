@@ -3,6 +3,7 @@ export const SITE_URL = "https://jack0237.com";
 export const CONTACT_EMAIL = "jasonngueguim@gmail.com";
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 export const RELANCEO_URL = "https://relanceo.cloud/";
+export const KIBLEO_URL = "https://kibleo.com/";
 export const CV_PATH = "/CV-Wilfried-NGUEGUIM.pdf";
 
 export const SOCIALS = [

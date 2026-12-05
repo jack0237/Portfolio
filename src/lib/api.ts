@@ -40,17 +40,6 @@ export type BlogPost = Meta & {
   timestamp?: number;
 };
 
-export type Project = Meta & {
-  title: string;
-  description?: string;
-  image?: string;
-  tags?: string[];
-  category?: string;
-  status?: string;
-  link?: string;
-  sortOrder?: number;
-};
-
 export type Experience = Meta & {
   title: string;
   company?: string;
@@ -152,7 +141,6 @@ export async function getBlogPost(id: string): Promise<BlogPost | null> {
   return toPost((await res.json()) as Partial<BlogPost>);
 }
 
-export const getProjects = () => readList<Project>("projects");
 export const getExperiences = () => readList<Experience>("experiences");
 export const getSkills = () => readList<Skill>("skills");
 export const getCertifications = () => readList<Certification>("certifications");
