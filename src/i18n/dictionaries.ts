@@ -1,18 +1,21 @@
-// Textes publics FR / EN, repris de docs/CONTENT.md (validé le 2026-09-25).
-// Règle : aucun tiret cadratin, aucune donnée inventée. Les capitales sont appliquées en CSS.
+// Textes publics FR / EN. Accueil repris de docs/CONTENT.md (refonte 2, validé le 2026-12-05 :
+// phrase de valeur V3, Flux gardé, aucune mention de gratuité).
+// Règles : aucun tiret cadratin, aucune donnée inventée, casse normale (aucune capitale forcée en CSS).
+// Espaces insécables (U+00A0) avant « ? », « : » et « ! » dans les textes français.
 import type { Locale } from "@/lib/site";
 
-export type FlowCard = {
+export type Automation = {
   id: string;
-  fig: string;
   name: string;
+  stack: string;
   description: string;
   note?: string;
-  stack: string[];
-  diagramLabel: string;
   steps: string[];
-  voice?: string;
+  diagramLabel: string;
 };
+
+export type Service = { title: string; text: string; stack: string };
+export type StackGroup = { label: string; tools: string };
 
 const fr = {
   locale: "fr" as Locale,
@@ -20,7 +23,7 @@ const fr = {
   meta: {
     title: "Wilfried NGUEGUIM | Dev full-stack & automatisation IA",
     description:
-      "Wilfried NGUEGUIM (Jack0237), développeur full-stack : sites, applis web et mobiles, automatisations n8n et IA. Projets en production, blog et contact.",
+      "Wilfried NGUEGUIM (Jack0237), développeur full-stack : applis web et mobiles, automatisations n8n et IA. Relanceo en ligne, projets, blog et contact.",
     ogDescription: "Dev full-stack et automatisation n8n / IA. Projets, services et blog.",
     ogAlt: "Wilfried NGUEGUIM, dev full-stack et automatisation IA",
     jobTitle: "Développeur full-stack et automatisation IA",
@@ -33,51 +36,44 @@ const fr = {
     resume: "CV",
     blog: "Blog",
     contact: "Contact",
-    menuOpen: "Ouvrir le menu",
-    menuClose: "Fermer le menu",
-    menuDialog: "Menu",
+    menu: "Menu",
   },
-  lang: { group: "Langue du site" },
-  contactTab: "Me contacter",
+  lang: {
+    group: "Langue du site",
+    /** Lien vers l'autre langue dans le menu mobile, écrit dans la langue cible. */
+    other: "English",
+    otherLang: "en" as Locale,
+  },
   newTab: "nouvel onglet",
   footer: {
-    title: "Dev full-stack & automatisation IA",
+    role: "Dev full-stack & automatisation IA",
     pages: "Pages",
     profiles: "Profils",
-    contact: "Contact",
-    cv: "Télécharger mon CV",
+    cvTitle: "CV",
+    cv: "Télécharger mon CV (PDF)",
     updated: "Mise à jour :",
-    top: "Haut",
-    topAria: "Revenir en haut de la page",
-  },
-  motion: {
-    label: "Réduire les animations",
-    hint: "Par défaut, le site suit le réglage de votre appareil.",
-    system: "Votre appareil demande déjà moins d'animations.",
   },
   home: {
-    steps: ["Étape 01", "Étape 02 · Projets", "Étape 03 · Services", "Étape 04 · Stack", "Étape 05 · Blog", "Étape 06 · Contact"],
     hero: {
-      firstName: "Wilfried",
-      lastName: "NGUEGUIM",
+      availability: "Disponible en CDI et en freelance",
+      name: "Wilfried NGUEGUIM",
       title: "Dev full-stack & automatisation IA",
       value:
-        "Je construis des applis web et mobiles, et des automatisations n8n et IA. Ce que je livre tourne en production.",
-      signature: "alias Jack0237",
+        "Je développe des applis web et mobiles, et j'automatise les tâches répétitives avec n8n et l'IA. Mon dernier produit, Relanceo, est en ligne.",
       ctaProjects: "Voir mes projets",
       ctaContact: "Me contacter",
-      portraitAlt: "Portrait de Wilfried NGUEGUIM",
+      profilesLabel: "Profils et e-mail",
     },
     projects: {
       title: "Projets",
+      all: "Tous les projets",
       relanceo: {
-        fig: "Fig. 01 · SaaS · En production",
+        meta: "SaaS, en production",
         name: "Relanceo",
-        subtitle:
-          "Le suivi des factures et la relance des impayés, pour les TPE et les indépendants.",
+        subtitle: "Le suivi des factures et la relance des impayés, pour les TPE et les indépendants.",
         problemLabel: "Le problème",
         problem:
-          "Relancer un client qui tarde à payer prend du temps et finit souvent par passer à la trappe. Pour une TPE ou un indépendant, chaque retard pèse directement sur la trésorerie.",
+          "Relancer un client qui tarde à payer prend du temps et finit souvent par passer à la trappe. Pour une TPE ou un indépendant, chaque retard pèse sur la trésorerie.",
         doesLabel: "Ce que ça fait",
         does: [
           "Suit chaque facture et envoie les relances par e-mail au bon moment, au nom de l'entreprise.",
@@ -85,112 +81,100 @@ const fr = {
           "Permet de travailler à plusieurs sur un même compte, avec invitations et rôles.",
         ],
         stackLabel: "Stack",
-        stack: ["React", "TypeScript", "Node.js", "Fastify", "PostgreSQL", "Docker"],
-        voice:
-          "« Mon premier produit conçu pour des clients extérieurs. Une règle que je ne négocie pas : aucune relance ne part après un paiement. »",
+        stack: "React, TypeScript, Node.js, Fastify, PostgreSQL, Docker",
         cta: "Voir Relanceo en ligne",
-        ctaAria: "Voir Relanceo en ligne (nouvel onglet)",
+        alt: "Page d'accueil de Relanceo : titre « Le copilote calme de votre trésorerie » et boutons de création de compte.",
+        caption: "relanceo.cloud, page d'accueil, capturée le 5 décembre 2026.",
       },
       automations: {
         title: "Automatisations n8n / IA",
-        carouselLabel: "Automatisations n8n et IA",
-        prev: "Automatisation précédente",
-        next: "Automatisation suivante",
-        cards: [
+        stackLabel: "Stack :",
+        items: [
           {
             id: "blog",
-            fig: "Fig. 02 · n8n · IA · API",
             name: "Blog automatique",
+            stack: "n8n, Gemini, Telegram, API du site",
             description:
-              "J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le workflow le publie via l'API de ce site, le blog l'affiche aussitôt, et le bot me renvoie le lien.",
-            note: "Les articles de la scène Blog, plus bas, arrivent par ce chemin.",
-            stack: ["n8n", "Gemini", "PostgreSQL", "Telegram"],
-            diagramLabel:
-              "Message Telegram, rédaction par Gemini, publication via l'API du site, confirmation avec le lien de l'article.",
+              "J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le workflow l'enregistre dans la base du site, le blog l'affiche, et le bot me renvoie le lien.",
+            note: "Les articles de la section Blog, plus bas, arrivent par ce chemin.",
             steps: ["Telegram", "Gemini", "API", "Lien"],
+            diagramLabel:
+              "Message Telegram, rédaction par Gemini, enregistrement via l'API du site, envoi du lien de l'article.",
           },
           {
             id: "manga",
-            fig: "Fig. 03 · n8n · IA · Vidéo",
             name: "Recaps manga en vidéo",
+            stack: "n8n, Gemini, ElevenLabs, FFmpeg, Python",
             description:
               "J'envoie le titre d'un manga et un chapitre sur Telegram. Le workflow récupère les pages, fait écrire le script par Gemini, génère la voix off, puis monte une vidéo verticale sous-titrée qu'il me renvoie, prête pour TikTok.",
-            stack: ["n8n", "Gemini", "ElevenLabs", "Whisper", "FFmpeg", "Python"],
+            steps: ["Telegram", "Pages", "Gemini", "Voix off", "Montage", "Vidéo"],
             diagramLabel:
               "Message Telegram, récupération des pages, script écrit par Gemini, voix off, montage vidéo, envoi de la vidéo sur Telegram.",
-            steps: ["Telegram", "Pages", "Gemini", "Voix off", "Montage", "Vidéo"],
-            voice:
-              "« L'IA a été la partie rapide. Faire passer la vidéo sous la taille limite de Telegram a pris plus longtemps. »",
           },
           {
             id: "flux",
-            fig: "Fig. 04 · n8n · IA · API",
             name: "Pipeline éditorial Flux",
+            stack: "n8n, Gemini, Telegram, PostgreSQL",
             description:
-              "Chaque matin, le workflow lit une sélection de flux RSS, écarte les doublons et fait rédiger un résumé court par Gemini. Chaque carte m'arrive sur Telegram avec deux boutons, publier ou rejeter : rien n'est publié sans validation humaine.",
-            note: "Pour Flux, une appli mobile de culture générale en cours de développement.",
-            stack: ["n8n", "Gemini", "Telegram", "Fastify", "PostgreSQL"],
+              "Le workflow lit une sélection de flux RSS, écarte les doublons et fait rédiger un résumé court par Gemini. Chaque carte m'arrive sur Telegram avec deux boutons, publier ou rejeter : rien n'est publié sans validation humaine.",
+            note: "Conçu pour Flux, un projet d'appli mobile de culture générale.",
+            steps: ["Déclenchement planifié", "RSS", "Doublons", "Gemini", "Telegram", "Publication"],
             diagramLabel:
-              "Déclenchement chaque matin, lecture des flux RSS, suppression des doublons, résumé par Gemini, validation sur Telegram, publication via l'API.",
-            steps: ["Chaque matin", "RSS", "Doublons", "Gemini", "Validation", "API"],
+              "Déclenchement planifié, lecture des flux RSS, suppression des doublons, résumé par Gemini, validation sur Telegram, publication.",
           },
-        ] as FlowCard[],
-        all: "Tous les projets",
+        ] as Automation[],
       },
     },
     services: {
       title: "Services",
-      voice: "« Dites-moi ce qui vous ralentit, on part de là. »",
-      cards: [
+      intro: "Je prends des missions de développement web, mobile et d'automatisation, en CDI ou en freelance.",
+      cta: "Discuter d'une mission",
+      items: [
         {
           title: "Sites et applis web",
-          text: "Un site rapide ou une application métier sur mesure, en ligne et facile à faire évoluer. De la maquette au déploiement.",
-          stack: ["React", "Next.js", "Node.js", "PostgreSQL"],
+          text: "Un site rapide ou une application métier sur mesure, en ligne et facile à faire évoluer, de la maquette au déploiement.",
+          stack: "React, Next.js, Node.js, PostgreSQL",
         },
         {
           title: "Applis mobiles",
           text: "Une appli iOS et Android à partir d'une seule base de code, reliée à votre back-office ou à votre API.",
-          stack: ["React Native", "Expo", "Flutter"],
+          stack: "React Native, Expo",
         },
         {
           title: "Automatisations n8n / IA",
-          text: "Les tâches répétitives confiées à un workflow n8n, avec de l'IA quand elle apporte vraiment quelque chose et une validation humaine là où il en faut.",
-          stack: ["n8n", "Gemini", "Claude", "Telegram"],
+          text: "Les tâches répétitives confiées à un workflow n8n, avec de l'IA quand elle apporte quelque chose et une validation humaine là où il en faut.",
+          stack: "n8n, Gemini, Claude, Telegram",
         },
-      ],
-      cta: "Discuter d'une mission",
+      ] as Service[],
     },
     stack: {
       title: "Stack",
       intro: "Les outils derrière les projets de cette page.",
       groups: [
-        { label: "Front", aria: "Outils front-end", tools: ["react"] },
-        { label: "Back", aria: "Outils back-end", tools: ["nodejs", "express", "postgresql"] },
-        { label: "Mobile", aria: "Outils mobiles", tools: ["expo", "flutter"] },
-        { label: "Automatisation / IA", aria: "Outils d'automatisation et d'IA", tools: ["n8n", "gemini"] },
-        { label: "Infra", aria: "Outils d'infrastructure", tools: ["docker", "traefik", "firebase", "supabase"] },
-      ],
-      gemini: "API Gemini",
+        { label: "Front", tools: "React, Next.js, TypeScript" },
+        { label: "Back", tools: "Node.js, Fastify, PostgreSQL" },
+        { label: "Mobile", tools: "React Native, Expo" },
+        { label: "Automatisation / IA", tools: "n8n, API Gemini, API Claude" },
+        { label: "Infra", tools: "Docker, Traefik" },
+      ] as StackGroup[],
     },
     blog: {
       title: "Blog",
-      voice: "« Mon journal de bord : automatisation, IA et développement web. »",
-      minRead: "min de lecture",
-      read: "Lire",
-      readAria: "Lire l'article :",
-      otherLangBadge: "EN",
-      otherLangAria: "Article en anglais",
       all: "Tout le blog",
-      empty: "« Le journal de bord s'ouvre bientôt. Les premiers articles arrivent. »",
-      emptyLink: "Aller au blog",
+      minRead: "min de lecture",
+      readAria: "Lire l'article :",
+      /** Mention affichée quand la langue de l'article diffère de celle de la page. */
+      inLang: { fr: "en français", en: "en anglais" } as Record<Locale, string>,
+      empty: "Aucun article à afficher pour le moment.",
+      emptyLink: "Voir le blog",
     },
     contact: {
       title: "Parlons-en",
-      voice: "« Un poste à pourvoir, une mission ou un projet à lancer ? Racontez-moi. »",
-      cta: "Me contacter",
+      text: "Vous recrutez, vous avez une mission ou un projet à lancer ? Écrivez-moi : il est utile d'indiquer le contexte, ce que vous attendez et l'échéance si elle existe.",
+      cta: "M'écrire",
       cv: "Télécharger mon CV",
-      cvAria: "Télécharger mon CV (PDF)",
-      signature: "Jack0237",
+      cvSuffix: " (PDF)",
+      profilesLabel: "Profils et e-mail",
     },
   },
   notFound: {
@@ -208,7 +192,7 @@ const en: Dictionary = {
   meta: {
     title: "Wilfried NGUEGUIM | Full-stack & AI automation developer",
     description:
-      "Wilfried NGUEGUIM (Jack0237), full-stack developer: websites, web and mobile apps, n8n and AI automations. Live projects, blog and contact details.",
+      "Wilfried NGUEGUIM (Jack0237), full-stack developer: web and mobile apps, n8n and AI automations. Relanceo is live. Projects, blog and contact.",
     ogDescription: "Full-stack developer and n8n / AI automation. Projects, services and blog.",
     ogAlt: "Wilfried NGUEGUIM, full-stack and AI automation developer",
     jobTitle: "Full-stack and AI automation developer",
@@ -221,162 +205,143 @@ const en: Dictionary = {
     resume: "Resume",
     blog: "Blog",
     contact: "Contact",
-    menuOpen: "Open menu",
-    menuClose: "Close menu",
-    menuDialog: "Menu",
+    menu: "Menu",
   },
-  lang: { group: "Site language" },
-  contactTab: "Contact me",
+  lang: {
+    group: "Site language",
+    other: "Français",
+    otherLang: "fr",
+  },
   newTab: "opens in a new tab",
   footer: {
-    title: "Full-stack & AI automation developer",
+    role: "Full-stack & AI automation developer",
     pages: "Pages",
     profiles: "Profiles",
-    contact: "Contact",
-    cv: "Download my resume (in French)",
+    cvTitle: "Resume",
+    cv: "Download my resume (PDF, in French)",
     updated: "Updated:",
-    top: "Top",
-    topAria: "Back to top of page",
-  },
-  motion: {
-    label: "Reduce motion",
-    hint: "By default, the site follows your device setting.",
-    system: "Your device already asks for less motion.",
   },
   home: {
-    steps: ["Step 01", "Step 02 · Projects", "Step 03 · Services", "Step 04 · Stack", "Step 05 · Blog", "Step 06 · Contact"],
     hero: {
-      firstName: "Wilfried",
-      lastName: "NGUEGUIM",
+      availability: "Open to full-time roles and freelance work",
+      name: "Wilfried NGUEGUIM",
       title: "Full-stack & AI automation developer",
-      value: "I build web and mobile apps, and n8n and AI automations. What I ship runs in production.",
-      signature: "aka Jack0237",
+      value:
+        "I develop web and mobile apps, and I automate repetitive tasks with n8n and AI. My latest product, Relanceo, is live.",
       ctaProjects: "See my projects",
       ctaContact: "Contact me",
-      portraitAlt: "Portrait of Wilfried NGUEGUIM",
+      profilesLabel: "Profiles and email",
     },
     projects: {
       title: "Projects",
+      all: "All projects",
       relanceo: {
-        fig: "Fig. 01 · SaaS · Live",
+        meta: "SaaS, live",
         name: "Relanceo",
         subtitle: "Invoice tracking and late-payment reminders for small businesses and freelancers.",
         problemLabel: "The problem",
         problem:
-          "Chasing a client who pays late takes time, and it is easy to let it slide. For a small business or a freelancer, every late invoice hits cash flow directly.",
+          "Chasing a client who pays late takes time, and it is easy to let it slide. For a small business or a freelancer, every late invoice weighs on cash flow.",
         doesLabel: "What it does",
         does: [
           "Tracks every invoice and sends email reminders at the right time, under the company's own name.",
           "Stops reminders as soon as an invoice is marked as paid.",
-          "Lets a whole team share one account, with invitations and roles.",
+          "Lets a team share one account, with invitations and roles.",
         ],
         stackLabel: "Stack",
-        stack: ["React", "TypeScript", "Node.js", "Fastify", "PostgreSQL", "Docker"],
-        voice:
-          "“My first product built for outside customers. One rule I never bend: no reminder goes out once an invoice is paid.”",
+        stack: "React, TypeScript, Node.js, Fastify, PostgreSQL, Docker",
         cta: "See Relanceo live",
-        ctaAria: "See Relanceo live (opens in a new tab)",
+        alt: "Relanceo home page: the headline “Le copilote calme de votre trésorerie” and the sign-up buttons.",
+        caption: "relanceo.cloud, home page, captured on 5 December 2026.",
       },
       automations: {
         title: "n8n / AI automations",
-        carouselLabel: "n8n and AI automations",
-        prev: "Previous automation",
-        next: "Next automation",
-        cards: [
+        stackLabel: "Stack:",
+        items: [
           {
             id: "blog",
-            fig: "Fig. 02 · n8n · AI · API",
             name: "Self-publishing blog",
+            stack: "n8n, Gemini, Telegram, site API",
             description:
-              "I send a topic to a Telegram bot. Gemini writes the article, the workflow publishes it through this site's API, the blog shows it right away, and the bot replies with the link.",
+              "I send a topic to a Telegram bot. Gemini writes the article, the workflow saves it to the site's database, the blog displays it, and the bot replies with the link.",
             note: "The posts in the Blog section below come in this way.",
-            stack: ["n8n", "Gemini", "PostgreSQL", "Telegram"],
-            diagramLabel:
-              "Telegram message, article written by Gemini, published through the site API, confirmation with the article link.",
             steps: ["Telegram", "Gemini", "API", "Link"],
+            diagramLabel:
+              "Telegram message, article written by Gemini, saved through the site API, article link sent back.",
           },
           {
             id: "manga",
-            fig: "Fig. 03 · n8n · AI · Video",
             name: "Manga recap videos",
+            stack: "n8n, Gemini, ElevenLabs, FFmpeg, Python",
             description:
               "I send a manga title and a chapter number on Telegram. The workflow fetches the pages, has Gemini write the script, generates the voice-over, then edits a subtitled vertical video and sends it back, ready for TikTok.",
-            stack: ["n8n", "Gemini", "ElevenLabs", "Whisper", "FFmpeg", "Python"],
+            steps: ["Telegram", "Pages", "Gemini", "Voice-over", "Editing", "Video"],
             diagramLabel:
               "Telegram message, page retrieval, script written by Gemini, voice-over, video editing, video sent back on Telegram.",
-            steps: ["Telegram", "Pages", "Gemini", "Voice-over", "Editing", "Video"],
-            voice:
-              "“The AI part was quick. Keeping the video under Telegram's file size limit took longer.”",
           },
           {
             id: "flux",
-            fig: "Fig. 04 · n8n · AI · API",
             name: "Flux editorial pipeline",
+            stack: "n8n, Gemini, Telegram, PostgreSQL",
             description:
-              "Every morning, the workflow reads a set of RSS feeds, drops duplicates and has Gemini draft a short summary. Each card reaches me on Telegram with two buttons, publish or reject, so nothing goes live without a human check.",
-            note: "Built for Flux, a general-knowledge mobile app currently in development.",
-            stack: ["n8n", "Gemini", "Telegram", "Fastify", "PostgreSQL"],
+              "The workflow reads a set of RSS feeds, drops duplicates and has Gemini draft a short summary. Each card reaches me on Telegram with two buttons, publish or reject, so nothing goes live without a human check.",
+            note: "Built for Flux, a general-knowledge mobile app project.",
+            steps: ["Scheduled trigger", "RSS", "Duplicates", "Gemini", "Telegram", "Publication"],
             diagramLabel:
-              "Daily morning trigger, RSS feeds read, duplicates removed, summary by Gemini, approval on Telegram, publication through the API.",
-            steps: ["Every morning", "RSS", "Duplicates", "Gemini", "Approval", "API"],
+              "Scheduled trigger, RSS feeds read, duplicates removed, summary by Gemini, approval on Telegram, publication.",
           },
         ],
-        all: "All projects",
       },
     },
     services: {
       title: "Services",
-      voice: "“Tell me what slows you down. We start there.”",
-      cards: [
+      intro: "I take on web, mobile and automation work, as a full-time hire or as a freelancer.",
+      cta: "Discuss a project",
+      items: [
         {
           title: "Websites and web apps",
-          text: "A fast website or a custom business app, live and easy to extend. From mockup to deployment.",
-          stack: ["React", "Next.js", "Node.js", "PostgreSQL"],
+          text: "A fast website or a custom business app, live and easy to extend, from mockup to deployment.",
+          stack: "React, Next.js, Node.js, PostgreSQL",
         },
         {
           title: "Mobile apps",
           text: "One codebase for an iOS and Android app, connected to your back office or API.",
-          stack: ["React Native", "Expo", "Flutter"],
+          stack: "React Native, Expo",
         },
         {
           title: "n8n / AI automations",
-          text: "Repetitive tasks handed over to an n8n workflow, with AI where it actually helps and a human check where one is needed.",
-          stack: ["n8n", "Gemini", "Claude", "Telegram"],
+          text: "Repetitive tasks handed over to an n8n workflow, with AI where it helps and a human check where one is needed.",
+          stack: "n8n, Gemini, Claude, Telegram",
         },
       ],
-      cta: "Discuss a freelance project",
     },
     stack: {
       title: "Stack",
       intro: "The tools behind the projects on this page.",
       groups: [
-        { label: "Front end", aria: "Front-end tools", tools: ["react"] },
-        { label: "Back end", aria: "Back-end tools", tools: ["nodejs", "express", "postgresql"] },
-        { label: "Mobile", aria: "Mobile tools", tools: ["expo", "flutter"] },
-        { label: "Automation / AI", aria: "Automation and AI tools", tools: ["n8n", "gemini"] },
-        { label: "Infra", aria: "Infrastructure tools", tools: ["docker", "traefik", "firebase", "supabase"] },
+        { label: "Front end", tools: "React, Next.js, TypeScript" },
+        { label: "Back end", tools: "Node.js, Fastify, PostgreSQL" },
+        { label: "Mobile", tools: "React Native, Expo" },
+        { label: "Automation / AI", tools: "n8n, Gemini API, Claude API" },
+        { label: "Infra", tools: "Docker, Traefik" },
       ],
-      gemini: "Gemini API",
     },
     blog: {
       title: "Blog",
-      voice: "“My logbook: automation, AI and web development.”",
+      all: "All posts",
       minRead: "min read",
-      read: "Read",
       readAria: "Read the article:",
-      otherLangBadge: "FR",
-      otherLangAria: "Article in French",
-      all: "All blog posts",
-      empty: "“The logbook opens soon. The first posts are on their way.”",
+      inLang: { fr: "in French", en: "in English" },
+      empty: "No posts to show right now.",
       emptyLink: "Go to the blog",
     },
     contact: {
       title: "Let's talk",
-      voice: "“A role to fill, a freelance job or a product to launch? Tell me about it.”",
-      cta: "Contact me",
+      text: "Hiring, or have a project to start? Write to me: it helps to include the context, what you expect and the deadline if there is one.",
+      cta: "Write to me",
       cv: "Download my resume (in French)",
-      cvAria: "Download my resume (PDF, in French)",
-      signature: "Jack0237",
+      cvSuffix: ", PDF",
+      profilesLabel: "Profiles and email",
     },
   },
   notFound: {

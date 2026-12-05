@@ -20,8 +20,8 @@ export const baseMetadata: Metadata = {
 };
 
 export const baseViewport: Viewport = {
-  themeColor: "#07090B",
-  colorScheme: "dark",
+  themeColor: "#FAFAF8",
+  colorScheme: "light",
 };
 
 /** Métadonnées de l'Accueil (SEO.md 3.2, CONTENT.md 0) : hreflang réciproques + x-default. */

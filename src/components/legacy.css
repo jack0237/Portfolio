@@ -33,7 +33,8 @@
   font-family: "Manrope", system-ui, sans-serif;
   min-height: 100vh;
 }
-.legacy a { color: inherit; }
+/* Le socle souligne les liens en cobalt (DESIGN 2.1) : le contenu hérité garde son ancien rendu. */
+.legacy a { color: inherit; text-decoration: none; transition: none; }
 
 .legacy-container {
   width: 100%;
@@ -60,7 +61,7 @@
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
-html[data-motion="reduced"] .legacy .page-transition { animation: none; }
+@media (prefers-reduced-motion: reduce) { .legacy .page-transition { animation: none; } }
 
 .legacy .material-symbols-outlined {
   font-family: "Material Symbols Outlined";
@@ -79,5 +80,6 @@ html[data-motion="reduced"] .legacy .page-transition { animation: none; }
 }
 .legacy-empty { padding: 4rem 0; text-align: center; color: var(--on-surface-variant); }
 
-/* L'ancien body avait overflow-x: hidden ; le halo fixe de Projets dépasse à droite. */
-html:has(main.legacy) { overflow-x: clip; }
+/* Le halo fixe et la barre de filtres de Projets dépassent à droite : contain: paint les
+   découpe au bord de <main> (le halo devient relatif à <main>, le sticky reste fonctionnel). */
+main.legacy { contain: paint; }

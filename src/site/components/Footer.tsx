@@ -9,20 +9,21 @@ import {
   localePath,
   type Locale,
 } from "@/lib/site";
-import { MotionToggle } from "@/site/motion/MotionToggle";
-import { Icon } from "./Icon";
+import { ExternalLink } from "./ExternalLink";
 import { LangSwitch, type Alternates } from "./LangSwitch";
 
+/** Date réelle du build (next.config.ts), au format long de la langue de la page. */
 export function formatBuildDate(locale: Locale) {
-  const d = new Date(BUILD_DATE_ISO);
   return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
-    day: "2-digit",
-    month: "short",
+    day: "numeric",
+    month: "long",
     year: "numeric",
     timeZone: "Europe/Paris",
-  }).format(d);
+  }).format(new Date(BUILD_DATE_ISO));
 }
 
+// Pied de page global (DESIGN.md 5, composants globaux) : identité, pages, profils, CV,
+// puis date de mise à jour et langue. Colonnes empilées sur mobile, dans le même ordre.
 export function Footer({
   locale,
   dict,
@@ -33,7 +34,6 @@ export function Footer({
   alternates: Alternates;
 }) {
   const f = dict.footer;
-  const year = new Date(BUILD_DATE_ISO).getFullYear();
   const pages = [
     { label: dict.nav.projects, href: localePath(locale, "/projects") },
     { label: dict.nav.resume, href: localePath(locale, "/resume") },
@@ -42,18 +42,15 @@ export function Footer({
   ];
 
   return (
-    <footer className="footer">
+    <footer className="site-footer">
       <div className="container">
-        <div className="footer__grid">
+        <div className="site-footer__grid">
           <div>
-            <p className="footer__sig">Jack0237</p>
-            <p className="footer__id">
-              <strong>Wilfried NGUEGUIM</strong>
-              {f.title}
-            </p>
+            <p className="site-footer__title">Jack0237</p>
+            <p className="site-footer__role">{f.role}</p>
           </div>
-          <div className="footer__col">
-            <p className="meta footer__label">{f.pages}</p>
+          <nav aria-label={f.pages}>
+            <p className="site-footer__title">{f.pages}</p>
             <ul role="list">
               {pages.map((p) => (
                 <li key={p.href}>
@@ -61,47 +58,35 @@ export function Footer({
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="footer__col">
-            <p className="meta footer__label">{f.profiles}</p>
+          </nav>
+          <div>
+            <p className="site-footer__title">{f.profiles}</p>
             <ul role="list">
               {SOCIALS.map((s) => (
                 <li key={s.key}>
-                  <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} (${dict.newTab})`}>
+                  <ExternalLink href={s.href} newTab={dict.newTab}>
                     {s.label}
-                    <Icon name="arrow-up-right" />
-                  </a>
+                  </ExternalLink>
                 </li>
               ))}
-            </ul>
-          </div>
-          <div className="footer__col">
-            <p className="meta footer__label">{f.contact}</p>
-            <ul role="list">
               <li>
                 <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
               </li>
-              <li>
-                <a href={CV_PATH} download>
-                  {f.cv}
-                  <Icon name="arrow-down" />
-                </a>
-              </li>
             </ul>
-            <MotionToggle labels={dict.motion} />
+          </div>
+          <div>
+            <p className="site-footer__title">{f.cvTitle}</p>
+            <a href={CV_PATH} download>
+              {f.cv}
+            </a>
           </div>
         </div>
 
-        <div className="footer__bottom meta">
-          <span>© {year} Wilfried NGUEGUIM</span>
-          <span>
+        <div className="site-footer__bottom">
+          <p>
             {f.updated} <time dateTime={BUILD_DATE_ISO.slice(0, 10)}>{formatBuildDate(locale)}</time>
-          </span>
+          </p>
           <LangSwitch locale={locale} alternates={alternates} groupLabel={dict.lang.group} />
-          <a className="footer__top" href="#top" aria-label={f.topAria}>
-            <Icon name="arrow-up" />
-            {f.top}
-          </a>
         </div>
       </div>
     </footer>

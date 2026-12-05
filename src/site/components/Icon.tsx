@@ -1,42 +1,25 @@
-// Icônes Lucide (ISC), trait 1,5 px, extrémités carrées (ASSETS.md 8).
-// Les flèches sont des SVG : Mona Sans ne contient ni → ni ↗.
+// Icône Lucide (ISC), 20 px, trait 1,5 px, currentColor (DESIGN.md 6, asset n° 7).
+// Une seule icône utile : le téléchargement du CV. Le menu mobile est un bouton texte.
 const PATHS = {
-  "arrow-right": "M5 12h14M12 5l7 7-7 7",
-  "arrow-left": "m12 19-7-7 7-7M19 12H5",
-  "arrow-up-right": "M7 7h10v10M7 17 17 7",
-  "arrow-down": "M12 5v14M19 12l-7 7-7-7",
-  "arrow-up": "m5 12 7-7 7 7M12 19V5",
-  menu: "M4 5h16M4 12h16M4 19h16",
-  x: "M18 6 6 18M6 6l12 12",
+  download: "M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5",
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, className }: { name: IconName; className?: string }) {
+export function Icon({ name }: { name: IconName }) {
   return (
     <svg
-      className={className ? `icon ${className}` : "icon"}
+      className="icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
       <path d={PATHS[name]} />
     </svg>
-  );
-}
-
-export function Crosses() {
-  return (
-    <span className="crosses" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
   );
 }
