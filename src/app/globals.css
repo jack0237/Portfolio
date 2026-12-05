@@ -284,9 +284,17 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
 }
 
 /* Sous 360 px, logo, FR / EN et « Menu » ne tiennent pas sur une ligne : la touche seule reste
-   (le lien garde son nom accessible « Jack0237, retour à l'accueil »). */
+   (le mot est masqué visuellement mais reste lu : « Jack0237, retour à l'accueil »). */
 @media (max-width: 359px) {
-  .site-header .brand__word { display: none; }
+  .site-header .brand__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 @media (min-width: 960px) {
   .site-header__inner { gap: var(--space-8); }
@@ -327,10 +335,13 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
 .site-footer__id { grid-column: 1 / -1; }
 .site-footer__role { margin-top: var(--space-2); }
 .site-footer__title { font-weight: var(--weight-strong); color: var(--color-text-on-ink); margin-bottom: var(--space-1); }
+/* Cible de 44 px obtenue par le rembourrage : un lien sur deux lignes garde sa première ligne
+   à la hauteur de celles des colonnes voisines (au lieu d'être centré verticalement). */
 .site-footer a:not(.brand) {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: var(--target-min);
+  padding-block: calc((var(--target-min) - 1lh) / 2);
   text-decoration: none;
   overflow-wrap: anywhere;
 }

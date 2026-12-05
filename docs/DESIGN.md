@@ -205,7 +205,7 @@ Ordre du DOM = ordre de lecture. FR à `/`, EN à `/en`, mêmes gabarits. Textes
 |   | Relanceo (44)                |  |  capture relanceo.cloud 16:10, bordure encre 2 px    | |   |
 |   | sous-titre (lead)            |  +-------------------------------------------------------+ |   |
 |   | Le problème / Ce que ça fait |  relanceo.cloud, page d'accueil, capturée le ...          |   |
-|   | Stack / [Voir Relanceo ↗]    |                                                           |   |
+|   |                              |  Stack [React] [TypeScript] ... / [Voir Relanceo ↗]       |   |
 |   +-------------------------------------------------------------------------------------------+   |
 |   Automatisations n8n / IA (h3 32) ; 3 lignes 4/8 à filets, étapes en pastilles jaunes            |  papier
 |   Services : split 4/8                                                                            |  papier
@@ -223,7 +223,8 @@ Ordre du DOM = ordre de lecture. FR à `/`, EN à `/en`, mêmes gabarits. Textes
 
 ### 6.2 Projets : carte Relanceo et automatisations, disposition A puis C
 - Carte blanche, bordure encre 2 px, rayon 8, rembourrage 44 (bureau) / 24 × 20 (mobile), grille 5/7 écart 56 ; une colonne sous 960 px, **texte d'abord puis capture** (le chevauchement montre la pastille et le nom).
-- Contenu : pastille « SaaS, en production », nom (44), sous-titre (lead), intertitres « Le problème », « Ce que ça fait », « Stack » (Mona 600 15), puces carrées encre 8 px, stack en `--color-text-2`, bouton **primaire** « Voir Relanceo en ligne ↗ ».
+- Contenu : pastille « SaaS, en production », nom (44), sous-titre (lead), intertitres « Le problème », « Ce que ça fait », « Stack » (Mona 600 15), puces carrées encre 8 px, bouton **primaire** « Voir Relanceo en ligne ↗ ».
+- Répartition (retouche du 2026-12-05) : colonne gauche = accroche, problème, ce que ça fait ; colonne droite = capture, légende, « Stack » en pastilles `.pill--small` (celles des étapes des automatisations, sans flèches), bouton. Les deux colonnes finissent à hauteur égale à 1440 px (écart mesuré 13 px). Mobile : texte, capture, légende, Stack, bouton.
 - Capture : **vraie capture de la page d'accueil de relanceo.cloud** (`public/images/projects/relanceo-accueil-{720,1080,1440}.{avif,webp}`, 16:10) sur la plaque jaune pâle. Sous 960 px : recadrage de l'aperçu du tableau de bord de cette même page (`docs/directions/v2-couleur/assets/relanceo-apercu-tableau.webp`, 480 × 310, à décliner en 2x, asset n° 2), plus lisible à 350 px et **sans les mentions « gratuit »** que porte le recadrage `relanceo-accueil-mobile-*` actuel. `<picture>` avec `media="(max-width: 959px)"` ; un seul `alt` qui décrit les deux.
 - Automatisations (88 px sous la carte, 56 en mobile) : h3 « Automatisations n8n / IA », trois lignes à filets 4/8 : à gauche le nom (Bricolage 24) et la stack (15, gris) ; à droite la description, la note éventuelle (15, gris) et les étapes en **pastilles jaunes** reliées par la flèche SVG existante (`steps__arrow`, encre), placée **après** chaque pastille sauf la dernière pour qu'aucune ligne repliée ne commence par une flèche.
 

@@ -13,9 +13,10 @@ const mobile = (ext: string) =>
   `${IMG}/relanceo-apercu-tableau-480.${ext} 480w, ${IMG}/relanceo-apercu-tableau-960.${ext} 960w`;
 
 // Carte Relanceo (DESIGN.md 6.2), réutilisée telle quelle par la page Projets au lot 2.
-// Texte d'abord, capture ensuite (une colonne sous 960 px). Capture : page d'accueil de relanceo.cloud
-// en 16:10 au bureau, recadrage de son aperçu du tableau de bord sous 960 px (ASSETS.md),
-// d'où <picture> plutôt que next/image ; un seul alt décrit les deux.
+// Colonne gauche : accroche, problème, ce que ça fait. Colonne droite : capture, légende, Stack en
+// pastilles (comme les étapes des automatisations) et bouton ; sous 960 px, même ordre en une colonne.
+// Capture : page d'accueil de relanceo.cloud en 16:10 au bureau, recadrage de son aperçu du tableau
+// de bord sous 960 px (ASSETS.md), d'où <picture> plutôt que next/image ; un seul alt décrit les deux.
 export function RelanceoCard({ dict }: { dict: Dictionary }) {
   const r = dict.home.projects.relanceo;
   return (
@@ -39,9 +40,39 @@ export function RelanceoCard({ dict }: { dict: Dictionary }) {
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="relanceo__aside">
+        <figure className="capture">
+          <div className="capture__plate">
+            <picture>
+              <source media="(max-width: 959px)" type="image/avif" srcSet={mobile("avif")} sizes={SIZES_MOBILE} width={480} height={310} />
+              <source media="(max-width: 959px)" type="image/webp" srcSet={mobile("webp")} sizes={SIZES_MOBILE} width={480} height={310} />
+              <source type="image/avif" srcSet={desktop("avif")} sizes={SIZES_DESKTOP} width={1440} height={900} />
+              <source type="image/webp" srcSet={desktop("webp")} sizes={SIZES_DESKTOP} width={1440} height={900} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${IMG}/relanceo-accueil-1440.webp`}
+                width={1440}
+                height={900}
+                alt={r.alt}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <figcaption className="capture__caption">{r.caption}</figcaption>
+        </figure>
+
         <div className="relanceo__block">
-          <p className="label">{r.stackLabel}</p>
-          <p className="text-muted">{r.stack}</p>
+          <p className="label" id="relanceo-stack">{r.stackLabel}</p>
+          <ul className="relanceo__stack" role="list" aria-labelledby="relanceo-stack">
+            {r.stack.map((tool) => (
+              <li key={tool}>
+                <span className="pill pill--small">{tool}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="actions relanceo__actions">
           <ExternalLink className="btn btn--primary" href={RELANCEO_URL} newTab={dict.newTab}>
@@ -49,27 +80,6 @@ export function RelanceoCard({ dict }: { dict: Dictionary }) {
           </ExternalLink>
         </div>
       </div>
-
-      <figure className="capture">
-        <div className="capture__plate">
-          <picture>
-            <source media="(max-width: 959px)" type="image/avif" srcSet={mobile("avif")} sizes={SIZES_MOBILE} width={480} height={310} />
-            <source media="(max-width: 959px)" type="image/webp" srcSet={mobile("webp")} sizes={SIZES_MOBILE} width={480} height={310} />
-            <source type="image/avif" srcSet={desktop("avif")} sizes={SIZES_DESKTOP} width={1440} height={900} />
-            <source type="image/webp" srcSet={desktop("webp")} sizes={SIZES_DESKTOP} width={1440} height={900} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${IMG}/relanceo-accueil-1440.webp`}
-              width={1440}
-              height={900}
-              alt={r.alt}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
-        <figcaption className="capture__caption">{r.caption}</figcaption>
-      </figure>
     </article>
   );
 }
