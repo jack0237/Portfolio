@@ -4,7 +4,12 @@ Refonte 2 (direction « Produit clair »). Accueil réécrit par `content-writer
 
 Périmètre de cette version : **Accueil uniquement** (lot 1), FR à `/` et EN à `/en`, contact compris (section `#contact`, pas de page `/contact`). La direction de septembre (« Expédition cinématique ») est retirée de l'Accueil : plus d'étiquettes « Étape 0X », de « Fig. 0X », de citations en italique serif, de carrousel, de compteurs ni d'onglet vertical.
 
-Statut : **proposition en attente de validation** (utilisateur ou orchestrateur). Le choix de la phrase de valeur (section 2.1) est ouvert. Aucun texte n'est appliqué dans le code avant validation.
+Statut : **validé pour le lot 1 le 2026-12-05**, avec ces décisions de l'utilisateur :
+- Phrase de valeur : **V3** (section 2.1), FR et EN.
+- Relanceo : **aucune mention de gratuité** (ligne « Mention de la gratuité » sans objet).
+- Flux : **gardé** parmi les 3 automatisations, présenté comme une réalisation (le projet est archivé). « Chaque matin » n'étant pas vérifié, on écrit « Le workflow lit… » / « The workflow reads… » et « Déclenchement planifié » / « Scheduled trigger ».
+- Blog : le workflow publie bien via l'API du site (`POST https://api.jack0237.com/v1/blogs`, commit `0b228fb`) ; l'export JSON du vault est périmé.
+- Favicon : encre (installé).
 
 Conventions :
 - `[À COMPLÉTER : ...]` = information que seul l'utilisateur peut donner. Rien n'est inventé à la place (ni chiffre, ni client, ni disponibilité).
@@ -225,10 +230,10 @@ Vérifié dans les exports du vault (`10_Projects/Manga Recap Pipeline/`) : Gemi
 |---|---|---|
 | Nom (H4) | Pipeline éditorial Flux | Flux editorial pipeline |
 | Stack | n8n, Gemini, Telegram, PostgreSQL | idem |
-| Description | Chaque matin, le workflow lit une sélection de flux RSS, écarte les doublons et fait rédiger un résumé court par Gemini. Chaque carte m'arrive sur Telegram avec deux boutons, publier ou rejeter : rien n'est publié sans validation humaine. | Every morning, the workflow reads a set of RSS feeds, drops duplicates and has Gemini draft a short summary. Each card reaches me on Telegram with two buttons, publish or reject, so nothing goes live without a human check. |
+| Description | Le workflow lit une sélection de flux RSS, écarte les doublons et fait rédiger un résumé court par Gemini. Chaque carte m'arrive sur Telegram avec deux boutons, publier ou rejeter : rien n'est publié sans validation humaine. | The workflow reads a set of RSS feeds, drops duplicates and has Gemini draft a short summary. Each card reaches me on Telegram with two buttons, publish or reject, so nothing goes live without a human check. |
 | Contexte | Conçu pour Flux, un projet d'appli mobile de culture générale. | Built for Flux, a general-knowledge mobile app project. |
 | Étapes | Chaque matin → RSS → Doublons → Gemini → Telegram → Publication | Every morning → RSS → Duplicates → Gemini → Telegram → Publication |
-| `diagramLabel` | Déclenchement chaque matin, lecture des flux RSS, suppression des doublons, résumé par Gemini, validation sur Telegram, publication. | Daily morning trigger, RSS feeds read, duplicates removed, summary by Gemini, approval on Telegram, publication. |
+| `diagramLabel` | Déclenchement planifié, lecture des flux RSS, suppression des doublons, résumé par Gemini, validation sur Telegram, publication. | Scheduled trigger, RSS feeds read, duplicates removed, summary by Gemini, approval on Telegram, publication. |
 
 Vérifié dans le vault (note de conversation du 2026-07-15) : ingestion RSS, résumé par Gemini (appel REST), modération par boutons Telegram, base PostgreSQL. « Fastify » retiré de la stack (non vérifié pour ce workflow) et « en cours de développement » retiré du contexte : le projet Flux est dans `40_Archives`. `[À COMPLÉTER : statut actuel de Flux, et accord pour le nommer publiquement (validé en septembre)]`. « Chaque matin » : le déclencheur horaire n'a pas été revérifié dans l'export (`[À COMPLÉTER : confirmer]`).
 
