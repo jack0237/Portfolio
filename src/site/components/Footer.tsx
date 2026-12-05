@@ -11,6 +11,7 @@ import {
 } from "@/lib/site";
 import { ExternalLink } from "./ExternalLink";
 import { LangSwitch, type Alternates } from "./LangSwitch";
+import { Logo } from "./Logo";
 
 /** Date réelle du build (next.config.ts), au format long de la langue de la page. */
 export function formatBuildDate(locale: Locale) {
@@ -22,8 +23,8 @@ export function formatBuildDate(locale: Locale) {
   }).format(new Date(BUILD_DATE_ISO));
 }
 
-// Pied de page global (DESIGN.md 5, composants globaux) : identité, pages, profils, CV,
-// puis date de mise à jour et langue. Colonnes empilées sur mobile, dans le même ordre.
+// Pied de page global (DESIGN.md 5) : fond encre, focus jaune. Identité (logo, variante touche jaune),
+// pages, profils, CV, puis date de mise à jour et langue. Sous 960 px : identité pleine largeur, deux colonnes.
 export function Footer({
   locale,
   dict,
@@ -45,8 +46,8 @@ export function Footer({
     <footer className="site-footer">
       <div className="container">
         <div className="site-footer__grid">
-          <div>
-            <p className="site-footer__title">Jack0237</p>
+          <div className="site-footer__id">
+            <Logo href={homePath(locale)} label={dict.nav.logoAria} onInk />
             <p className="site-footer__role">{f.role}</p>
           </div>
           <nav aria-label={f.pages}>
@@ -70,7 +71,11 @@ export function Footer({
                 </li>
               ))}
               <li>
-                <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
+                {/* Coupure permise avant « @ » sur les écrans les plus étroits (moins de 360 px). */}
+                <a href={CONTACT_MAILTO}>
+                  {CONTACT_EMAIL.split("@")[0]}
+                  <wbr />@{CONTACT_EMAIL.split("@")[1]}
+                </a>
               </li>
             </ul>
           </div>

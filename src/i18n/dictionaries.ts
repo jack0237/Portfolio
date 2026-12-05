@@ -40,9 +40,6 @@ const fr = {
   },
   lang: {
     group: "Langue du site",
-    /** Lien vers l'autre langue dans le menu mobile, écrit dans la langue cible. */
-    other: "English",
-    otherLang: "en" as Locale,
   },
   newTab: "nouvel onglet",
   footer: {
@@ -83,7 +80,7 @@ const fr = {
         stackLabel: "Stack",
         stack: "React, TypeScript, Node.js, Fastify, PostgreSQL, Docker",
         cta: "Voir Relanceo en ligne",
-        alt: "Page d'accueil de Relanceo : titre « Le copilote calme de votre trésorerie » et boutons de création de compte.",
+        alt: "Page d'accueil de relanceo.cloud : présentation du produit et aperçu illustratif du tableau de bord (total impayé, factures en retard, retard moyen).",
         caption: "relanceo.cloud, page d'accueil, capturée le 5 décembre 2026.",
       },
       automations: {
@@ -166,7 +163,6 @@ const fr = {
       /** Mention affichée quand la langue de l'article diffère de celle de la page. */
       inLang: { fr: "en français", en: "en anglais" } as Record<Locale, string>,
       empty: "Aucun article à afficher pour le moment.",
-      emptyLink: "Voir le blog",
     },
     contact: {
       title: "Parlons-en",
@@ -209,8 +205,6 @@ const en: Dictionary = {
   },
   lang: {
     group: "Site language",
-    other: "Français",
-    otherLang: "fr",
   },
   newTab: "opens in a new tab",
   footer: {
@@ -251,7 +245,7 @@ const en: Dictionary = {
         stackLabel: "Stack",
         stack: "React, TypeScript, Node.js, Fastify, PostgreSQL, Docker",
         cta: "See Relanceo live",
-        alt: "Relanceo home page: the headline “Le copilote calme de votre trésorerie” and the sign-up buttons.",
+        alt: "relanceo.cloud home page: product overview and an illustrative dashboard preview (total unpaid, overdue invoices, average delay).",
         caption: "relanceo.cloud, home page, captured on 5 December 2026.",
       },
       automations: {
@@ -333,7 +327,6 @@ const en: Dictionary = {
       readAria: "Read the article:",
       inLang: { fr: "in French", en: "in English" },
       empty: "No posts to show right now.",
-      emptyLink: "Go to the blog",
     },
     contact: {
       title: "Let's talk",

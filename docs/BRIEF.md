@@ -30,6 +30,10 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
 - En-tête : **« Jack0237 » seul** ; le nom complet reste le titre du hero.
 - Questions encore ouvertes : capture du tableau de bord Relanceo avec un compte de démonstration, slogan de remplacement à valider, captures réelles des workflows n8n à la place des schémas.
 
+**Retour utilisateur du 2026-12-05 sur le lot 1 (Accueil A)** : « le site ressemble fortement aux anciens sites sans CSS, trop fade, presque pas de couleurs, on dirait qu'aucune charte graphique n'a été choisie ». La règle « accent < 1 % de la page » et le tout-blanc-gris ont produit une maquette fil de fer, pas une marque. **Correction attendue** : une vraie charte avec de la couleur assumée (couleur de marque présente en surfaces, pas seulement sur deux boutons), du contraste entre sections, une identité reconnaissable au premier coup d'œil, tout en restant loin des marqueurs « IA » listés plus haut. Sobre ne veut pas dire incolore : Kibleo, PGS et Relanceo ont chacun une couleur forte qui porte la marque.
+
+**Choix du 2026-12-05 parmi les chartes colorées (`docs/directions/v2-couleur/`)** : mélange. **Hero et section Projets disposés comme A « Cobalt plein »** (hero pleine largeur coloré, carte Relanceo blanche qui chevauche le bas du hero). **Tout le reste disposé comme C « Jaune signal »**, et **couleurs + typographie de C** sur toute la page (jaune `#FFD43B`, encre `#16140F`, papier `#F7F5EE`, Bricolage Grotesque pour les titres, Mona Sans pour le texte, logo touche « J »). Remplace la direction A « Produit clair » pour la charte ; l'absence d'animation reste.
+
 **Données** : Firebase est abandonné depuis le 2026-09-27. Le site lit l'API auto-hébergée `https://api.jack0237.com` (repo `portfolio-api`, voir `docs/MIGRATION.md`). Les mentions de Firebase plus bas sont historiques.
 
 ## Objectifs

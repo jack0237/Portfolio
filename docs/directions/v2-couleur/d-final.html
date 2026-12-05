@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack0237, charte D : fusion (disposition A, charte C)</title>
+<style>
+/* Maquette de référence de docs/DESIGN.md (2026-12-05).
+   Hero + Projets disposés comme A « Cobalt plein » ; reste de la page, couleurs et typographie de C « Jaune signal ». */
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans-var-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/BricolageGrotesque-Bold.ttf);font-weight:700;font-display:swap}
+
+:root{
+  --sun:#FFD43B; --sun-pale:#FFF3C4;
+  --ink:#16140F; --ink-2:#3A362C;
+  --paper:#F7F5EE; --white:#FFFFFF;
+  --muted:#57534A; --muted-on-ink:#B8B2A3;
+  --rule:#D9D3C2; --rule-on-ink:#3A362C;
+  --focus:var(--ink);
+  --font-title:"Bricolage Grotesque","Mona Sans",system-ui,sans-serif;
+  --font-text:"Mona Sans",system-ui,sans-serif;
+  --pad-x:40px; --overlap:120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;font-family:var(--font-text);font-weight:400;font-size:17px;line-height:1.6;background:var(--paper);color:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{margin:0;font-family:var(--font-title);font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
+h4{margin:0}
+p{margin:0;text-wrap:pretty}
+ul,ol,dl{margin:0;padding:0}
+figure{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad-x)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--sun);padding:8px 14px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+
+/* Logo : touche « J » */
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.mk{display:block;width:36px;height:36px;border-radius:8px;background:var(--ink);padding:3px 3px 7px}
+.mk b{display:grid;place-items:center;height:100%;border-radius:5px;background:var(--ink-2);color:var(--sun);font-family:var(--font-title);font-size:18px;line-height:1}
+.wm{font-family:var(--font-title);font-weight:700;font-size:21px;line-height:1}
+
+/* Boutons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--ink);font-weight:600;font-size:16px;line-height:1;text-decoration:none;transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+.btn-1{background:var(--ink);color:var(--sun)}
+.btn-1:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.btn-2{background:transparent;color:var(--ink)}
+.btn-2:hover{background:var(--ink);color:var(--sun)}
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.links a{display:inline-block;padding:10px 0}
+
+/* Bande jaune : en-tête + hero + titre Projets (disposition A) */
+.top{background:var(--sun);color:var(--ink);padding-bottom:var(--overlap)}
+.site-head .wrap{display:flex;align-items:center;gap:40px;height:76px}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;padding:12px 0}
+.nav a:hover{text-decoration:underline}
+.lang{margin-left:auto;display:flex;gap:14px;font-size:14px}
+.lang a{text-decoration:none;padding:12px 2px}
+.lang a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
+.menu-btn{display:none;align-items:center;min-height:44px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+.hero{padding:56px 0 64px}
+.avail{display:inline-block;background:var(--ink);color:var(--sun);padding:4px 12px;border-radius:4px;font-size:15px;font-weight:600}
+.hero h1{margin-top:16px;font-size:72px;line-height:1.02}
+.job{margin-top:12px;font-size:23px;font-weight:600;line-height:1.3}
+.value{margin-top:20px;max-width:36em;font-size:19px;line-height:1.55}
+.hero .btns{margin-top:32px}
+.hero .links{margin-top:18px}
+.projects-title{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:28px}
+.projects-title h2{font-size:48px}
+.projects-title a,.sec-head a{font-weight:600;font-size:16px}
+
+/* Carte Relanceo qui chevauche la bande jaune */
+.projects{padding:0 0 104px}
+.card{position:relative;margin-top:calc(-1 * var(--overlap));background:var(--white);border:2px solid var(--ink);border-radius:8px;padding:44px;display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.meta{display:inline-block;background:var(--sun);padding:3px 10px;border-radius:4px;font-size:15px;font-weight:600}
+.card h3{margin-top:12px;font-size:44px}
+.sub{margin-top:10px;font-size:19px;line-height:1.5}
+.card h4{margin-top:26px;font-size:15px;font-weight:600}
+.txt{margin-top:6px;color:var(--muted)}
+.card ul{margin-top:8px;list-style:none}
+.card li{position:relative;padding-left:22px;margin-top:6px}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--ink)}
+.card .btns{margin-top:30px}
+.mat{background:var(--sun-pale);border-radius:6px;padding:24px}
+.mat picture{display:block}
+.mat img{border-radius:4px;border:2px solid var(--ink)}
+.shot figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+
+/* Automatisations (disposition C) */
+.autos{margin-top:88px}
+.autos>h3{font-size:32px;margin-bottom:12px}
+.auto{display:grid;grid-template-columns:4fr 8fr;gap:40px;padding:30px 0;border-top:1px solid var(--rule)}
+.auto:last-child{border-bottom:1px solid var(--rule)}
+.auto h4{font-family:var(--font-title);font-weight:700;font-size:24px;line-height:1.25}
+.st{margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+.note{margin-top:8px;font-size:15px;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none;font-size:14px;align-items:center}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li:not(:last-child)::after{content:"\2192";color:var(--ink)}
+.steps span{background:var(--sun);padding:3px 10px;border-radius:4px;font-weight:600}
+
+/* Sections communes */
+.sec{padding:104px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px}
+.sec-head h2,.split h2{font-size:48px}
+.split{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start}
+.intro{margin-top:14px;color:var(--muted)}
+.split .btns{margin-top:26px}
+.services{padding-top:0}
+.svc{padding:26px 0;border-top:1px solid var(--rule)}
+.svc:last-child{border-bottom:1px solid var(--rule)}
+.svc h3{font-size:26px;line-height:1.2}
+.svc p:not(.st){margin-top:8px}
+.svc .st{margin-top:8px}
+.stack{background:var(--ink);color:var(--paper);--rule:var(--rule-on-ink);--focus:var(--sun)}
+.stack .intro{color:var(--muted-on-ink)}
+.stk{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:18px 0;border-top:1px solid var(--rule)}
+.stk:last-child{border-bottom:1px solid var(--rule)}
+.stk dt{font-weight:600;color:var(--sun)}
+.stk dd{margin:0}
+.empty{padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.empty p{color:var(--muted)}
+.contact{background:var(--sun)}
+.contact h2{font-size:56px;margin-bottom:16px}
+.contact p{max-width:38em;font-size:19px;line-height:1.55}
+.contact .btns{margin-top:30px}
+.contact .links{margin-top:18px}
+
+/* Pied de page encre */
+.foot{background:var(--ink);color:var(--muted-on-ink);padding:72px 0 36px;font-size:15px;--focus:var(--sun)}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot .wm{color:var(--paper)}
+.foot .mk{background:var(--sun)}
+.foot .mk b{background:#E8BC1E;color:var(--ink)}
+.foot h2{font-family:var(--font-text);font-size:15px;font-weight:600;letter-spacing:0;color:var(--paper);margin-bottom:4px}
+.foot ul{list-style:none}
+.foot li a{display:inline-block;padding:6px 0;text-decoration:none}
+.foot li a:hover{text-decoration:underline;color:var(--paper)}
+.foot .bottom{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule-on-ink)}
+.foot .lang{margin-left:0}
+.foot .lang a{color:var(--paper)}
+
+@media (max-width:959px){
+  :root{--pad-x:20px;--overlap:96px}
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+  .lang{margin-left:auto}
+  .site-head .wrap{height:64px;gap:16px}
+  .hero{padding:32px 0 48px}
+  .hero h1{font-size:44px}
+  .job{font-size:20px}
+  .value,.contact p{font-size:18px}
+  .projects-title h2,.sec-head h2,.split h2{font-size:36px}
+  .card{grid-template-columns:1fr;gap:32px;padding:24px 20px}
+  .card h3{font-size:36px}
+  .mat{padding:16px}
+  .mat img{margin:0 auto}
+  .projects{padding-bottom:64px}
+  .autos{margin-top:56px}
+  .autos>h3{font-size:26px}
+  .auto,.split{grid-template-columns:1fr;gap:16px}
+  .auto h4{font-size:22px}
+  .svc h3{font-size:22px}
+  .sec{padding:64px 0}
+  .services{padding-top:0}
+  .stk{grid-template-columns:1fr;gap:2px}
+  .contact h2{font-size:40px}
+  .foot{padding-top:56px}
+  .foot .cols{grid-template-columns:1fr 1fr}
+  .foot .cols>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="top">
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="#" aria-label="Jack0237, retour à l'accueil"><span class="mk" aria-hidden="true"><b>J</b></span><span class="wm">Jack0237</span></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#">CV</a><a href="#">Blog</a><a href="#contact">Contact</a></nav>
+    <div class="lang" aria-label="Langue du site"><a href="#" aria-current="true" lang="fr">FR</a><a href="#" lang="en">EN</a></div>
+    <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+  </div></header>
+  <section class="hero"><div class="wrap">
+    <p class="avail">Disponible en CDI et en freelance</p>
+    <h1>Wilfried NGUEGUIM</h1>
+    <p class="job">Dev full-stack &amp; automatisation IA</p>
+    <p class="value">Je développe des applis web et mobiles, et j'automatise les tâches répétitives avec n8n et l'IA. Mon dernier produit, Relanceo, est en ligne.</p>
+    <div class="btns"><a class="btn btn-1" href="#projets">Voir mes projets</a><a class="btn btn-2" href="#contact">Me contacter</a></div>
+    <ul class="links" role="list">
+      <li><a href="https://github.com/jack0237">GitHub <span aria-hidden="true">&#8599;</span></a></li>
+      <li><a href="https://www.linkedin.com/in/ngueguim-wilfried/">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
+      <li><a href="https://x.com/Jason_0237">X <span aria-hidden="true">&#8599;</span></a></li>
+      <li><a href="mailto:jasonngueguim@gmail.com">jasonngueguim@gmail.com</a></li>
+    </ul>
+  </div></section>
+  <div class="wrap projects-title"><h2 id="projets-titre">Projets</h2><a href="#">Tous les projets</a></div>
+</div>
+<main id="contenu">
+  <section id="projets" class="projects" aria-labelledby="projets-titre">
+    <div class="wrap">
+      <article class="card">
+        <div>
+          <p class="meta">SaaS, en production</p>
+          <h3>Relanceo</h3>
+          <p class="sub">Le suivi des factures et la relance des impayés, pour les TPE et les indépendants.</p>
+          <h4>Le problème</h4>
+          <p class="txt">Relancer un client qui tarde à payer prend du temps et finit souvent par passer à la trappe. Pour une TPE ou un indépendant, chaque retard pèse sur la trésorerie.</p>
+          <h4>Ce que ça fait</h4>
+          <ul>
+            <li>Suit chaque facture et envoie les relances par e-mail au bon moment, au nom de l'entreprise.</li>
+            <li>Arrête les relances dès qu'une facture est marquée payée.</li>
+            <li>Permet de travailler à plusieurs sur un même compte, avec invitations et rôles.</li>
+          </ul>
+          <h4>Stack</h4>
+          <p class="txt">React, TypeScript, Node.js, Fastify, PostgreSQL, Docker</p>
+          <div class="btns"><a class="btn btn-1" href="https://relanceo.cloud/">Voir Relanceo en ligne <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+        <figure class="shot"><div class="mat"><picture><source media="(max-width: 959px)" srcset="assets/relanceo-apercu-tableau.webp" width="480" height="310"><img src="assets/relanceo-accueil-1440.webp" width="1440" height="900" alt="Page d'accueil de relanceo.cloud : présentation du produit et aperçu illustratif du tableau de bord (total impayé, factures en retard, retard moyen)."></picture></div>
+          <figcaption>relanceo.cloud, page d'accueil, capturée le 5 décembre 2026.</figcaption></figure>
+      </article>
+
+      <div class="autos">
+        <h3>Automatisations n8n / IA</h3>
+        <div class="auto">
+          <div><h4>Blog automatique</h4><p class="st">n8n, Gemini, Telegram, API du site</p></div>
+          <div><p>J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le workflow l'enregistre dans la base du site, le blog l'affiche, et le bot me renvoie le lien.</p>
+            <p class="note">Les articles de la section Blog, plus bas, arrivent par ce chemin.</p>
+            <ol class="steps" aria-label="Étapes : Telegram, Gemini, API, Lien"><li><span>Telegram</span></li><li><span>Gemini</span></li><li><span>API</span></li><li><span>Lien</span></li></ol></div>
+        </div>
+        <div class="auto">
+          <div><h4>Recaps manga en vidéo</h4><p class="st">n8n, Gemini, ElevenLabs, FFmpeg, Python</p></div>
+          <div><p>J'envoie le titre d'un manga et un chapitre sur Telegram. Le workflow récupère les pages, fait écrire le script par Gemini, génère la voix off, puis monte une vidéo verticale sous-titrée qu'il me renvoie, prête pour TikTok.</p>
+            <ol class="steps" aria-label="Étapes : Telegram, Pages, Gemini, Voix off, Montage, Vidéo"><li><span>Telegram</span></li><li><span>Pages</span></li><li><span>Gemini</span></li><li><span>Voix off</span></li><li><span>Montage</span></li><li><span>Vidéo</span></li></ol></div>
+        </div>
+        <div class="auto">
+          <div><h4>Pipeline éditorial Flux</h4><p class="st">n8n, Gemini, Telegram, PostgreSQL</p></div>
+          <div><p>Le workflow lit une sélection de flux RSS, écarte les doublons et fait rédiger un résumé court par Gemini. Chaque carte m'arrive sur Telegram avec deux boutons, publier ou rejeter : rien n'est publié sans validation humaine.</p>
+            <p class="note">Conçu pour Flux, un projet d'appli mobile de culture générale.</p>
+            <ol class="steps" aria-label="Étapes : Déclenchement planifié, RSS, Doublons, Gemini, Telegram, Publication"><li><span>Déclenchement planifié</span></li><li><span>RSS</span></li><li><span>Doublons</span></li><li><span>Gemini</span></li><li><span>Telegram</span></li><li><span>Publication</span></li></ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec services" aria-labelledby="services-titre">
+    <div class="wrap split">
+      <div><h2 id="services-titre">Services</h2><p class="intro">Je prends des missions de développement web, mobile et d'automatisation, en CDI ou en freelance.</p>
+        <div class="btns"><a class="btn btn-2" href="#contact">Discuter d'une mission</a></div></div>
+      <div>
+        <div class="svc"><h3>Sites et applis web</h3><p>Un site rapide ou une application métier sur mesure, en ligne et facile à faire évoluer, de la maquette au déploiement.</p><p class="st">React, Next.js, Node.js, PostgreSQL</p></div>
+        <div class="svc"><h3>Applis mobiles</h3><p>Une appli iOS et Android à partir d'une seule base de code, reliée à votre back-office ou à votre API.</p><p class="st">React Native, Expo</p></div>
+        <div class="svc"><h3>Automatisations n8n / IA</h3><p>Les tâches répétitives confiées à un workflow n8n, avec de l'IA quand elle apporte quelque chose et une validation humaine là où il en faut.</p><p class="st">n8n, Gemini, Claude, Telegram</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec stack" aria-labelledby="stack-titre">
+    <div class="wrap split">
+      <div><h2 id="stack-titre">Stack</h2><p class="intro">Les outils derrière les projets de cette page.</p></div>
+      <dl><div class="stk"><dt>Front</dt><dd>React, Next.js, TypeScript</dd></div><div class="stk"><dt>Back</dt><dd>Node.js, Fastify, PostgreSQL</dd></div><div class="stk"><dt>Mobile</dt><dd>React Native, Expo</dd></div><div class="stk"><dt>Automatisation / IA</dt><dd>n8n, API Gemini, API Claude</dd></div><div class="stk"><dt>Infra</dt><dd>Docker, Traefik</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="sec blog" aria-labelledby="blog-titre">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="blog-titre">Blog</h2><a href="#">Tout le blog</a></div>
+      <div class="empty"><p>Aucun article à afficher pour le moment.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="sec contact" aria-labelledby="contact-titre">
+    <div class="wrap">
+      <h2 id="contact-titre">Parlons-en</h2>
+      <p>Vous recrutez, vous avez une mission ou un projet à lancer ? Écrivez-moi : il est utile d'indiquer le contexte, ce que vous attendez et l'échéance si elle existe.</p>
+      <div class="btns"><a class="btn btn-1" href="mailto:jasonngueguim@gmail.com">M'écrire</a><a class="btn btn-2" href="#">Télécharger mon CV <span aria-hidden="true">&#8595;</span></a></div>
+      <ul class="links" role="list">
+        <li><a href="https://github.com/jack0237">GitHub <span aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/ngueguim-wilfried/">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="https://x.com/Jason_0237">X <span aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="mailto:jasonngueguim@gmail.com">jasonngueguim@gmail.com</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="#" aria-label="Jack0237, retour à l'accueil"><span class="mk" aria-hidden="true"><b>J</b></span><span class="wm">Jack0237</span></a><p style="margin-top:8px">Dev full-stack &amp; automatisation IA</p></div>
+      <div><h2>Pages</h2><ul><li><a href="#projets">Projets</a></li><li><a href="#">CV</a></li><li><a href="#">Blog</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h2>Profils</h2><ul><li><a href="https://github.com/jack0237">GitHub <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.linkedin.com/in/ngueguim-wilfried/">LinkedIn <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://x.com/Jason_0237">X <span aria-hidden="true">&#8599;</span></a></li><li><a href="mailto:jasonngueguim@gmail.com">jasonngueguim@gmail.com</a></li></ul></div>
+      <div><h2>CV</h2><ul><li><a href="#">Télécharger mon CV (PDF)</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>Mise à jour : 5 décembre 2026</span><span class="lang"><a href="#" aria-current="true" lang="fr">FR</a><a href="#" lang="en">EN</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

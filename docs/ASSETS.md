@@ -327,3 +327,21 @@ Variante cobalt `#2846C4` : aperçu seulement, non installée (`docs/assets-stag
 Alt proposés : capture, « Page d'accueil de Relanceo : titre « Le copilote calme de votre trésorerie » et boutons de création de compte » ; légende « Capture de relanceo.cloud, 5 décembre 2026 ». Contenu de la capture : un encart « Exemple illustratif » de la page elle-même, aucune donnée réelle.
 
 Points à signaler : l'ancien manifest référence peut-être `icon-512.png` comme maskable, à remplacer par `icon-512-maskable.png` (frontend-developer). Les OG ne montrent que la capture n° 1 (le n° 2 n'existe pas).
+
+## Lot 1 bis : charte « Jaune signal » (2026-12-05, `frontend-developer`)
+
+Remplace les lignes favicon et `relanceo-accueil-mobile-*` de la section précédente (fichiers mobiles supprimés de `public/`). Attribution : non.
+
+| Fichier | Emplacement | Source et licence | Spécification | Poids |
+|---|---|---|---|---|
+| `src/fonts/bricolage-grotesque-700-latin.woff2` + `src/fonts/OFL-bricolage-grotesque.txt` | titres de 20 px et plus, logotype | `docs/directions/v2-couleur/fonts/BricolageGrotesque-Bold.ttf`, SIL OFL 1.1 (Copyright 2022 The Bricolage Grotesque Project Authors) | `fonttools subset`, unicodes de DESIGN.md 2.2, `--layout-features='*'`, WOFF2, graisse 700 statique | 25,2 Ko |
+| `public/images/projects/relanceo-apercu-tableau-{480,960}.{avif,webp}` | carte Relanceo sous 960 px (asset n° 2) | recadrage de la capture source 2x `docs/assets-staging/relanceo-accueil-2880x1800-2026-12-05.png` (relanceo.cloud, produit de l'utilisateur) : zone x 1560, y 320, 960 × 620 (même cadre que `docs/directions/v2-couleur/assets/relanceo-apercu-tableau.webp`, retrouvé par corrélation) ; master conservé en `docs/assets-staging/relanceo-apercu-tableau-960x620-2026-12-05.png` | aperçu « Exemple illustratif » de la page, sans mention de gratuité ; 480 × 310 et 960 × 620 ; AVIF q60, WebP q82 | AVIF 6,4 / 13,2 Ko ; WebP 6,5 / 16,2 Ko |
+| `public/icon.svg`, `public/favicon.ico` (PNG 16 + 32), `public/icon-32.png` | onglet | créés pour le site ; glyphe « J » de Bricolage Grotesque Bold (OFL 1.1) vectorisé | carré encre `#16140F` rayon 6/32, « J » jaune `#FFD43B`, sans face de touche | 0,4 / 0,8 / 0,4 Ko |
+| `public/apple-touch-icon.png` (180, plein cadre, iOS arrondit), `public/icon-192.png`, `public/icon-512.png` | écran d'accueil, manifest | idem | touche complète : carré encre (rayon 8/36 sauf 180), face `#3A362C` (retraits 3 / 3 / 7), « J » jaune | 1,8 / 3,1 / 9,8 Ko |
+| `public/icon-512-maskable.png` | manifest (`purpose: maskable`) | idem | fond jaune plein, touche encre de 272 px centrée (dans la zone sûre de 80 %) | 6,6 Ko |
+
+Sources SVG des icônes et planche d'aperçu : `docs/assets-staging/favicon-touche/` (`icon-small.svg`, `icon-touche.svg`, `icon-touche-plein-cadre.svg`, `icon-maskable.svg`, `apercu.png`).
+
+`alt` de la capture (un seul pour les deux sources du `<picture>`) : « Page d'accueil de relanceo.cloud : présentation du produit et aperçu illustratif du tableau de bord (total impayé, factures en retard, retard moyen). » / « relanceo.cloud home page: product overview and an illustrative dashboard preview (total unpaid, overdue invoices, average delay). »
+
+Reste à faire (asset n° 4, `visual-asset-curator`) : images OG `public/og/og-home-{fr,en}.png` encore aux couleurs de « Produit clair ».

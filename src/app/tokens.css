@@ -1,46 +1,64 @@
-/* Design tokens : docs/DESIGN.md section 2 (direction « Produit clair », refonte 2).
+/* Design tokens : docs/DESIGN.md section 2 (charte « Jaune signal », refonte 2).
    Les composants n'utilisent que ces tokens, jamais une valeur brute. */
 :root {
   /* 2.1 Couleurs (contrastes calculés dans DESIGN.md) */
-  --color-bg: #fafaf8;
+  --color-brand: #ffd43b;
+  --color-brand-pale: #fff3c4;
+  --color-brand-deep: #e8bc1e;
+  --color-ink: #16140f;
+  --color-ink-2: #3a362c;
+  --color-bg: #f7f5ee;
   --color-surface: #ffffff;
-  --color-subtle: #f1f0ec;
-  --color-text: #16191d;
-  --color-text-2: #4a535e;
-  --color-line: #e3e1db;
-  --color-line-strong: #6b7480;
-  --color-accent: #2846c4;
-  --color-accent-hover: #1e369b;
-  --color-on-accent: #ffffff;
+  --color-text: #16140f;
+  --color-text-2: #57534a;
+  --color-text-on-ink: #f7f5ee;
+  --color-text-2-on-ink: #b8b2a3;
+  --color-line: #d9d3c2;
+  --color-line-on-ink: #3a362c;
   --color-danger: #b42318;
+  /* Encre par défaut, jaune dans les sections encre (redéfini sur .section--ink et le pied de page) */
+  --color-focus: var(--color-ink);
 
-  /* 2.2 Typographie : Mona Sans seule, graisses 400 et 600 */
+  /* 2.2 Typographie : Bricolage Grotesque 700 (titres de 20 px et plus), Mona Sans 400 et 600 */
   --font-sans: var(--font-mona), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: var(--font-bricolage), var(--font-mona), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --weight-regular: 400;
   --weight-strong: 600;
+  --weight-title: 700;
 
-  --text-display: clamp(2.5rem, 2.129rem + 1.524vw, 3.5rem);
-  --text-h1: clamp(2rem, 1.814rem + 0.762vw, 2.5rem);
-  --text-h2: clamp(1.75rem, 1.657rem + 0.381vw, 2rem);
-  --text-h3: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
-  --text-lead: clamp(1.0625rem, 1.016rem + 0.19vw, 1.1875rem);
+  /* Échelle mobile (< 960 px) ; valeurs bureau plus bas */
+  --text-display: 2.75rem;
+  --text-h1: 2.5rem;
+  --text-h2: 2.25rem;
+  --text-h2-card: 2.25rem;
+  --text-h3: 1.625rem;
+  --text-h4: 1.375rem;
+  --text-h4-service: 1.375rem;
+  --text-post: 1.1875rem;
+  --text-job: 1.25rem;
+  --text-lead: 1.125rem;
   --text-body: 1.0625rem;
   --text-small: 0.9375rem;
   --text-caption: 0.875rem;
   --text-button: 1rem;
+  --text-logo: 1.3125rem;
+  --text-logo-key: 1.125rem;
 
-  --leading-display: 1.05;
-  --leading-h1: 1.1;
-  --leading-h2: 1.15;
-  --leading-h3: 1.3;
-  --leading-lead: 1.5;
+  --leading-display: 1.02;
+  --leading-h1: 1.05;
+  --leading-h2: 1.08;
+  --leading-h3: 1.1;
+  --leading-h4: 1.25;
+  --leading-job: 1.3;
+  --leading-lead: 1.55;
   --leading-body: 1.6;
   --leading-small: 1.5;
   --leading-caption: 1.45;
   --leading-button: 1;
-  --tracking-title: -0.02em;
-  --measure-lead: 34em;
+  --tracking-title: -0.01em;
+  --measure-lead: 36em;
+  --measure-contact: 38em;
   --measure-read: 680px;
 
   /* 2.3 Espacements (base 4 px) */
@@ -55,42 +73,56 @@
   --space-9: 48px;
   --space-10: 64px;
   --space-11: 96px;
+  --space-12: 104px;
 
-  /* 2.4 Rayons, bordures, ombres */
+  /* 2.3 Rayons, bordures (aucune ombre) */
+  --radius-pill: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --border-ink: 2px solid var(--color-ink);
   --border: 1px solid var(--color-line);
-  --border-control: 1.5px solid var(--color-line-strong);
-  --shadow-capture: 0 1px 2px rgba(22, 25, 29, 0.05), 0 12px 32px rgba(22, 25, 29, 0.08);
-  --shadow-popover: 0 8px 24px rgba(22, 25, 29, 0.12);
-  --focus-ring: 3px solid var(--color-accent);
-  --focus-offset: 2px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
   --underline: 1px;
   --underline-strong: 2px;
-  --underline-offset: 3px;
+  --underline-brand: 4px;
+  --underline-offset: 4px;
 
-  /* 2.5 Composants de base */
+  /* Composants de base */
   --target-min: 44px;
   --button-h: 48px;
-  --bullet: 6px;
-  --bullet-radius: 1px;
+  --button-pad-x: 22px;
+  --pill-pad: 3px 10px;
+  --avail-pad: 4px 12px;
+  --bullet: 8px;
   --menu-min-w: 220px;
-  --icon-size: 20px;
+  --logo-size: 36px;
+  --logo-face-inset: 3px 3px 7px;
+  --logo-face-radius: 5px;
+  --logo-gap: 10px;
+  --capture-pad: var(--space-4);
 
-  /* 4.1 Retour d'interface seulement, aucune animation décorative */
+  /* 4 Motion : retour d'interface seulement, aucune animation */
   --transition-ui: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out,
     text-decoration-color 150ms ease-out;
 
   /* 3 Grille (mobile d'abord) */
-  --container-max: 1200px;
+  --container-max: 1120px;
   --margin: var(--space-5);
-  --gutter: var(--space-4);
-  --header-h: 60px;
-  --hero-pad-top: var(--space-8);
-  --hero-pad-bottom: var(--space-7);
-  --section-pad-bottom: var(--space-10);
-  --card-pad: var(--space-5);
+  --gutter: var(--space-6);
+  --header-h: 64px;
+  --hero-pad-top: var(--space-7);
+  --hero-pad-bottom: var(--space-9);
+  --section-pad: var(--space-10);
+  --overlap: var(--space-11);
+  --card-pad: var(--space-6) var(--space-5);
+  --split-gap: var(--space-4);
+  --head-gap: 28px;
+  --row-pad: 28px;
+  --row-pad-tight: 18px;
+  --automations-gap: 56px;
+  --footer-pad-top: 56px;
+  --footer-pad-bottom: 36px;
   --z-popover: 10;
   --z-skip: 20;
 }
@@ -103,12 +135,27 @@
 /* lg : 960 px */
 @media (min-width: 960px) {
   :root {
+    --text-display: 4.5rem;
+    --text-h1: 3.5rem;
+    --text-h2: 3rem;
+    --text-h2-card: 2.75rem;
+    --text-h3: 2rem;
+    --text-h4: 1.5rem;
+    --text-h4-service: 1.625rem;
+    --text-post: 1.375rem;
+    --text-job: 1.4375rem;
+    --text-lead: 1.1875rem;
+
     --margin: var(--space-8);
-    --gutter: var(--space-6);
-    --header-h: 68px;
-    --hero-pad-top: var(--space-10);
-    --hero-pad-bottom: var(--space-9);
-    --section-pad-bottom: var(--space-11);
-    --card-pad: var(--space-8);
+    --header-h: 76px;
+    --hero-pad-top: 56px;
+    --hero-pad-bottom: var(--space-10);
+    --section-pad: var(--space-12);
+    --overlap: 120px;
+    --card-pad: 44px;
+    --capture-pad: var(--space-6);
+    --split-gap: 56px;
+    --automations-gap: 88px;
+    --footer-pad-top: 72px;
   }
 }

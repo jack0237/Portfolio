@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Dev full-stack & automatisation IA",
     start_url: "/",
     display: "browser",
-    background_color: "#FAFAF8",
-    theme_color: "#FAFAF8",
+    background_color: "#F7F5EE",
+    theme_color: "#FFD43B",
     lang: "fr",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

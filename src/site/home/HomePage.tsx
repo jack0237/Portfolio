@@ -19,8 +19,10 @@ export const anchors = (locale: Locale) => ({
   contact: "contact",
 });
 
-// Accueil (DESIGN.md 5.1) : hero, projets, services, stack, blog, contact. FR à « / », EN à « /en ».
-// Tout est rendu côté serveur ; seul le menu mobile de l'en-tête est un composant client.
+// Accueil (DESIGN.md 6) : hero, projets, services, stack, blog, contact. FR à « / », EN à « /en ».
+// La bande jaune du haut est formée de trois blocs contigus (en-tête, hero, titre des Projets) :
+// le hero reste dans <main> et le titre « Projets » dans sa section. Tout est rendu côté serveur ;
+// seul le menu mobile de l'en-tête est un composant client.
 export async function HomePage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const posts = await getLatestPosts(3);
@@ -53,7 +55,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
     <>
       <JsonLd data={graph} />
       <Header locale={locale} dict={dict} alternates={ALTERNATES} />
-      <main id="main" tabIndex={-1} className="home">
+      <main id="main" tabIndex={-1}>
         <Hero dict={dict} ids={ids} />
         <ProjectsSection dict={dict} locale={locale} id={ids.projects} />
         <ServicesSection dict={dict} contactId={ids.contact} />

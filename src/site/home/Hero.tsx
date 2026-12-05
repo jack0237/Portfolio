@@ -2,19 +2,20 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIALS } from "@/lib/site";
 import { ExternalLink } from "@/site/components/ExternalLink";
 
-// Hero (DESIGN.md 5.1) : disponibilité, nom (seul H1 du site), métier, phrase de valeur,
-// deux boutons, profils. Pas de visuel : la capture de Relanceo, juste dessous, est l'image du premier écran.
+// Hero (DESIGN.md 6.1), dans la bande jaune : disponibilité en pastille encre, nom (seul H1 du site),
+// métier, phrase de valeur, deux boutons, profils. Pas de visuel : la capture de Relanceo, juste dessous,
+// est l'image du premier écran.
 export function Hero({ dict, ids }: { dict: Dictionary; ids: { projects: string; contact: string } }) {
   const h = dict.home.hero;
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero band" aria-labelledby="hero-title">
       <div className="container">
-        <p className="hero__availability">{h.availability}</p>
+        <p className="pill pill--ink">{h.availability}</p>
         <h1 id="hero-title" className="hero__name">
           {h.name}
         </h1>
         <p className="hero__title">{h.title}</p>
-        <p className="hero__value">{h.value}</p>
+        <p className="hero__value text-lead">{h.value}</p>
         <div className="actions hero__actions">
           <a className="btn btn--primary" href={`#${ids.projects}`}>
             {h.ctaProjects}

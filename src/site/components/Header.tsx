@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import { homePath, localePath, type Locale } from "@/lib/site";
 import { LangSwitch, type Alternates } from "./LangSwitch";
+import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
 export type NavKey = "projects" | "resume" | "blog" | "contact";
@@ -12,8 +13,8 @@ type Props = {
   current?: NavKey;
 };
 
-// En-tête global (DESIGN.md 5, composants globaux) : non collant, rendu serveur.
-// Seul le menu mobile (sous 960 px) est un composant client.
+// En-tête global (DESIGN.md 5) : dans la bande jaune qui ouvre chaque page, non collant, rendu serveur.
+// Sélecteur de langue toujours visible ; seul le menu mobile (sous 960 px) est un composant client.
 export function Header({ locale, dict, alternates, current }: Props) {
   const home = homePath(locale);
   const links = [
@@ -24,11 +25,9 @@ export function Header({ locale, dict, alternates, current }: Props) {
   ].map((l) => ({ ...l, current: current === l.key }));
 
   return (
-    <header className="site-header">
+    <header className="site-header band">
       <div className="container site-header__inner">
-        <a className="brand" href={home} aria-label={dict.nav.logoAria}>
-          Jack0237
-        </a>
+        <Logo href={home} label={dict.nav.logoAria} />
         <nav className="site-nav" aria-label={dict.nav.label}>
           <ul role="list">
             {links.map((l) => (
@@ -41,15 +40,8 @@ export function Header({ locale, dict, alternates, current }: Props) {
           </ul>
         </nav>
         <div className="site-header__end">
-          <div className="site-header__lang">
-            <LangSwitch locale={locale} alternates={alternates} groupLabel={dict.lang.group} />
-          </div>
-          <MobileMenu
-            label={dict.nav.menu}
-            navLabel={dict.nav.label}
-            links={links}
-            other={{ label: dict.lang.other, lang: dict.lang.otherLang, href: alternates[dict.lang.otherLang] }}
-          />
+          <LangSwitch locale={locale} alternates={alternates} groupLabel={dict.lang.group} />
+          <MobileMenu label={dict.nav.menu} navLabel={dict.nav.label} links={links} />
         </div>
       </div>
     </header>

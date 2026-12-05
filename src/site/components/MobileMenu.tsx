@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { Locale } from "@/lib/site";
 
 type Link = { key: string; label: string; href: string; current: boolean };
 
@@ -9,12 +8,12 @@ type Props = {
   label: string;
   navLabel: string;
   links: Link[];
-  other: { label: string; lang: Locale; href: string };
 };
 
-// Menu sous 960 px : motif « disclosure » (bouton aria-expanded + panneau), sans animation.
+// Menu sous 960 px : motif « disclosure » (bouton aria-expanded + panneau), sans ombre ni animation.
+// Le sélecteur FR / EN reste visible dans l'en-tête, le panneau ne liste que les pages.
 // Fermeture : Échap (le focus revient au bouton), clic sur un lien, clic à l'extérieur.
-export function MobileMenu({ label, navLabel, links, other }: Props) {
+export function MobileMenu({ label, navLabel, links }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -66,11 +65,6 @@ export function MobileMenu({ label, navLabel, links, other }: Props) {
               </a>
             </li>
           ))}
-          <li className="menu__sep">
-            <a className="menu__link" href={other.href} lang={other.lang} hrefLang={other.lang} onClick={close}>
-              {other.label}
-            </a>
-          </li>
         </ul>
       </nav>
     </div>

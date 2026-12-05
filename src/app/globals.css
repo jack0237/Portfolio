@@ -1,6 +1,6 @@
 @import "./tokens.css";
 
-/* Socle global : docs/DESIGN.md sections 2 à 5 (composants globaux). Mobile d'abord. */
+/* Socle global : docs/DESIGN.md sections 2 à 5 (charte « Jaune signal »). Mobile d'abord. */
 
 /* ---------- Base ---------- */
 *,
@@ -29,8 +29,10 @@ body {
 }
 
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
-h1, h2, h3, h4 {
-  font-weight: var(--weight-strong);
+/* Spécificité nulle : les classes des pages héritées gardent leur police jusqu'à leur lot. */
+:where(h1, h2, h3, h4) {
+  font-family: var(--font-title);
+  font-weight: var(--weight-title);
   letter-spacing: var(--tracking-title);
   text-wrap: balance;
 }
@@ -42,20 +44,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 code, kbd, pre, samp { font-family: var(--font-mono); }
 
 a {
-  color: var(--color-accent);
+  color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: var(--underline);
   text-underline-offset: var(--underline-offset);
   transition: var(--transition-ui);
 }
-a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--underline-strong); }
+a:hover { text-decoration-thickness: var(--underline-strong); }
 
 :focus-visible {
-  outline: var(--focus-ring);
+  /* --color-focus lu ici (et non dans un token composé à la racine) pour suivre sa redéfinition locale */
+  outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
 }
 
-::selection { background: var(--color-accent); color: var(--color-on-accent); }
+::selection { background: var(--color-ink); color: var(--color-brand); }
 
 .sr-only {
   position: absolute !important;
@@ -69,18 +72,17 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
   border: 0;
 }
 
-/* Lien d'évitement, visible au focus */
+/* Lien d'évitement, visible au focus (fond encre, texte jaune) */
 .skip-link {
   position: absolute;
   top: var(--space-3);
   left: var(--space-4);
   z-index: var(--z-skip);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-ink);
+  color: var(--color-brand);
   font-weight: var(--weight-strong);
-  border: var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   translate: 0 -200%;
 }
 .skip-link:focus { translate: 0 0; }
@@ -93,26 +95,40 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
   padding-inline: var(--margin);
 }
 
+/* Surfaces de la charte : bande jaune (haut de chaque page, appel final) et section encre (une par page) */
+.band { background: var(--color-brand); color: var(--color-text); }
+.section--ink,
+.site-footer {
+  background: var(--color-ink);
+  color: var(--color-text-on-ink);
+  --color-text-2: var(--color-text-2-on-ink);
+  --color-line: var(--color-line-on-ink);
+  --border: 1px solid var(--color-line-on-ink);
+  --color-focus: var(--color-brand);
+}
+
 /* ---------- Typographie utilitaire ---------- */
 .text-h1 { font-size: var(--text-h1); line-height: var(--leading-h1); }
 .text-h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
 .text-h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+.text-h4 { font-size: var(--text-h4); line-height: var(--leading-h4); }
+.text-lead { font-size: var(--text-lead); line-height: var(--leading-lead); }
 .text-small { font-size: var(--text-small); line-height: var(--leading-small); }
 .text-muted { color: var(--color-text-2); }
 
-/* ---------- Boutons (DESIGN 2.5) ---------- */
+/* ---------- Boutons (DESIGN 4) : secondaire par défaut, primaire en modificateur ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--button-h);
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-md);
-  border: var(--border-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: inherit;
+  padding: 0 var(--button-pad-x);
+  border-radius: var(--radius-sm);
+  border: var(--border-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   font-size: var(--text-button);
   font-weight: var(--weight-strong);
   line-height: var(--leading-button);
@@ -120,21 +136,27 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
   text-align: center;
   transition: var(--transition-ui);
 }
-.btn:hover { background: var(--color-subtle); color: var(--color-text); }
-.btn--primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
+.btn:hover { background: var(--color-ink); color: var(--color-brand); }
+.btn--primary { background: var(--color-ink); color: var(--color-brand); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); color: var(--color-brand); }
+.btn .ext { width: 0.875em; height: 0.875em; margin-inline-start: 0; }
+
+/* Pastilles (DESIGN 4) : fond jaune sur papier ou blanc ; variante encre posée sur le jaune */
+.pill {
+  display: inline-block;
+  padding: var(--pill-pad);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-strong);
 }
-.btn--primary:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: var(--color-on-accent);
-}
-.btn .icon { width: var(--icon-size); height: var(--icon-size); flex: none; }
+.pill--ink { padding: var(--avail-pad); background: var(--color-ink); color: var(--color-brand); }
+.pill--small { font-size: var(--text-caption); line-height: var(--leading-caption); }
 
 /* Lien de section (« Tous les projets », « Tout le blog ») */
-.link-strong { font-weight: var(--weight-strong); }
+.link-strong { font-size: var(--text-button); font-weight: var(--weight-strong); }
 
 /* Suffixe « ↗ » des liens externes, décoratif (SVG à la taille du texte, voir Icon.tsx) */
 .ext {
@@ -146,76 +168,91 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
   vertical-align: -0.1em;
 }
 
-/* ---------- En-tête (DESIGN 5, composants globaux) ---------- */
-.site-header {
-  background: var(--color-surface);
-  border-bottom: var(--border);
-}
-.site-header__inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-7);
-  min-height: var(--header-h);
-}
+/* ---------- Logo : touche « J » (DESIGN 7) ---------- */
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: var(--logo-gap);
   min-height: var(--target-min);
-  font-size: var(--text-body);
-  font-weight: var(--weight-strong);
   color: var(--color-text);
   text-decoration: none;
 }
-.brand:hover { color: var(--color-text); text-decoration: underline; text-decoration-thickness: var(--underline-strong); }
+.brand__key {
+  display: block;
+  flex: none;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  padding: var(--logo-face-inset);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+}
+.brand__face {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: var(--logo-face-radius);
+  background: var(--color-ink-2);
+  color: var(--color-brand);
+  font-family: var(--font-title);
+  font-weight: var(--weight-title);
+  font-size: var(--text-logo-key);
+  line-height: 1;
+}
+.brand__word {
+  font-family: var(--font-title);
+  font-weight: var(--weight-title);
+  font-size: var(--text-logo);
+  line-height: 1;
+}
+.brand:hover .brand__word { text-decoration: underline; text-decoration-thickness: var(--underline-strong); }
+.brand--on-ink { color: var(--color-text-on-ink); }
+.brand--on-ink .brand__key { background: var(--color-brand); }
+.brand--on-ink .brand__face { background: var(--color-brand-deep); color: var(--color-ink); }
 
+/* ---------- En-tête (DESIGN 5) : dans la bande jaune, non collant ---------- */
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
 .site-nav { display: none; }
-.site-nav ul { display: flex; gap: var(--space-1); }
+.site-nav ul { display: flex; gap: var(--space-2); }
 .nav-link {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
+  padding: 0 var(--space-2);
   font-size: var(--text-small);
-  color: var(--color-text-2);
   text-decoration: none;
 }
-.nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-thickness: var(--underline);
-}
+.nav-link:hover { text-decoration: underline; text-decoration-thickness: var(--underline); }
 .nav-link[aria-current="page"] {
-  color: var(--color-text);
   font-weight: var(--weight-strong);
   text-decoration: underline;
   text-decoration-thickness: var(--underline-strong);
 }
-
 .site-header__end {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
-.site-header__lang { display: none; }
 
-/* Menu mobile : motif « disclosure », sans animation */
+/* Menu mobile : motif « disclosure », sans ombre ni animation */
 .menu { position: relative; }
 .menu__button {
   min-height: var(--target-min);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
-  border: var(--border-control);
-  background: var(--color-surface);
-  color: var(--color-text);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-ink);
+  color: var(--color-ink);
   font-size: var(--text-small);
   font-weight: var(--weight-strong);
   transition: var(--transition-ui);
 }
 .menu__button:hover,
-.menu__button[aria-expanded="true"] { background: var(--color-subtle); }
+.menu__button[aria-expanded="true"] { background: var(--color-ink); color: var(--color-brand); }
 .menu__panel {
   position: absolute;
   right: 0;
@@ -224,99 +261,96 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
   min-width: var(--menu-min-w);
   padding: var(--space-2);
   background: var(--color-surface);
-  border: var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
 }
 .menu__panel[hidden] { display: none; }
 .menu__panel ul { display: grid; }
-.menu__panel li + .menu__sep { margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--border); }
 .menu__link {
   display: flex;
   align-items: center;
   min-height: var(--target-min);
   padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  color: var(--color-text);
+  border-radius: var(--radius-pill);
   font-size: var(--text-body);
   text-decoration: none;
 }
-.menu__link:hover { background: var(--color-subtle); color: var(--color-text); }
+.menu__link:hover { background: var(--color-brand); }
 .menu__link[aria-current="page"] {
   font-weight: var(--weight-strong);
   text-decoration: underline;
   text-decoration-thickness: var(--underline-strong);
 }
 
+/* Sous 360 px, logo, FR / EN et « Menu » ne tiennent pas sur une ligne : la touche seule reste
+   (le lien garde son nom accessible « Jack0237, retour à l'accueil »). */
+@media (max-width: 359px) {
+  .site-header .brand__word { display: none; }
+}
 @media (min-width: 960px) {
+  .site-header__inner { gap: var(--space-8); }
   .site-nav { display: block; }
-  .site-header__lang { display: block; }
   .menu { display: none; }
 }
 
 /* ---------- Sélecteur de langue ---------- */
-.lang { display: flex; gap: var(--space-1); font-size: var(--text-caption); line-height: var(--leading-caption); }
+.lang { display: flex; font-size: var(--text-caption); line-height: var(--leading-caption); }
 .lang a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--target-min);
   min-height: var(--target-min);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-2);
   text-decoration: none;
 }
-.lang a:hover { color: var(--color-text); text-decoration: underline; }
+.lang a:hover { text-decoration: underline; }
 .lang a[aria-current="true"] {
-  color: var(--color-text);
   font-weight: var(--weight-strong);
   text-decoration: underline;
   text-decoration-thickness: var(--underline-strong);
 }
 
-/* ---------- Pied de page ---------- */
+/* ---------- Pied de page : fond encre, focus jaune ---------- */
 .site-footer {
-  border-top: var(--border);
-  padding-block: var(--space-10) var(--space-8);
+  padding-block: var(--footer-pad-top) var(--footer-pad-bottom);
+  color: var(--color-text-2);
   font-size: var(--text-small);
   line-height: var(--leading-small);
 }
 .site-footer__grid {
   display: grid;
   gap: var(--space-7);
-  grid-template-columns: minmax(0, 1fr);
+  /* La colonne Profils prend la largeur de l'adresse e-mail quand elle tient (60 % au plus) */
+  grid-template-columns: minmax(0, 1fr) fit-content(60%);
 }
-.site-footer__title { font-weight: var(--weight-strong); color: var(--color-text); margin-bottom: var(--space-1); }
-.site-footer__role { color: var(--color-text-2); }
-.site-footer .brand { min-height: 0; }
+.site-footer__id { grid-column: 1 / -1; }
+.site-footer__role { margin-top: var(--space-2); }
+.site-footer__title { font-weight: var(--weight-strong); color: var(--color-text-on-ink); margin-bottom: var(--space-1); }
 .site-footer a:not(.brand) {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
-  color: var(--color-text-2);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.site-footer a:not(.brand):hover { color: var(--color-text); text-decoration: underline; }
+.site-footer a:not(.brand):hover { color: var(--color-text-on-ink); text-decoration: underline; }
 .site-footer__bottom {
-  margin-top: var(--space-8);
-  padding-top: var(--space-4);
+  margin-top: var(--space-9);
+  padding-top: var(--space-5);
   border-top: var(--border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-6);
-  color: var(--color-text-2);
 }
-.site-footer .lang a { color: var(--color-text-2); }
-.site-footer .lang a[aria-current="true"] { color: var(--color-text); text-decoration: underline; }
+.site-footer .lang a { color: var(--color-text-on-ink); }
+.site-footer .lang a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: var(--underline-strong); }
 
-@media (min-width: 600px) {
-  .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (min-width: 960px) {
-  .site-footer__grid { grid-template-columns: 2fr 1fr 1.4fr 1.2fr; gap: var(--gutter); }
+  .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .site-footer__id { grid-column: auto; }
 }
 
 /* ---------- 404 (restylée au lot 5, ici seulement adaptée aux tokens) ---------- */
@@ -330,7 +364,7 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: var(--und
 .nf__lead { color: var(--color-text-2); }
 .nf__links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 
-/* ---------- Mouvement : filet de sécurité (DESIGN 4.1) ---------- */
+/* ---------- Mouvement : filet de sécurité (DESIGN 4) ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
