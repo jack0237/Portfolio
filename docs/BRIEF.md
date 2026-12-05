@@ -57,7 +57,7 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
 - Compétences : **écosystème JS** uniquement (Java, Spring Boot, Angular retirés). Langues : français et anglais, toutes deux maternelles.
 - Rubrique « Produits et automatisations » (Relanceo depuis septembre 2026, n8n) séparée de l'emploi. PDF : `CV-Wilfried-NGUEGUIM.pdf` (FR) et `Resume-Wilfried-NGUEGUIM-EN.pdf` (EN).
 - **Textes du lot 3 (CONTENT §7) validés par l'utilisateur le 2026-12-05**, avec Python dans les compétences et ComparFacture nommé dans la puce EDGD.
-- **Page CV validée par l'utilisateur le 2026-12-05** (stack sous chaque poste, diplôme en h3 et école dessous, date de Relanceo avant le texte en mobile). Reste : régénérer les deux PDF.
+- **Page CV validée par l'utilisateur le 2026-12-05** (stack sous chaque poste, diplôme en h3 et école dessous, date de Relanceo avant le texte en mobile). PDF FR et EN régénérés le 2026-12-05 depuis la page (`scripts/cv-pdf.mjs`), une page A4 chacun, **sans téléphone** (aperçus validés tels quels par l'utilisateur ; pour l'ajouter : `CV_PHONE="…" node scripts/cv-pdf.mjs`, jamais dans le code).
 - **Aucune certification** : la section est masquée tant qu'il n'y en a pas ; `/certifications` redirige alors vers `/resume`.
 - Page EN traduite (`/en/resume`) + PDF anglais.
 

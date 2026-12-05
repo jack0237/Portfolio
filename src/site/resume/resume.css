@@ -52,3 +52,55 @@
   .cv-products__text { grid-row: 1; grid-column: 1; }
   .cv-products__item > .cv-entry__dates { grid-row: 1; grid-column: 2; }
 }
+
+/* ---------- Impression : PDF du CV (scripts/cv-pdf.mjs), A4 ---------- */
+.cv-print { display: none; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  :root {
+    font-size: 8.4pt;
+    --space-1: 2px; --space-2: 4px; --space-3: 6px; --space-4: 8px; --space-5: 10px;
+    --space-6: 14px; --space-7: 16px; --space-9: 20px;
+    --row-pad: 7px; --row-pad-tight: 4px;
+    --section-pad: 0; --automations-gap: 12px; --gutter: 16px;
+    --measure-read: none;
+  }
+  html, body { background: var(--color-bg); }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .skip-link, .site-header, .site-footer, .page-band, .cv__github, .cv-entry__link { display: none; }
+  main { display: block; }
+
+  .cv-print {
+    display: block;
+    padding: 8mm 14mm 5mm;
+    background: var(--color-brand);
+    color: var(--color-ink);
+  }
+  .cv-print__name { font-family: var(--font-title); font-weight: 700; font-size: 2.6rem; line-height: 1.05; }
+  .cv-print__role { margin-top: 2px; font-weight: var(--weight-strong); font-size: 1.25rem; }
+  .cv-print__contacts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; font-size: 1rem; }
+  .cv-print__contacts li:empty { display: none; }
+  .cv-print__contacts a { color: inherit; text-decoration: none; }
+
+  .cv.container { max-width: none; padding: 5mm 14mm 8mm; margin: 0; }
+  .cv__title { font-size: 1.55rem; margin-bottom: 6px; }
+  .cv-entry { break-inside: avoid; }
+  .cv-entry__title { font-size: 1.15rem; }
+  .bullets { gap: 1px; }
+  .bullets li::before { width: 5px; height: 5px; top: 0.55em; }
+
+  /* Dates à droite, comme au bureau ; compétences en deux colonnes libellé / valeurs */
+  .cv-entry__head,
+  .cv-products__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-1) var(--gutter);
+  }
+  .cv-products__text { grid-row: 1; grid-column: 1; }
+  .cv-products__item > .cv-entry__dates { grid-row: 1; grid-column: 2; }
+  .cv dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); border-bottom: var(--border); }
+  .cv dl .row:last-child { border-bottom: 0; }
+  .row--def { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  a { color: inherit; }
+}

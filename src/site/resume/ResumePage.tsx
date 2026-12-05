@@ -1,6 +1,6 @@
 import type { CvEducation, CvJob, CvProducts, Dictionary } from "@/i18n/dictionaries";
 import { getDictionary } from "@/i18n/dictionaries";
-import { SOCIALS, cvPath, localePath, type Locale } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_MAILTO, SITE_URL, SOCIALS, cvPath, localePath, type Locale } from "@/lib/site";
 import { ExternalLink } from "@/site/components/ExternalLink";
 import { Footer } from "@/site/components/Footer";
 import { Header } from "@/site/components/Header";
@@ -8,6 +8,9 @@ import "./resume.css";
 
 const ALTERNATES = { fr: "/resume", en: "/en/resume" };
 const GITHUB_URL = SOCIALS.find((s) => s.key === "github")!.href;
+const LINKEDIN_URL = SOCIALS.find((s) => s.key === "linkedin")!.href;
+/** Adresse affichée sans protocole ni barre finale (en-tête du PDF). */
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 // Page CV (DESIGN.md 8, CONTENT.md 7) : bande jaune (H1, phrase, bouton primaire de téléchargement du PDF
 // de la langue de la page), puis une colonne de 680 px : Expérience, Formation, Compétences, lien GitHub.
@@ -21,6 +24,7 @@ export function ResumePage({ locale }: { locale: Locale }) {
     <>
       <Header locale={locale} dict={dict} alternates={ALTERNATES} current="resume" />
       <main id="main" tabIndex={-1}>
+        <PrintHead role={dict.footer.role} />
         <section className="band page-band" aria-labelledby="page-title">
           <div className="container">
             <h1 id="page-title" className="text-h1">
@@ -48,6 +52,33 @@ export function ResumePage({ locale }: { locale: Locale }) {
       </main>
       <Footer locale={locale} dict={dict} alternates={ALTERNATES} />
     </>
+  );
+}
+
+// En-tête du PDF (scripts/cv-pdf.mjs imprime cette page) : masqué à l'écran, affiché à l'impression,
+// où la bande, l'en-tête et le pied du site sont masqués. Le téléphone n'est jamais dans la page :
+// le script le place dans l'élément vide `data-cv-phone` de la copie qu'il imprime.
+function PrintHead({ role }: { role: string }) {
+  return (
+    <div className="cv-print">
+      <p className="cv-print__name">Wilfried NGUEGUIM</p>
+      <p className="cv-print__role">{role}</p>
+      <ul className="cv-print__contacts" role="list">
+        <li>
+          <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
+        </li>
+        <li data-cv-phone="" />
+        <li>
+          <a href={SITE_URL}>{bare(SITE_URL)}</a>
+        </li>
+        <li>
+          <a href={GITHUB_URL}>{bare(GITHUB_URL)}</a>
+        </li>
+        <li>
+          <a href={LINKEDIN_URL}>{bare(LINKEDIN_URL)}</a>
+        </li>
+      </ul>
+    </div>
   );
 }
 

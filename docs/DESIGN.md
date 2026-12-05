@@ -321,7 +321,7 @@ Fin de lot : rendus 1440, 960, 600 et 390 px dans `docs/screenshots/v2/`, aucun 
 | Charte (tokens, typo, grille) | Fusion A + C validée, `DESIGN.md` réécrit | 2026-12-05 | maquette `d-final.html` |
 | Accueil | **Validé par l'utilisateur** (lot 1 bis, Jaune signal) | 2026-12-05 | |
 | Projets | **Validé par l'utilisateur** (lot 2) | 2026-12-05 | contenu dans le code |
-| CV + Certifications | **Validé par l'utilisateur** (lot 3) ; PDF FR et EN à régénérer | 2026-12-05 | sans bio ; Formation (h2) entre Expérience et Compétences ; pas de section Certifications (`/certifications` redirige vers `/resume`) ; contenu dans le code ; bouton PDF de la langue de la page (PDF EN à générer) ; captures `docs/screenshots/v2/cv-*` |
+| CV + Certifications | **Validé par l'utilisateur** (lot 3) ; PDF FR et EN générés depuis la page (`scripts/cv-pdf.mjs`, feuille d'impression dans `resume.css`) | 2026-12-05 | sans bio ; Formation (h2) entre Expérience et Compétences ; pas de section Certifications (`/certifications` redirige vers `/resume`) ; contenu dans le code ; bouton PDF de la langue de la page (PDF EN à générer) ; captures `docs/screenshots/v2/cv-*` |
 | Blog et article | À faire | | lot 4 |
 | Contact | Section de l'Accueil, pas de page | 2026-12-05 | `/contact` redirige vers `/#contact` si l'URL existe |
 | 404, admin | À faire | | lot 5 |
