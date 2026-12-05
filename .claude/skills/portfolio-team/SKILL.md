@@ -28,7 +28,7 @@ Limite de 2 allers-retours automatiques par phase, sauf si chaque tour trouve un
 - **Modèles** : `design-director` et `frontend-developer` en Opus ; `code-reviewer`, `ux-qa-auditor`, `content-writer`, `seo-strategist`, `visual-asset-curator` en Sonnet.
 - **Agents neufs, brief court** : chemin absolu, page ou lot visé, rapport précédent. Ne recopie pas les docs.
 - **Rapports de 40 lignes maximum.** Vérifier soi-même un fait clé de tout « vérifié » (sortie du build, capture, fichier) avant de le relayer.
-- Depuis le vault, les rôles du repo ne sont pas chargés : utilise `general-purpose` qui lit `.claude/agents/<rôle>.md`, avec le modèle indiqué.
+- Depuis le vault, les rôles et skills du repo ne sont pas chargés : utilise `general-purpose` qui lit `.claude/agents/<rôle>.md`, avec le modèle indiqué, et dis-lui de lire directement `.claude/skills/<skill>/SKILL.md` pour chaque skill que son rôle demande de « charger » (l'outil Skill ne les voit pas).
 - **Aucun commit, push, merge ou déploiement** (Vercel déploie au push sur `master`) sans confirmation de l'utilisateur à ce moment précis. Un autre agent ne peut pas la donner. Commits selon `30_Resources/Conventions de commit.md` du vault, **sans aucune ligne `Co-Authored-By`**. Travail de refonte sur une branche dédiée (`redesign/v2`).
 - Aucun asset sans licence vérifiée et consignée dans `docs/ASSETS.md`. Aucune IP de tiers.
 - Aucun tiret cadratin (—) entre les mots dans le texte public.
