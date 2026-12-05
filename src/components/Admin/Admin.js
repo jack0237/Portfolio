@@ -25,7 +25,6 @@ const ADMIN_EMAIL = "jasonngueguim@gmail.com";
 // et le déduit de l'identifiant Date.now() à la création.
 const FIELDS = {
   blogs: { title: "string", date: "string", readTime: "string", eyebrow: "string", tags: "tags", image: "string", lang: "string", content: "text" },
-  projects: { title: "string", description: "text", image: "string", tags: "tags", category: "string", status: "string", link: "string", sortOrder: "int" },
   experiences: { title: "string", company: "string", date: "string", description: "text", sortOrder: "int" },
   skills: { label: "string", level: "int", sortOrder: "int" },
   certifications: { title: "string", issuer: "string", date: "string", status: "string", link: "string", sortOrder: "int" },
@@ -33,7 +32,6 @@ const FIELDS = {
 
 const LABELS = {
   blogs: "Article",
-  projects: "Projet",
   experiences: "Expérience",
   skills: "Compétence",
   certifications: "Certification",
@@ -72,14 +70,13 @@ function Admin() {
   const [experiences, setExperiences] = useState([]);
   const [skills, setSkills] = useState([]);
   const [certifications, setCertifications] = useState([]);
-  const [projects, setProjects] = useState([]);
   const [busy, setBusy] = useState(null); // clé "collection:id" de l'opération en cours
 
   // Saisie des tags d'article (chaîne libre, convertie en tableau à chaque frappe)
   const [blogTagInputs, setBlogTagInputs] = useState({});
   const [allExistingTags, setAllExistingTags] = useState([]);
 
-  const setters = { blogs: setBlogs, projects: setProjects, experiences: setExperiences, skills: setSkills, certifications: setCertifications };
+  const setters = { blogs: setBlogs, experiences: setExperiences, skills: setSkills, certifications: setCertifications };
 
   const say = (type, text) => setNotice({ type, text });
 
@@ -97,19 +94,17 @@ function Admin() {
 
   const loadAdminData = useCallback(async () => {
     try {
-      const [b, e, s, c, p] = await Promise.all([
+      const [b, e, s, c] = await Promise.all([
         adminFetch("/v1/blogs?limit=500&withContent=true"),
         adminFetch("/v1/experiences?limit=500"),
         adminFetch("/v1/skills?limit=500"),
         adminFetch("/v1/certifications?limit=500"),
-        adminFetch("/v1/projects?limit=500"),
       ]);
       const blogData = b.items || [];
       setBlogs(blogData);
       setExperiences(e.items || []);
       setSkills(s.items || []);
       setCertifications(c.items || []);
-      setProjects(p.items || []);
 
       const tagMap = {};
       const tagsSet = new Set();
@@ -248,8 +243,6 @@ function Admin() {
   const addSkill = () => setSkills([...skills, { id: newId(), label: "New Skill", level: 1, sortOrder: skills.length }]);
   const addCert = () =>
     setCertifications([{ id: newId(), title: "New Certificate", issuer: "", date: "", status: "completed", link: "", sortOrder: 0 }, ...certifications]);
-  const addProject = () =>
-    setProjects([{ id: newId(), title: "New Project", description: "", image: "", tags: [], category: "Web Design", status: "In Progress", link: "", sortOrder: 0 }, ...projects]);
 
   const handleBlogTagChange = (id, value) => {
     const upperValue = value.toUpperCase();
@@ -265,10 +258,6 @@ function Admin() {
     const tagsSet = new Set(allExistingTags);
     tagsArray.forEach((t) => tagsSet.add(t));
     setAllExistingTags(Array.from(tagsSet).sort());
-  };
-
-  const handleProjectTagChange = (id, tagString) => {
-    updateLocal("projects", id, "tags", tagString.split(",").map((t) => t.trim()).filter((t) => t !== ""));
   };
 
   const isBusy = (collection, id) => busy === `${collection}:${id}`;
@@ -366,7 +355,6 @@ function Admin() {
         <div className="admin-tabs mb-4">
           <button className={`admin-tab ${activeTab === "blog" ? "active" : ""}`} onClick={() => setActiveTab("blog")}>BLOG MANAGEMENT</button>
           <button className={`admin-tab ${activeTab === "resume" ? "active" : ""}`} onClick={() => setActiveTab("resume")}>EXPERIENCE TIMELINE</button>
-          <button className={`admin-tab ${activeTab === "projects" ? "active" : ""}`} onClick={() => setActiveTab("projects")}>PROJECTS</button>
           <button className={`admin-tab ${activeTab === "skills" ? "active" : ""}`} onClick={() => setActiveTab("skills")}>SKILL MATRIX</button>
           <button className={`admin-tab ${activeTab === "certs" ? "active" : ""}`} onClick={() => setActiveTab("certs")}>CERTIFICATIONS</button>
         </div>
@@ -557,82 +545,6 @@ function Admin() {
                   </tbody>
                 </Table>
               )}
-            </div>
-          )}
-
-          {/* PROJECTS TAB */}
-          {activeTab === "projects" && (
-            <div>
-              <div className="d-flex justify-content-between mb-4">
-                <h3 className="admin-section-title">Project Showcase ({projects.length})</h3>
-                <button className="admin-btn" onClick={addProject}>+ NEW PROJECT</button>
-              </div>
-              {projects.length === 0 && <p className="text-muted">Aucun projet.</p>}
-
-              {projects.map((proj) => (
-                <div key={proj.id} className="admin-item-block mb-4">
-                  <Row>
-                    <Col md={4}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Project Title</Form.Label>
-                        <Form.Control type="text" value={proj.title || ""} onChange={(e) => updateLocal("projects", proj.id, "title", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Category</Form.Label>
-                        <Form.Select value={proj.category || "Web Design"} onChange={(e) => updateLocal("projects", proj.id, "category", e.target.value)} className="admin-input">
-                          <option value="Web Design">Web Design</option>
-                          <option value="Full-Stack">Full-Stack</option>
-                          <option value="AI/ML">AI/ML</option>
-                        </Form.Select>
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Status</Form.Label>
-                        <Form.Select value={proj.status || "In Progress"} onChange={(e) => updateLocal("projects", proj.id, "status", e.target.value)} className="admin-input">
-                          <option value="In Progress">In Progress</option>
-                          <option value="Done">Done</option>
-                          <option value="Released">Released</option>
-                        </Form.Select>
-                      </Form.Group>
-                    </Col>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Project Link (https://...)</Form.Label>
-                        <Form.Control type="url" value={proj.link || ""} onChange={(e) => updateLocal("projects", proj.id, "link", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={1}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Order</Form.Label>
-                        <Form.Control type="number" value={proj.sortOrder ?? 0} onChange={(e) => updateLocal("projects", proj.id, "sortOrder", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Tags (Comma separated)</Form.Label>
-                    <Form.Control type="text" value={(proj.tags || []).join(", ")} onChange={(e) => handleProjectTagChange(proj.id, e.target.value)} className="admin-input" />
-                  </Form.Group>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Description</Form.Label>
-                    <Form.Control as="textarea" rows={3} value={proj.description || ""} onChange={(e) => updateLocal("projects", proj.id, "description", e.target.value)} className="admin-input" />
-                  </Form.Group>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Project Image (upload or URL)</Form.Label>
-                    <div className="d-flex align-items-center gap-3 flex-wrap">
-                      <Form.Control type="text" aria-label="Image URL" value={proj.image || ""} onChange={(e) => updateLocal("projects", proj.id, "image", e.target.value)} className="admin-input flex-grow-1" style={{ minWidth: "220px", width: "auto" }} />
-                      <Form.Control type="file" aria-label="Upload image" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" disabled={isBusy("projects", proj.id)} onChange={(e) => uploadImage(e, "projects", proj.id)} className="admin-input" style={{ maxWidth: "320px" }} />
-                      {imagePreview(proj.image)}
-                    </div>
-                  </Form.Group>
-                  <div className="mt-3">
-                    <button className="admin-btn me-2" disabled={isBusy("projects", proj.id)} onClick={() => saveItem("projects", proj)}>SAVE</button>
-                    <button className="admin-btn-danger" disabled={isBusy("projects", proj.id)} onClick={() => deleteItem("projects", proj.id)}>DELETE PROJECT</button>
-                  </div>
-                </div>
-              ))}
             </div>
           )}
 

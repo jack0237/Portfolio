@@ -16,6 +16,7 @@ const CAPTURE_SIZES = "(min-width: 1200px) 672px, (min-width: 960px) 60vw, calc(
 
 // Page Projets (DESIGN.md 8, CONTENT.md 6) : bande jaune (H1 + intro), carte Relanceo qui la chevauche
 // comme sur l'Accueil, automatisations détaillées puis « Autres projets » en lignes à filets.
+// Les intertitres sont des h2 affichés en taille h3 (32 / 26), comme « Automatisations » sur l'Accueil.
 // Liste gérée dans le code (dictionnaires FR/EN), plus dans l'API : page statique, sans état de
 // chargement, vide ni erreur. Rendu serveur ; seul le menu mobile de l'en-tête est un composant client.
 export function ProjectsPage({ locale }: { locale: Locale }) {
@@ -49,7 +50,7 @@ function AutomationDetails({ dict }: { dict: Dictionary }) {
   return (
     <section className="projects-page__section" aria-labelledby="automations-title">
       <div className="projects-page__head">
-        <h2 id="automations-title" className="text-h2">
+        <h2 id="automations-title" className="text-h3">
           {a.title}
         </h2>
         <p className="projects-page__intro text-muted">{a.intro}</p>
@@ -88,7 +89,7 @@ function OtherProjects({ dict }: { dict: Dictionary }) {
   return (
     <section className="projects-page__section" aria-labelledby="others-title">
       <div className="projects-page__head">
-        <h2 id="others-title" className="text-h2">
+        <h2 id="others-title" className="text-h3">
           {o.title}
         </h2>
       </div>

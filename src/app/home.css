@@ -115,6 +115,9 @@
 .relanceo__subtitle { margin-top: var(--space-3); }
 .relanceo__block { margin-top: var(--space-6); display: grid; gap: var(--space-2); }
 .relanceo__actions { margin-top: var(--space-7); }
+/* Note de la page Projets, entre la Stack et le bouton : resserrée pour équilibrer les colonnes */
+.relanceo__note { margin-top: var(--space-4); max-width: var(--measure-lead); }
+.relanceo__note + .relanceo__actions { margin-top: var(--space-5); }
 /* Stack en pastilles, comme les étapes des automatisations, sans flèches */
 .relanceo__stack { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 

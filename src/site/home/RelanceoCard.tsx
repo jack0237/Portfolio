@@ -13,9 +13,10 @@ const mobile = (ext: string) =>
   `${IMG}/relanceo-apercu-tableau-480.${ext} 480w, ${IMG}/relanceo-apercu-tableau-960.${ext} 960w`;
 
 // Carte Relanceo (DESIGN.md 6.2), réutilisée par la page Projets (DESIGN.md 8) : nom en h2 sous le H1
-// de la page (h3 sur l'Accueil, sous le h2 « Projets ») et paragraphe sur l'isolation des données.
-// Colonne gauche : accroche, problème, ce que ça fait. Colonne droite : capture, légende, Stack en
-// pastilles (comme les étapes des automatisations) et bouton ; sous 960 px, même ordre en une colonne.
+// de la page (h3 sur l'Accueil, sous le h2 « Projets » ; même taille visuelle dans les deux cas) et
+// note sur l'isolation des données. Colonne gauche : accroche, problème, ce que ça fait. Colonne
+// droite : capture, légende, Stack en pastilles (comme les étapes des automatisations), note éventuelle
+// et bouton ; sous 960 px, même ordre en une colonne.
 // Capture : page d'accueil de relanceo.cloud en 16:10 au bureau, recadrage de son aperçu du tableau
 // de bord sous 960 px (ASSETS.md), d'où <picture> plutôt que next/image ; un seul alt décrit les deux.
 export function RelanceoCard({
@@ -25,7 +26,7 @@ export function RelanceoCard({
 }: {
   dict: Dictionary;
   headingLevel?: 2 | 3;
-  /** Paragraphe ajouté après « Ce que ça fait » (page Projets). */
+  /** Note atténuée entre la Stack et le bouton (page Projets). */
   note?: string;
 }) {
   const r = dict.home.projects.relanceo;
@@ -51,7 +52,6 @@ export function RelanceoCard({
             ))}
           </ul>
         </div>
-        {note ? <p className="relanceo__block text-muted">{note}</p> : null}
       </div>
 
       <div className="relanceo__aside">
@@ -86,6 +86,7 @@ export function RelanceoCard({
             ))}
           </ul>
         </div>
+        {note ? <p className="relanceo__note text-small text-muted">{note}</p> : null}
         <div className="actions relanceo__actions">
           <ExternalLink className="btn btn--primary" href={RELANCEO_URL} newTab={dict.newTab}>
             {r.cta}
