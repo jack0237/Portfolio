@@ -46,3 +46,52 @@ Hors les trois remarques déjà connues de la revue (lien CV du pied de page à 
 
 ## Remise en état
 Serveur arrêté (port 3139 libre). Scripts temporaires uniquement dans le répertoire de session. Seul `docs/AUDIT.md` est modifié, aucun commit.
+
+---
+
+# Lot 2 : Projets (`/projects`, `/en/projects`)
+
+Audit QA du 2026-12-05, commits de6b6fa et 1194a27 (branche redesign/v2), build de production sur le port 3145. Déjà couvert par la revue (non refait) : axe 0, aucun débordement à 390 et 1440, images chargées, console vide. Écarts connus non comptés : légendes Kibleo et PGS sans date ; colonne droite de la carte Relanceo plus longue d'environ 80 px.
+
+## Scores Lighthouse mobile (3 passes, médiane)
+
+| Page | Perf (3 passes) | Médiane | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/projects` | 86 / 96 / 90 | **90** | 100 | 100 | 100 | 0,95 s | 0 | 221 à 560 ms |
+| `/en/projects` | 91 / 92 / 94 | **92** | 100 | 100 | 100 | 0,93 s | 0 | 296 à 374 ms |
+
+La performance varie surtout par le TBT (serveur local, machine de dev). À remesurer en production.
+
+## Vérifié
+
+- **Bascules** (390, 599, 600, 601, 959, 960, 961, 1440 px, FR et EN) : 0 débordement horizontal. Sous 960 px : bouton Menu, 0 lien dans l'en-tête, lignes de projets en 1 colonne, H1 40 px. Dès 960 px : 4 liens, lignes en 2 colonnes, H1 56 px. Bascule nette entre 959 et 960 ; 600 ne change que les espacements, aucune rupture.
+- **Focus clavier** (Tab réel, `:focus-visible`) : contour plein 3 px sur lien d'évitement, logo, navigation, FR/EN, « Voir Relanceo en ligne », « Voir Kibleo ». Encre sur jaune et papier, jaune dans le pied de page encre. Ordre logique.
+- **Survol réel** : bouton Relanceo (fond encre, texte jaune, 48 px de haut) passe à `rgb(28,26,20)` ; lien « Voir Kibleo » (44 px de haut) reste souligné, aucun changement visible (voir M-02).
+- **Meta, OG, twitter (curl)** : titres et descriptions FR et EN identiques à CONTENT §6.1 (title 51 et 48 caractères, description 129 et 122). Canonical et `og:url` propres à chaque langue, hreflang fr, en et x-default, `og:locale` et alternate corrects, twitter `summary_large_image`.
+- **Fidélité à CONTENT §6** : textes FR et EN conformes pour la bande, Relanceo (avec le paragraphe d'isolation, décidé), les 4 automatisations, les 4 « Autres projets », statuts, catégories, stack, légendes, libellés accessibles. Niveaux de titres conformes (H1, H2 Relanceo, H2 de blocs, H3 de lignes).
+- **Liens** dans `<main>` : seulement `https://relanceo.cloud/` et `https://kibleo.com/`, en nouvel onglet avec libellé accessible. Aucun lien pour Manga Recap Studio, Mass Gain, PGS, Ad Studio.
+- **Texte** : 0 tiret cadratin dans le HTML rendu (FR et EN), 0 « À COMPLÉTER », 0 « Soumyajit ».
+- **Images** : 3 (Relanceo, Kibleo, PGS), chargées après défilement (`loading="lazy"` hors première), CLS 0, `alt` descriptif en FR et EN.
+- **Test des 10 secondes** : réussi. H1, intro et carte Relanceo (pastille « SaaS, en production », problème, puces, stack, capture réelle) disent qu'il construit un SaaS en production, des automatisations n8n et IA et des apps, avec leur stack. Les statuts montrent les différents stades sans rien gonfler. Contact via navigation et pied de page.
+- **Non-régression de `/`** (capture à 1440) : identique au lot 1 bis, bande jaune, hero, carte Relanceo qui chevauche, bouton « Tous les projets ».
+
+## Non vérifié
+
+Lecteur d'écran réel, Safari et Firefox, états vide et erreur de la liste (liste dans le code, états non atteignables), `prefers-reduced-motion`.
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **M-01 Image OG** : `/projects` et `/en/projects` réutilisent `og-home-fr.png` et `og-home-en.png`. Acceptable ; une image OG dédiée serait un plus. Rôle : `visual-asset-curator`.
+- **M-02 Survol faible** : « Voir Kibleo » reste souligné sans changement au survol, et le bouton Relanceo ne passe que de `#16140F` à `#1C1A14` (peu perceptible). Comparer à DESIGN §6. Rôle : `frontend-dev`.
+- **M-03 Performance** : variance de 86 à 96, TBT jusqu'à 560 ms en local. Remesurer en production. Rôle : `ux-qa-auditor`.
+
+## Verdict lot 2
+
+Prêt : 0 bloquant, 0 à corriger, 3 améliorations. Serveur du port 3145 arrêté, fichiers temporaires uniquement dans le répertoire de session, aucun commit.
