@@ -140,3 +140,56 @@ Aucun.
 ## Verdict lot 3
 
 Prêt sous réserve de Q3-01 (mineur) : 0 bloquant, 1 à corriger, 4 améliorations. Captures ajoutées : `docs/screenshots/v2/cv-fr-600.png`, `cv-fr-320.png`, `cv-en-600.png`, `cv-en-320.png`. Aucun commit.
+
+---
+
+# Lot 4 : Blog et article (`/blog`, `/en/blog`, `/blog/[id]`)
+
+Audit QA du 2026-12-05, changements non commités de `redesign/v2`. Build de production sur le port 3132, deux états : (A) vraie API (liste vide) ; (B) `NEXT_PUBLIC_API_URL` sur une fausse API locale (3 articles : FR long avec code, citation, listes, tableau et script ; EN ; FR avec images, liens et titres pièges). Spec : DESIGN §8, CONTENT §8 et §2.5. Serveurs arrêtés, `.next` reconstruit contre la vraie API (aucune trace de la fausse API dans `.next/server/app/blog.html`).
+
+## Scores Lighthouse mobile (3 passes, headless local)
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/blog` vide (A) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 à 70 ms |
+| `/blog` remplie (B) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 ms |
+| Article FR long (B) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 70 à 80 ms |
+| Article EN (B) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 à 80 ms |
+
+## Vérifié (preuve)
+
+- **Rendus 1440, 960, 600, 390, 320 px** (liste vide FR/EN, liste remplie FR/EN, article FR, article EN, article piège) : `scrollWidth` = largeur de fenêtre partout, 0 élément qui dépasse hors `pre` et tableaux défilants, H1 de liste 56 puis 40 px, H1 d'article 48 puis 36 px (titre de 140 caractères : 3 lignes à 1440, 8 lignes à 390, 467 px de haut à 320, sans coupure ni débordement). Police mini 14 px (sélecteur FR/EN, prévu au DESIGN). Captures : `docs/screenshots/v2/blog-*` (`-demo` = fausse API, aucune image tierce dedans).
+- **axe-core** (WCAG 2 A/AA, 2.1, 2.2 AA, bonnes pratiques) à 1440 et 390 sur les 6 pages : 0 violation. Les « incomplete » `color-contrast` des articles ne portent que sur les flèches `aria-hidden` « ← » (faux positifs).
+- **Contrastes** : méta de la bande `rgb(22,20,15)` sur jaune `#FFD43B` ; note de fin d'article `rgb(87,83,74)` 15 px sur papier (> 7:1) ; corps et liens encre.
+- **Clavier** (Tab réel, 1440 et 390) : ordre logique ; « ← Tout le blog », liens du corps, `pre`, tableau, retour, lien du procédé, pied de page. Focus plein 3 px (encre, jaune sur le pied encre) sur chaque élément, y compris `pre` (`blog-article-fr-390-focus-pre-demo.png`). `pre` : flèche droite le fait défiler (40 sur 655 px après un appui). Tableau : atteignable ; à 320 px il tient sans défiler (280 sur 280 px).
+- **Sécurité du corps Markdown** : `<script>` absent du DOM ; `javascript:`, `data:`, `VBScript:`, `//hôte` retirés (texte seul) ; image http et image `//` et `data:` retirées, seules les images https restent, `referrerPolicy=no-referrer`, chargement différé ; liens externes `rel="noopener noreferrer nofollow ugc"`, internes sans `rel` ; `/\evil` devient `/%5Cevil.example` (même origine, inoffensif). Un `# Titre` identique au titre (casse et espaces près) est retiré ; un autre `#` devient h2 ; hiérarchie H1, H2, H3 sans saut.
+- **Statuts HTTP** : `/blog`, `/en/blog` 200 ; `/blog/<id>` 200 (3 articles) ; `/blog/nope` 404 ; `/blog/%E0%A4%A` 404 ; `/blog/%ZZ` 404 ; `/blog/<id>%00` 404 ; `/blog/<id>/` 308 ; `/en/blog/x` 404. Même statuts avec la vraie API. 404 : `noindex`. Bascule FR/EN de la liste : `/blog` et `/en/blog` dans les deux sens, `hreflang` fr, en et x-default corrects. Lien du procédé : `/projects#automation-blog` et `/en/projects#automation-blog` (ancre présente). Sitemap : 3 articles listés en (B).
+- **Métadonnées d'un article** : `<title>` « titre | Jack0237 », canonical `/blog/<id>`, `og:type=article`, `published_time`, `og:locale` selon `lang`, image de partage du site (ou couverture https), `twitter:summary_large_image`. JSON-LD `BlogPosting` valide : `headline`, `datePublished` ISO, `author` et `publisher` en `@id` de la Person, `inLanguage`, `mainEntityOfPage`, `keywords` sans `#`. `<article lang>` = langue de l'article, cadre en français.
+- **Texte** : 0 tiret cadratin, 0 « À COMPLÉTER », 0 « Soumyajit » sur toutes les pages du lot (hors contenu API).
+- **Non-régression** (axe 1440 et 390, console sans erreur, 0 débordement), vide et rempli : `/`, `/en` (3 articles de l'Accueil, titres en h3, liens `/blog/<id>`), `/projects`, `/resume` : 0 violation. `/` et `/en` : `color-contrast` en « incomplete » déjà présent avant le lot.
+
+## Non vérifié
+
+Lecteur d'écran réel, Safari, Firefox, `prefers-reduced-motion` (le lot n'ajoute ni animation ni transition), rendu d'une image distante réelle dans le corps (aucune image tierce chargée dans les captures), revalidation ISR et `revalidateTag` sur un article publié après le build, API en panne en cours d'ISR.
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **Q4-01 `description` et `og:description` d'article mal formées** (`src/app/(fr)/blog/[id]/page.tsx`, `describe()`). Le texte aplatit le Markdown sans séparateur : « Pourquoi automatiser la relance Une facture impayée… » (le titre de section colle à la phrase), et le `# Titre` répété en tête est conservé : article piège `/blog/1763913600000` donne « trois AUTOMATISATIONS simples pour une petite entreprise Voici trois… Images : Liens :… » (restes de lignes dont les liens et images ont été retirés). Preuve : `curl /blog/<id> | grep description`. Piste : retirer le H1 identique au titre et les lignes vides de contenu, prendre le premier paragraphe. Rôle : `frontend-dev`.
+- **Q4-02 `<title>` d'article très long** : le titre du faux article (140 caractères) donne un `<title>` de 150 caractères, coupé dans les résultats de recherche (SEO 2.2 : environ 60). Les titres de l'automate peuvent être longs. Piste : tronquer le `<title>` (pas le H1) vers 60 caractères. Rôle : `frontend-dev` ou `seo`.
+- **Q4-03 Article anglais ouvert depuis `/en/blog`, cadre en français** : `/blog/<id>` n'existe qu'en FR (décision SEO 2.6) ; le lecteur venu de `/en/blog` voit l'en-tête, « Tout le blog », la note de fin et le pied de page en français, et « Tout le blog » le ramène à `/blog`. Le sélecteur FR/EN mène à la liste. Écart connu de la décision, mais à valider par l'utilisateur ; piste : lien de retour et lien du procédé vers `/en/...` quand le visiteur vient de la liste EN (impossible sans paramètre), ou accepter. Rôle : `design-director` et orchestrateur.
+- **Q4-04 `aria-label` des liens de liste dans la langue du cadre sous un `lang` d'article** (`PostList.tsx`) : « Read the article: Automatiser la relance… » sur un lien `lang="fr"` (et « Lire l'article : Self-hosting… » sur `lang="en"`) : la voix de synthèse lira le préfixe avec la langue du titre. Piste : poser `lang` sur le lien du cadre ou un `span` `sr-only` avec le préfixe. Rôle : `frontend-dev` (priorité basse, cas des articles de langue différente).
+- **Q4-05 `pre` et tableau défilants sans nom ni rôle** : focusables (conforme axe) mais annoncés comme groupe sans libellé. Piste : `role="region"` et `aria-label` (« Extrait de code », « Tableau »), à n'ajouter que si le lecteur d'écran confirme le besoin. Rôle : `frontend-dev`.
+- **Q4-06 Titres de l'automate en majuscules** (connu, tâche n8n séparée) : un `TITRE EN MAJUSCULES` s'affichera tel quel en H1 et dans la liste ; pas de test ici faute d'article réel. Rôle : orchestrateur.
+
+## Remise en état
+Serveurs 3132 et fausse API 4130 arrêtés ; `npm run build` final contre la vraie API ; fichiers temporaires dans le répertoire de session ; captures `blog-*` ajoutées (liste, article FR, article EN en 5 largeurs avec suffixe `-demo`, focus `pre` à 390). Aucun commit, aucun autre fichier du dépôt modifié.
+
+## Verdict lot 4
+Prêt : 0 bloquant, 0 à corriger, 6 améliorations (Q4-03 à faire valider par l'utilisateur).
