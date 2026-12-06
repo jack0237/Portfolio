@@ -124,6 +124,20 @@ Firebase est abandonné (le projet exige la facturation, toutes les lectures éc
 - [x] Liens CV selon la langue de la page (`cvPath` de `src/lib/site.ts`) : FR `/CV-Wilfried-NGUEGUIM.pdf`, EN `/Resume-Wilfried-NGUEGUIM-EN.pdf`. **Le PDF anglais n'existe pas encore** (généré après validation de la page) : liens EN en 404 jusque-là. Le PDF FR actuel est périmé (BRIEF) et sera régénéré.
 - Restent sur `LegacyShell` : `/blog`, `/en/blog`, `/blog/[id]` (lot 4). Bootstrap reste pour l'admin.
 
+## Refonte 2, lot 4 : blog et article (branche `redesign/v2`, 2026-12-05)
+
+- [x] `/blog`, `/en/blog` et `/blog/[id]` sortis de `LegacyShell` : `src/site/blog/` (`BlogListPage`, `ArticlePage`, `ArticleBody`, `PostList` partagée avec l'Accueil, `format.ts`, `blog.css`). Textes du cadre dans `src/i18n/dictionaries.ts` (clé `blog`, CONTENT 8) ; `minRead`, `readAria`, `inLang` déplacés de `home.blog` vers `blog`. Métadonnées de la liste : `blogMetadata` (title absolu, description et og:description de CONTENT 8.1) ; `pageMetadata` supprimé.
+- [x] Données inchangées : `getBlogPosts()` (la liste ne demande plus le contenu), `getBlogPost(id)`, ISR 300 s, tags `blogs` / `blog-<id>`, vraie 404 (404 générique du groupe), JSON-LD `BlogPosting` et métadonnées de l'article conservés.
+- [x] **Langue** : `postLocale()` (`src/lib/api.ts`) : `lang` commençant par `en` = anglais, sinon français (champ absent compris). Appliqué à la liste, à l'Accueil, à `<article lang>`, `og:locale` et `inLanguage`.
+- [x] **Markdown** : react-markdown 10 + remark-gfm, `skipHtml` (balises HTML du Markdown retirées), filtre d'URL par défaut (`javascript:` vidé, vérifié). `#` du corps rendu en h2, h5 et h6 en h4 ; `pre` et tableaux focusables (défilement au clavier).
+- [x] **Images** : couverture seulement si `image` est une URL https (`blogCoverUrl`), `next/image` `fill` non optimisée (hôte quelconque), cadre 16/9. Visuels de repli cyan de l'ancienne direction supprimés (`public/images/blog/blog-fallback-*`, `resolveBlogImage`) ; image de partage d'un article sans couverture : `/og/og-home-<langue>.png`.
+- [x] Supprimés : `src/components/Blog/`, `src/components/LegacyShell.tsx`, règles de `legacy.css` propres au blog (`legacy.css` reste pour l'admin). Aucune dépendance retirée : `react-markdown` et `remark-gfm` servent au corps d'article, Bootstrap, `react-bootstrap` et `@uiw/react-md-editor` à l'admin.
+- [x] Revue du lot 4 : corps d'article traité comme non fiable. URL filtrées (`safeUrl` de `ArticleBody.tsx`) : images en https seulement, sinon retirées ; liens https, http, mailto ou chemins relatifs, `//hôte` et autres protocoles rendus en texte ; liens externes en `rel="noopener noreferrer nofollow ugc"` ; images du corps et couverture en `referrerPolicy="no-referrer"`. Premier `# Titre` du corps identique au titre (casse et espaces ignorés) retiré.
+- [x] `src/proxy.ts` (matcher `/blog/:path+`) : une URL d'article au pourcentage mal formé (`/blog/%E0%A4%A`) donnait une 500 en texte brut (DecodeError de Next en décodant le paramètre de `/blog/[id]`, avant la page). Réécrite vers un chemin statique inexistant : 404 du site. Une réécriture vers `/blog/<id invalide>` ne suffit pas, Next relit le paramètre dans l'URL d'origine.
+- [x] Page Projets : ancre `#automation-blog` sur la ligne « Blog automatique » (lien de fin d'article).
+- [x] Vérifié : build OK avec l'API réelle (vide) et avec une fausse API locale (3 articles, hors du repo) ; `next start -p 3130` : liste, article FR, article EN, article à couverture en 200, `/blog/<inconnu>` en 404 ; captures `docs/screenshots/v2/blog-*` ; axe 0 violation, aucun débordement à 1440, 390 et 320 px ; Lighthouse mobile 100 / 100 / 100 / 100 (liste et article de démonstration).
+- Restent : admin sur `legacy.css` et Bootstrap (lot 5) ; `src/style.css` n'est importé par aucun fichier (code mort antérieur à ce lot).
+
 ### Variables Vercel
 
 | Variable | Environnements | Rôle |

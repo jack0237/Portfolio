@@ -1,6 +1,6 @@
 // Textes publics FR / EN. Accueil repris de docs/CONTENT.md (refonte 2, validé le 2026-12-05 :
 // phrase de valeur V3, Flux gardé, aucune mention de gratuité) ; Projets (CONTENT 6) et CV (CONTENT 7)
-// sont gérés ici, plus dans l'API.
+// sont gérés ici, plus dans l'API ; le cadre du blog (CONTENT 8) aussi, les articles restent lus dans l'API.
 // Règles : aucun tiret cadratin, aucune donnée inventée, casse normale (aucune capitale forcée en CSS).
 // Espaces insécables (U+00A0) avant « ? », « : » et « ! » dans les textes français.
 import { KIBLEO_URL, type Locale } from "@/lib/site";
@@ -206,10 +206,6 @@ const fr = {
     blog: {
       title: "Blog",
       all: "Tout le blog",
-      minRead: "min de lecture",
-      readAria: "Lire l'article :",
-      /** Mention affichée quand la langue de l'article diffère de celle de la page. */
-      inLang: { fr: "en français", en: "en anglais" } as Record<Locale, string>,
       empty: "Aucun article à afficher pour le moment.",
     },
     contact: {
@@ -460,6 +456,26 @@ const fr = {
     },
     github: "Mon activité sur GitHub",
   },
+  blog: {
+    meta: {
+      title: "Blog de Jack0237 : automatisation, IA et dev web",
+      description:
+        "Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation, l'IA et le développement web, rédigés avec Gemini et publiés par n8n.",
+      ogDescription: "Articles sur l'automatisation, l'IA et le développement web, publiés par un workflow n8n.",
+    },
+    title: "Blog",
+    intro:
+      "Des articles sur l'automatisation, l'IA et le développement web. Je donne un sujet à un bot, Gemini rédige, un workflow n8n publie, sans relecture de ma part.",
+    empty: "Aucun article publié pour le moment.",
+    minRead: "min de lecture",
+    readAria: "Lire l'article :",
+    /** Mention affichée quand la langue de l'article diffère de celle de la page. */
+    inLang: { fr: "en français", en: "en anglais" } as Record<Locale, string>,
+    /** Lien de retour à la liste (flèche « ← » ajoutée par le composant, masquée aux lecteurs d'écran). */
+    back: "Tout le blog",
+    note: "Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié automatiquement, sans relecture.",
+    process: "Voir comment fonctionne le blog automatique",
+  },
   notFound: {
     title: "Page introuvable",
     text: "Cette page n'existe pas, ou plus.",
@@ -610,9 +626,6 @@ const en: Dictionary = {
     blog: {
       title: "Blog",
       all: "All posts",
-      minRead: "min read",
-      readAria: "Read the article:",
-      inLang: { fr: "in French", en: "in English" },
       empty: "No posts to show right now.",
     },
     contact: {
@@ -858,6 +871,24 @@ const en: Dictionary = {
       ],
     },
     github: "My activity on GitHub",
+  },
+  blog: {
+    meta: {
+      title: "Jack0237 blog: automation, AI and web development",
+      description:
+        "Jack0237 blog by Wilfried NGUEGUIM: articles on automation, AI and web development, written with Gemini and published through n8n.",
+      ogDescription: "Articles on automation, AI and web development, published by an n8n workflow.",
+    },
+    title: "Blog",
+    intro:
+      "Articles on automation, AI and web development. I give a topic to a bot, Gemini writes it, an n8n workflow publishes it, with no review on my side.",
+    empty: "No posts published yet.",
+    minRead: "min read",
+    readAria: "Read the article:",
+    inLang: { fr: "in French", en: "in English" },
+    back: "All posts",
+    note: "This article was written by Gemini from a topic I gave, then published automatically, with no review.",
+    process: "See how the self-publishing blog works",
   },
   notFound: {
     title: "Page not found",

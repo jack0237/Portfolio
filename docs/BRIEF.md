@@ -58,6 +58,15 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
 - Rubrique « Produits et automatisations » (Relanceo depuis septembre 2026, n8n) séparée de l'emploi. PDF : `CV-Wilfried-NGUEGUIM.pdf` (FR) et `Resume-Wilfried-NGUEGUIM-EN.pdf` (EN).
 - **Textes du lot 3 (CONTENT §7) validés par l'utilisateur le 2026-12-05**, avec Python dans les compétences et ComparFacture nommé dans la puce EDGD.
 - **Page CV validée par l'utilisateur le 2026-12-05** (stack sous chaque poste, diplôme en h3 et école dessous, date de Relanceo avant le texte en mobile). PDF FR et EN régénérés le 2026-12-05 depuis la page (`scripts/cv-pdf.mjs`), une page A4 chacun, **sans téléphone** (aperçus validés tels quels par l'utilisateur ; pour l'ajouter : `CV_PHONE="…" node scripts/cv-pdf.mjs`, jamais dans le code).
+
+**Lot 4 Blog et article, décisions du 2026-12-05** (textes CONTENT §8, recommandations par défaut acceptées par l'utilisateur) :
+- Mention « sans relecture » gardée : une phrase dans la bande de `/blog` et une note de fin d'article (avec lien vers le procédé sur la page Projets).
+- Un article sans champ `lang` est traité comme **français** (le prompt n8n est en français), plus comme anglais.
+- Tags et « eyebrow » non affichés (restent dans le JSON-LD).
+- Article introuvable : 404 générique (refaite au lot 5).
+- État « erreur de l'API » de CONTENT 8.4 **non implémenté** (décision de l'orchestrateur après la revue du lot 4) : une API en panne au build donne la liste vide, et en régénération ISR la dernière version en cache reste servie.
+- **Blog et article validés par l'utilisateur le 2026-12-06**, avec les choix du lot : cadre de l'article toujours en français (URL unique), tableaux à filets, puces carrées, h4 en Mona 600, couverture 16/9 seulement si vraie image, visuels de repli supprimés, `src/proxy.ts` sur `/blog/*`. Longueur des titres (QA Q4-02) traitée dans la tâche n8n.
+- **Workflow n8n, tâche séparée après le lot 4** : l'export du vault (mai 2026) écrit encore dans Firestore, impose des titres en majuscules et n'écrit ni `lang` ni date ISO. Vérifier d'abord le workflow déployé ; toute modification du serveur sur confirmation de l'utilisateur.
 - **Aucune certification** : la section est masquée tant qu'il n'y en a pas ; `/certifications` redirige alors vers `/resume`.
 - Page EN traduite (`/en/resume`) + PDF anglais.
 

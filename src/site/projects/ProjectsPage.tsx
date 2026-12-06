@@ -57,7 +57,8 @@ function AutomationDetails({ dict }: { dict: Dictionary }) {
       </div>
       <ul role="list">
         {a.items.map((item) => (
-          <li key={item.id} className="row">
+          // Ancre `automation-<id>` : le lien de fin d'article mène à « Blog automatique »
+          <li key={item.id} id={`automation-${item.id}`} className="row">
             <div className="row__aside">
               <h3 className="text-h4">{item.name}</h3>
               <p className="text-small text-muted">

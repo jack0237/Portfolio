@@ -75,52 +75,6 @@ export const projectsMetadata = (locale: Locale) =>
 export const resumeMetadata = (locale: Locale) =>
   refreshedMetadata(locale, { fr: "/resume", en: "/en/resume" }, getDictionary(locale).resume.meta);
 
-type PageKey = "blog";
-
-// Pages héritées portées (SEO.md 2.2). Titres : propositions de seo-strategist ;
-// descriptions provisoires, à finaliser par content-writer avec la refonte de chaque page.
-const PAGES: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
-  blog: {
-    fr: {
-      title: "Blog de Jack0237 : automatisation, IA et dev web",
-      description:
-        "Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation, l'intelligence artificielle et le développement web.",
-    },
-    en: {
-      title: "Jack0237 blog: automation, AI and web development",
-      description:
-        "Jack0237 blog by Wilfried NGUEGUIM: articles about automation, artificial intelligence and web development.",
-    },
-  },
-};
-
-/** Métadonnées d'une page portée : canonical propre à la langue, hreflang réciproques + x-default. */
-export function pageMetadata(key: PageKey, locale: Locale): Metadata {
-  const { title, description } = PAGES[key][locale];
-  const fr = `/${key}`;
-  const en = `/en/${key}`;
-  const url = locale === "fr" ? fr : en;
-  const ogAlt = getDictionary(locale).meta.ogAlt;
-  return {
-    title,
-    description,
-    alternates: { canonical: url, languages: { fr, en, "x-default": fr } },
-    openGraph: {
-      type: "website",
-      url,
-      siteName: "Jack0237",
-      title,
-      description,
-      locale: locale === "fr" ? "fr_FR" : "en_US",
-      alternateLocale: locale === "fr" ? ["en_US"] : ["fr_FR"],
-      images: [{ url: `/og/og-home-${locale}.png`, width: 1200, height: 630, alt: ogAlt, type: "image/png" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      creator: "@Jason_0237",
-      title,
-      description,
-      images: [{ url: `/og/og-home-${locale}.png`, alt: ogAlt }],
-    },
-  };
-}
+/** Métadonnées de la liste du blog (CONTENT.md 8.1). */
+export const blogMetadata = (locale: Locale) =>
+  refreshedMetadata(locale, { fr: "/blog", en: "/en/blog" }, getDictionary(locale).blog.meta);

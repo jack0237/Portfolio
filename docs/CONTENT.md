@@ -650,3 +650,122 @@ Réponses reçues le 2026-12-05 et intégrées (EDGD, juillet 2025, CESI retiré
 ### 7.9 Contrôle
 
 Recherche du tiret cadratin sur 7.1 à 7.8 : zéro occurrence. Plus aucun marqueur `[À COMPLÉTER]` ni `[À CONFIRMER]` dans la §7.
+
+---
+
+## 8. Blog et article (lot 4, `/blog`, `/en/blog` et `/blog/[id]`)
+
+Rédigé par `content-writer` le 2026-12-05 d'après `docs/BRIEF.md` (« Refonte 2 », décision « blog sans relecture »), `docs/DESIGN.md` 8 (puces « Blog » et « Article »), `docs/SEO.md` 2.6 et 3, la §2.5 de ce fichier, le code actuel (`src/app/(fr)/blog/`, `src/components/Blog/`, `src/lib/api.ts`, `src/site/metadata.ts`, `src/i18n/dictionaries.ts`) et le vault (`30_Resources/Workflows/portfolio_blog_automator.json`, `30_Resources/Portfolio Blog Automation Setup.md`). Statut : **à valider par l'utilisateur**. L'API blog est vide (`/v1/blogs` renvoie 0 article le 2026-12-05) : aucun texte ci-dessous ne suppose qu'un article existe. Aucun chiffre, aucun lien interne.
+
+### 8.1 Métadonnées de la liste
+
+Longueurs vérifiées (title ≤ 60, description ≤ 160). Le title de `SEO.md` 3 est conservé, il est déjà dans `src/site/metadata.ts`.
+
+| Champ | FR (`/blog`) | EN (`/en/blog`) |
+|---|---|---|
+| `title` (absolu) | Blog de Jack0237 : automatisation, IA et dev web (49) | Jack0237 blog: automation, AI and web development (49) |
+| `description` | Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation, l'IA et le développement web, rédigés avec Gemini et publiés par n8n. (139) | Jack0237 blog by Wilfried NGUEGUIM: articles on automation, AI and web development, written with Gemini and published through n8n. (130) |
+| `og:title` | identique au `title` | identique au `title` |
+| `og:description` | Articles sur l'automatisation, l'IA et le développement web, publiés par un workflow n8n. | Articles on automation, AI and web development, published by an n8n workflow. |
+
+Écart avec le code : la description actuelle ne dit pas comment les articles sont produits ; la version ci-dessus l'ajoute (voir 8.8, question 2). Si l'utilisateur ne veut pas de cette mention, garder la description du code.
+
+### 8.2 Bande jaune de la liste
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre de page | **H1** | Blog | Blog |
+| Intro | `p` | Des articles sur l'automatisation, l'IA et le développement web. Je donne un sujet à un bot, Gemini rédige, un workflow n8n publie, sans relecture de ma part. | Articles on automation, AI and web development. I give a topic to a bot, Gemini writes it, an n8n workflow publishes it, with no review on my side. |
+
+Même mécanisme que la carte « Blog automatique » de la page Projets (§6.4) : pas de contradiction. Si l'API reste vide, la bande décrit quand même le fonctionnement, ce qui reste vrai.
+
+### 8.3 Lignes de la liste
+
+Même ligne que l'Accueil (§2.5), pour **tous** les articles (pas de limite à 3). Seul changement : le titre est un `h2` sous le H1 de la page (et non un `h3`), affiché comme sur l'Accueil.
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Titre d'article | **H2**, lien (`lang` de l'article) | titre de l'API, tel quel | idem |
+| Date | `time` (`dateTime` ISO) | [date] | [date] |
+| Méta | `p` 15 | [n] min de lecture | [n] min read |
+| Langue (si différente de la page) | texte simple | en anglais | in French |
+| Libellé accessible du lien | `aria-label` | Lire l'article : [titre] | Read the article: [title] |
+
+Formats : voir §2.5 (`Intl.DateTimeFormat`, `fr-FR` / `en-GB`, jour numérique, mois court). Sans date ISO exploitable, la chaîne `date` de l'API s'affiche telle quelle (« 26 MAY 2026 »). Pas de tags, pas d'« eyebrow » (« NEURAL / LOGS »), pas d'extrait : ils viennent du style cyberpunk de l'ancien workflow et ne sont pas dans la maquette.
+
+### 8.4 États de la liste
+
+| État | FR | EN |
+|---|---|---|
+| Vide (une ligne à filets, ni guillemets ni italique) | Aucun article publié pour le moment. | No posts published yet. |
+| Erreur de l'API | La liste des articles n'a pas pu être chargée. Réessayez plus tard. | The post list could not be loaded. Please try again later. |
+| Lien de l'erreur | Retour à l'accueil | Back to home |
+
+Le code actuel dit « No articles published yet. » en EN : aligné ici sur « posts » (comme §2.5). **Réalité du code** : `readList` renvoie une liste vide au build et en dev, et **relève l'erreur** en régénération ISR (la page déjà en cache continue d'être servie). Il n'y a donc **pas d'état d'erreur distinct** tant qu'une version en cache existe ; sans cache, c'est une erreur 500 de Next. Le texte d'erreur ne sert que si `frontend-developer` ajoute un `error.tsx` ou distingue « vide » et « en panne ». Dans le doute, l'état vide ci-dessus s'affiche aussi quand l'API est en panne au build : il reste vrai dans les deux cas (« pour le moment »).
+
+### 8.5 Article
+
+Page `/blog/[id]`, `lang` posé sur `<article>` (langue de l'article). Le cadre de la page (en-tête, pied) est celui du groupe `(fr)` aujourd'hui (voir 8.8, question 4).
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Lien de retour (dans la bande jaune) | `a`, flèche `aria-hidden` | ← Tout le blog | ← All posts |
+| Titre | **H1** | titre de l'article (API) | idem |
+| Date | `time` | [date] | [date] |
+| Durée | texte | [n] min de lecture | [n] min read |
+| Langue de l'article (si différente du cadre) | texte | en anglais | in French |
+| Séparateur de la méta | texte | · | · |
+| Libellé accessible du lien de retour | `aria-label` | Retour à la liste du blog | Back to the blog list |
+
+Méta sur une ligne (exemple de forme) : « 5 déc. 2026 · 5 min de lecture · en anglais » (éléments absents omis ; pas d'« eyebrow » ni de « TAG: »). Anciens libellés du composant (« Back to Logs », « PUBLISHED: », « READ TIME: ») : à supprimer.
+
+**Fin d'article** (minimum utile, un seul bloc après le corps, filet au-dessus) :
+
+| Élément | Balise | FR | EN |
+|---|---|---|---|
+| Note de production | `p` 15 gris | Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié automatiquement, sans relecture. | This article was written by Gemini from a topic I gave, then published automatically, with no review. |
+| Lien de retour | `a` | ← Tout le blog | ← All posts |
+| Lien vers le procédé | `a` | Voir comment fonctionne le blog automatique | See how the self-publishing blog works |
+
+Le lien du procédé mène à `/projets` (FR) ou `/en/projects` (EN), section « Blog automatique » (§6.4) ; l'ancre exacte dépend de `frontend-developer`. Pas de partage (aucun bouton social à justifier), pas de formulaire de contact, pas de « n'hésitez pas ». Les tags (`#NEURAL`, `#WEB3`) ne sont pas affichés : voir question 6.
+
+### 8.6 Article introuvable (vraie 404)
+
+Le code appelle `notFound()` dans `[id]/page.tsx` (identifiant inconnu ou au mauvais format, voir `ID_PATTERN` dans `api.ts`) ; la `generateMetadata` renvoie `title: "404"` et `noindex`. Il affiche aujourd'hui la 404 générique du groupe (`NotFoundPage`), refaite au lot 5.
+
+| Élément | FR | EN |
+|---|---|---|
+| `title` (aujourd'hui) | 404 \| Page introuvable | 404 \| Page not found |
+| H1 | Page introuvable | Page not found |
+| Phrase | Cette page n'existe pas, ou plus. | This page does not exist, or no longer does. |
+| Bouton | Retour à l'accueil | Back to home |
+| **Variante spécifique à l'article** (si le lot 5 le permet) H1 | Article introuvable | Post not found |
+| Variante, phrase | Cet article n'existe pas, ou plus. Les articles publiés sont dans la liste du blog. | This post does not exist, or no longer does. Published posts are in the blog list. |
+| Variante, lien | Voir tout le blog | See all posts |
+
+Recommandation : garder la 404 générique (une seule page à maintenir, lot 5) ; la variante n'apporte qu'un lien vers la liste, utile surtout si un lien Telegram est cassé. Si l'API est en panne (et non « inconnu »), `getBlogPost` lève une exception : 500, pas de fausse 404 (voir 8.4).
+
+### 8.7 Réponses aux questions ouvertes d'instruction
+
+**(a) Langue et casse des articles du workflow.** Source : `30_Resources/Workflows/portfolio_blog_automator.json` et `30_Resources/Portfolio Blog Automation Setup.md`.
+- Casse : confirmée. Le prompt impose `"title": "TITRE ACCROCHEUR EN MAJUSCULES"`, `readTime` au format `"05 MIN READ"` et des tags `#NEURAL`, `#WEB3`. Les titres arrivent donc en capitales, tels quels, avec l'« eyebrow » (`NEURAL / LOGS`). Le code ne les réécrit pas (§2.5).
+- Langue : **non déterminée par le workflow**. Le prompt système est en français (« Tu es un Creative Developer cyberpunk nommé Jack »), le jargon en anglais, l'exemple de sujet de la note de setup en français, et **aucun champ `lang` n'est envoyé** (le JSON n'écrit que `title`, `eyebrow`, `content`, `tags`, `readTime`, `date`, `image`). La langue de sortie suit donc le sujet donné au bot. L'affirmation de `SEO.md` 2.6 (« en anglais aujourd'hui ») vient de l'ancien article de test, pas d'une règle. Conséquence dans le code : `lang` absent est traité comme `en` (`BlogPost.js`, `BlogSection.tsx`), donc un article rédigé en français serait étiqueté « en anglais » et aurait `lang="en"`.
+- Recommandation : que le workflow écrive `lang` et un titre en casse normale (prompt à modifier, hors de ma portée), ou que le site détecte la langue. Tant que ce n'est pas fait, le badge de langue peut être faux.
+
+**(b) Dire que le blog est publié sans relecture.** Oui, une fois, sobrement : la page Projets le dit déjà (carte « Blog automatique », §6.4, décision du BRIEF), donc la liste et l'article ne doivent pas dire moins. Retenu : une phrase dans la bande de la liste (8.2) et une note de 15 px en fin d'article (8.5), parce qu'un article ouvert depuis un lien direct ne passe jamais par la liste. Pas de bandeau, pas d'avertissement en tête d'article.
+
+**(c) L'export du workflow écrit-il encore dans Firestore ?** **Confirmé.** Le nœud `Firestore Create` (`n8n-nodes-base.googleFirebase`, `operation: create`, `collection: blogs`, `documentId: Date.now()`) écrit dans Firestore ; il n'y a aucun appel à `api.jack0237.com`. Le fichier du vault est donc périmé ou antérieur à la migration (Firebase abandonné le 2026-09-27, BRIEF) ; le texte du site (« l'enregistre via l'API du site ») décrit le workflow réellement déployé, que je n'ai pas pu lire. Autres écarts de l'export : `date` en anglais majuscules (« 26 MAY 2026 »), `image` fixé à `blogImg1`, pas de `publishedAt` (le site retombe sur l'identifiant `Date.now()`). Rien n'a été modifié.
+
+### 8.8 Questions pour l'utilisateur
+
+1. **Style des titres** : accepter les titres en capitales tels que le workflow les écrit, ou modifier le prompt n8n (casse normale, `lang`) ? Reco : modifier le prompt avant le premier article public, sans quoi la liste affichera des capitales criardes et un badge de langue peut-être faux.
+2. **Mention « sans relecture »** dans l'intro de la liste, la description et la fin d'article : OK ? Reco : oui, c'est la décision du BRIEF et la page Projets le dit déjà. Alternative : le retirer de la description (garder la version du code).
+3. **Langue des articles** : voulez-vous les écrire en français, en anglais, ou les deux ? Reco : une langue par article, `lang` écrit par le workflow, une seule URL (`SEO.md` 2.6).
+4. **Cadre de la page article** : `/blog/[id]` étant une URL unique sous le groupe `(fr)`, un lecteur venu de `/en/blog` voit un cadre français. Reco : cadre dans la langue du site d'où il vient si possible (sinon cadre FR, accepté tant que le blog est vide).
+5. **Workflow n8n** : voulez-vous que je prépare la mise à jour de l'export du vault (écriture via l'API, `lang`, `publishedAt`, titre en casse normale) ? Reco : oui, avant toute publication.
+6. **Tags et « eyebrow »** : non affichés (style de l'ancien blog). Reco : ne pas les afficher ; ils restent dans le JSON-LD (`keywords`).
+7. **404 d'article** : générique (reco) ou spécifique avec lien vers la liste ?
+
+### 8.9 Contrôle
+
+Recherche du tiret cadratin sur 8.1 à 8.8 : zéro occurrence. Aucun marqueur `[À COMPLÉTER]` dans la §8.
