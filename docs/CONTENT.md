@@ -769,3 +769,82 @@ Recommandation : garder la 404 générique (une seule page à maintenir, lot 5) 
 ### 8.9 Contrôle
 
 Recherche du tiret cadratin sur 8.1 à 8.8 : zéro occurrence. Aucun marqueur `[À COMPLÉTER]` dans la §8.
+
+---
+
+## 9. Popup de contact (2026-12-06)
+
+Source : `docs/BRIEF.md` (« Popup de contact, décisions du 2026-12-06 »), `docs/DESIGN.md` 5 (« Popup de contact »). Vocabulaire repris du site : vouvoiement (« Vous recrutez... », « Écrivez-moi »), première personne (« je »), libellés « Me contacter » et « M'écrire », « Fermer » au singulier neutre. Aucun tiret cadratin, aucun délai chiffré, aucun numéro de téléphone. Le composant dessine les textes ; les clés sont proposées sous `contactDialog.*`.
+
+### 9.1 Structure
+
+| Clé | FR | EN | Notes |
+|---|---|---|---|
+| `contactDialog.title` (h2, `aria-labelledby`) | Écrivez-moi | Send me a message | Même registre que « Parlons-en » / « M'écrire », sans reprendre ce titre (la section Contact reste visible derrière). |
+| `contactDialog.intro` (une phrase, gris) | Vous recrutez ou vous avez un projet ? Je lis chaque message et je réponds par e-mail. | Hiring, or got a project in mind? I read every message and reply by email. | Pas de délai promis (voir question 1). Le contexte utile est déjà demandé dans la section Contact de l'Accueil, pas répété ici. |
+| `contactDialog.close` (texte masqué du bouton croix) | Fermer | Close | Visible aux lecteurs d'écran seulement ; l'icône croix est `aria-hidden`. |
+| `contactDialog.closeAria` (`aria-label`, seulement si le texte masqué n'est pas utilisé) | Fermer la fenêtre de contact | Close the contact window | Facultatif : préférer le texte masqué `contactDialog.close` ; ne pas poser les deux. |
+| `contactDialog.formAria` (`aria-label` du `<form>`) | Formulaire de contact | Contact form | Utile car le titre sert déjà de nom au `<dialog>`. |
+
+### 9.2 Champs
+
+| Clé | FR | EN | Notes |
+|---|---|---|---|
+| `contactDialog.name.label` | Nom | Name | `autocomplete="name"`. |
+| `contactDialog.email.label` | E-mail | Email | Cohérent avec « Profils et e-mail » du site (FR « e-mail », EN « email »). `autocomplete="email"`, `type="email"`. |
+| `contactDialog.message.label` | Message | Message | |
+| `contactDialog.message.help` (sous le champ, `aria-describedby`, facultative) | Le contexte, ce que vous attendez et l'échéance si elle existe. | Context, what you expect and the deadline if there is one. | Reprend la phrase de la section Contact de l'Accueil. Une seule aide, courte. |
+
+### 9.3 Erreurs par champ (sous le champ, `aria-describedby`, ton neutre)
+
+| Clé | FR | EN | Notes |
+|---|---|---|---|
+| `contactDialog.error.nameRequired` | Indiquez votre nom. | Enter your name. | |
+| `contactDialog.error.emailRequired` | Indiquez votre adresse e-mail pour que je puisse vous répondre. | Enter your email address so I can reply. | |
+| `contactDialog.error.emailInvalid` | Cette adresse e-mail semble incorrecte. Vérifiez qu'elle ressemble à nom@exemple.fr. | This email address doesn't look right. Check that it looks like name@example.com. | |
+| `contactDialog.error.messageRequired` | Écrivez votre message. | Write your message. | |
+| `contactDialog.error.messageTooShort` | Votre message est trop court. Ajoutez quelques mots (10 caractères au minimum). | Your message is too short. Add a few more words (10 characters minimum). | Seuil : 10. |
+| `contactDialog.error.messageTooLong` | Votre message est trop long. Réduisez-le à 5 000 caractères au maximum. | Your message is too long. Please keep it to 5,000 characters or fewer. | Seuil : 5000. FR : espace insécable dans « 5 000 ». |
+
+### 9.4 Envoi, confidentialité
+
+| Clé | FR | EN | Notes |
+|---|---|---|---|
+| `contactDialog.submit` | Envoyer | Send | |
+| `contactDialog.submitting` | Envoi… | Sending… | Bouton `aria-disabled` ; le « … » est le caractère unique U+2026, pas trois points. |
+| `contactDialog.privacy` (`--text-small`, gris, sous le bouton) | Vos informations ne servent qu'à vous répondre. Rien n'est enregistré sur ce site ; le message passe par un service d'envoi d'e-mails avant d'arriver dans ma boîte. | Your details are only used to reply to you. Nothing is stored on this site; the message goes through an email delivery service before reaching my inbox. | Factuel : ni « conforme RGPD », ni durée de conservation promise (le service d'envoi et la boîte Gmail gardent ce qu'ils gardent). Voir question 2. |
+
+### 9.5 Succès (zone `role="status"`, reçoit le focus ; bouton « Fermer » en dessous, `contactDialog.close` visible)
+
+| Clé | FR | EN | Notes |
+|---|---|---|---|
+| `contactDialog.success.title` | Message envoyé | Message sent | |
+| `contactDialog.success.text` | Merci. Je vous réponds par e-mail à l'adresse indiquée. | Thank you. I'll reply by email at the address you gave. | Pas de délai. |
+| `contactDialog.success.close` (libellé visible du bouton) | Fermer | Close | Le bouton croix du haut garde son texte masqué ; ici le libellé est visible. |
+
+### 9.6 Échecs (zone `role="alert"`, au-dessus du bouton, champs conservés)
+
+Le lien est l'adresse en clair : `<a href="mailto:jasonngueguim@gmail.com">jasonngueguim@gmail.com</a>`. Les textes contiennent le marqueur `{email}` à remplacer par ce lien (rendu en composant, pas par concaténation de chaîne HTML).
+
+| Clé | FR | EN | Notes |
+|---|---|---|---|
+| `contactDialog.error.network` (réseau ou service indisponible) | Le message n'a pas pu partir. Réessayez dans un instant, ou écrivez-moi directement à {email}. | The message couldn't be sent. Try again in a moment, or write to me directly at {email}. | Couvre aussi « envoi non configuré » (pas de clé côté serveur). |
+| `contactDialog.error.rateLimited` (trop de demandes) | Trop de messages ont été envoyés en peu de temps. Patientez un peu avant de réessayer, ou écrivez-moi directement à {email}. | Too many messages were sent in a short time. Wait a little before trying again, or write to me directly at {email}. | |
+| `contactDialog.error.mailtoLabel` (`aria-label` du lien, facultatif) | Écrire à jasonngueguim@gmail.com | Email jasonngueguim@gmail.com | Inutile si le texte du lien est l'adresse ; à garder seulement si le lecteur d'écran épelle mal. |
+
+Le champ piège et le délai minimal (anti-spam) n'affichent rien de particulier : un envoi rejeté pour ces raisons reçoit la réponse de succès ou l'erreur `network`, sans message qui explique la règle.
+
+### 9.7 Déclencheurs et navigation
+
+- `nav.contact` (« Contact ») **n'est plus utilisé dans la navigation** (en-tête bureau et menu mobile). Garder la clé : elle sert au lien « Contact » du pied de page, qui ouvre la popup.
+- Libellés des déclencheurs inchangés : `home.hero.ctaContact` (« Me contacter » / « Contact me »), `home.contact.cta` (« M'écrire » / « Write to me »). Le bouton Services et les liens « Me contacter » des autres pages gardent leur texte actuel.
+- Le texte `home.contact.text` ne change pas (il demande déjà le contexte, l'attente et l'échéance, ce que `contactDialog.message.help` répète en version courte).
+
+### 9.8 Questions ouvertes
+
+1. **Délai de réponse** : le connaissez-vous ? Si oui, une demi-phrase peut s'ajouter à l'intro et au succès (par exemple « sous deux jours ouvrés »). Tant que ce n'est pas connu, le texte ne promet rien.
+2. **Confidentialité** : la phrase décrit le fonctionnement prévu (service d'envoi, rien de stocké sur le site). Si vous voulez une page de politique de confidentialité, il faudra un lien ; sinon elle suffit.
+
+### 9.9 Contrôle
+
+Recherche du tiret cadratin dans la §9 : voir le rapport. Aucun `[À COMPLÉTER]`.

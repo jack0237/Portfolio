@@ -22,7 +22,7 @@ export const anchors = (locale: Locale) => ({
 // Accueil (DESIGN.md 6) : hero, projets, services, stack, blog, contact. FR à « / », EN à « /en ».
 // La bande jaune du haut est formée de trois blocs contigus (en-tête, hero, titre des Projets) :
 // le hero reste dans <main> et le titre « Projets » dans sa section. Tout est rendu côté serveur ;
-// seul le menu mobile de l'en-tête est un composant client.
+// seuls le menu mobile de l'en-tête et la popup de contact (montée par le pied de page) sont des composants client.
 export async function HomePage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const posts = await getLatestPosts(3);

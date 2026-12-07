@@ -170,7 +170,7 @@ Gabarits au bureau : **carte projet 5/7** (écart 56) ; **ligne d'automatisation
 
 ## 5. Composants globaux
 
-**En-tête** (dans la bande jaune, non collant, 76 px bureau / 64 px mobile) : logo (section 7), navigation Projets, CV, Blog, Contact (15 px, encre), sélecteur FR / EN à droite (14 px, langue courante 600 soulignée 2 px, `lang` sur chaque lien, groupe `aria-label` « Langue du site »). Sous 960 px : sélecteur FR / EN puis bouton « Menu » secondaire de 44 px ; panneau en « disclosure » (`aria-expanded`, Échap, clic extérieur, retour du focus), fond blanc, bordure encre 2 px, rayon 6, lignes de 44 px, **sans ombre ni animation**. Lien d'évitement « Aller au contenu » visible au focus (fond encre, texte jaune). L'en-tête affiche **« Jack0237 »** seul ; le nom complet est le H1.
+**En-tête** (dans la bande jaune, non collant, 76 px bureau / 64 px mobile) : logo (section 7), navigation Projets, CV, Blog (15 px, encre ; **Contact retiré le 2026-12-06**, remplacé par la popup ci-dessous), sélecteur FR / EN à droite (14 px, langue courante 600 soulignée 2 px, `lang` sur chaque lien, groupe `aria-label` « Langue du site »). Sous 960 px : sélecteur FR / EN puis bouton « Menu » secondaire de 44 px ; panneau en « disclosure » (`aria-expanded`, Échap, clic extérieur, retour du focus), fond blanc, bordure encre 2 px, rayon 6, lignes de 44 px, **sans ombre ni animation**. Lien d'évitement « Aller au contenu » visible au focus (fond encre, texte jaune). L'en-tête affiche **« Jack0237 »** seul ; le nom complet est le H1.
 
 **Pied de page** (fond encre, texte `#B8B2A3` 15 px, rembourrage 72 / 36, focus jaune) :
 ```
@@ -181,6 +181,15 @@ Gabarits au bureau : **carte projet 5/7** (écart 56) ; **ligne d'automatisation
 | Mise à jour : [date]                                                              FR  EN    |
 ```
 Colonnes 2/1/1/1 au bureau ; sous 960 px, logo sur toute la largeur puis deux colonnes. Titres de colonne en Mona 600 15 px papier. Logo en variante touche jaune.
+
+**Popup de contact** (ajoutée le 2026-12-06, BRIEF « Popup de contact ») :
+- **Déclencheurs** : « Me contacter » du hero, bouton des Services, bouton principal « M'écrire » de la section Contact, lien « Contact » du pied de page, liens « Me contacter » des autres pages. Chacun garde un `href` de repli (section `#contact` de l'Accueil) et ouvre la popup quand le JavaScript est là. Un seul composant client, monté une fois par page.
+- **Élément** : `<dialog>` natif ouvert par `showModal()` (piège du focus, Échap, `inert` du reste gérés par le navigateur), `aria-labelledby` sur son titre. Focus initial sur le premier champ, retour du focus au déclencheur à la fermeture. Fermeture : bouton « Fermer » (44 px, en haut à droite, icône croix + texte masqué), Échap, clic sur le voile. **Aucune animation** d'ouverture. Défilement de la page bloqué tant qu'elle est ouverte.
+- **Boîte** : fond papier, bordure encre 2 px, rayon 6, **sans ombre**, largeur `min(560px, 100% - 32px)`, rembourrage 32 (24 mobile), hauteur max `100dvh - 32px` avec défilement interne. Voile `rgb(22 20 15 / 0.6)`. Bande de titre : h2 Bricolage 700 en `--text-h3`, une phrase en `--text-body` gris.
+- **Formulaire** : champs Nom, E-mail, Message (textarea 6 lignes, redimensionnable en hauteur). Libellés visibles au-dessus (Mona 600 15 px encre), jamais de placeholder à la place du libellé. Champs fond blanc, bordure `--color-ink` 2 px, rayon 6, hauteur 48, texte 17 (pas de zoom iOS). Focus = règle globale. Erreur par champ sous le champ, en `--color-danger`, liée par `aria-describedby`, `aria-invalid` posé ; focus sur le premier champ en erreur. Bouton primaire « Envoyer » pleine largeur en mobile, à gauche en bureau ; pendant l'envoi : libellé « Envoi… », bouton `aria-disabled`. Une ligne de confidentialité en `--text-small` gris sous le bouton.
+- **Champ piège** anti-spam : hors écran (pas `display:none`), `tabindex="-1"`, `autocomplete="off"`, `aria-hidden`.
+- **États** : succès = le formulaire est remplacé par un message (titre + phrase) dans une zone `role="status"` qui reçoit le focus, bouton « Fermer ». Échec (réseau, envoi indisponible, trop de demandes) = message `role="alert"` au-dessus du bouton, avec l'adresse e-mail en lien `mailto:` comme repli ; les champs gardent leur contenu.
+- La section « Parlons-en » de l'Accueil garde sa disposition (6.6), seul son bouton principal ouvre la popup.
 
 ---
 
@@ -238,7 +247,7 @@ Papier, sans rembourrage haut (la section suit les Projets). Split 4/8 : h2, int
 Papier. En-tête : h2 « Blog » à gauche, « Tout le blog » à droite. Lignes à filets : titre de l'article en lien (Mona 600 22 / 19 mobile, encre, **soulignement jaune 4 px** comme C, soulignement encre au survol), date à droite (`<time>`, 15, gris, `tabular-nums`), sous le titre en mobile ; « en anglais » en texte si la langue diffère. Pas d'image. **Vide et erreur de l'API** : une seule ligne à filets « Aucun article à afficher pour le moment. » (gris, sans guillemets ni italique) ; le lien « Tout le blog » de l'en-tête suffit. La maquette montre cet état.
 
 ### 6.6 Parlons-en (`id="contact"`), disposition C
-Bandeau jaune pleine largeur. Titre « Parlons-en » (h2 dans le DOM, taille `--text-h1`), texte lead 38 em, boutons « M'écrire » (primaire, `mailto:`) et « Télécharger mon CV ↓ » (secondaire, `/CV-Wilfried-NGUEGUIM.pdf`), liens de profils avec l'adresse e-mail en clair. Pas de téléphone, pas de formulaire. Le lien « Contact » du menu mène à cette ancre.
+Bandeau jaune pleine largeur. Titre « Parlons-en » (h2 dans le DOM, taille `--text-h1`), texte lead 38 em, boutons « M'écrire » (primaire, ouvre la popup de contact de la section 5, repli `mailto:` sans JavaScript) et « Télécharger mon CV ↓ » (secondaire, `/CV-Wilfried-NGUEGUIM.pdf`), liens de profils avec l'adresse e-mail en clair. Pas de téléphone, pas de formulaire dans la section (il est dans la popup). Le lien « Contact » du pied de page ouvre la popup ; sans JavaScript, il mène à cette ancre.
 
 ### 6.7 États
 
@@ -323,10 +332,11 @@ Fin de lot : rendus 1440, 960, 600 et 390 px dans `docs/screenshots/v2/`, aucun 
 | Projets | **Validé par l'utilisateur** (lot 2) | 2026-12-05 | contenu dans le code |
 | CV + Certifications | **Validé par l'utilisateur** (lot 3) ; PDF FR et EN générés depuis la page (`scripts/cv-pdf.mjs`, feuille d'impression dans `resume.css`) | 2026-12-05 | sans bio ; Formation (h2) entre Expérience et Compétences ; pas de section Certifications (`/certifications` redirige vers `/resume`) ; contenu dans le code ; bouton PDF de la langue de la page (PDF EN à générer) ; captures `docs/screenshots/v2/cv-*` |
 | Blog et article | **Validé par l'utilisateur le 2026-12-06 (lot 4)** ; sortis de `LegacyShell` (`src/site/blog/`) | 2026-12-05 | articles lus dans l'API (vide : état vide) ; article sans `lang` = français ; tags et eyebrow masqués ; corps Markdown sans HTML brut ; couverture seulement si URL https ; captures `docs/screenshots/v2/blog-*` (`-demo` = faux articles d'une API locale) |
-| Contact | Section de l'Accueil, pas de page | 2026-12-05 | `/contact` redirige vers `/#contact` si l'URL existe |
+| Contact | Section de l'Accueil, pas de page ; popup avec formulaire depuis le 2026-12-06 (section 5) | 2026-12-06 | `/contact` redirige vers `/#contact` si l'URL existe |
+| Popup de contact | **Validée par l'utilisateur le 2026-12-07** (Contact retiré de l'en-tête et du menu mobile) | 2026-12-06 | `<dialog>` monté par le pied de page (`src/site/contact/`), déclencheurs `a[data-contact]` avec repli `#contact` ou `mailto:` ; route `/api/contact` (Resend, `RESEND_API_KEY` à poser dans Vercel, voir `.env.example`) ; captures `docs/screenshots/v2/contact-*` |
 | 404, admin | À faire | | lot 5 |
 
-Décisions toujours valables : aucune animation ; en-tête « Jack0237 » seul ; FR à `/`, EN à `/en` ; contact en section de l'Accueil, sans formulaire ; téléphone seulement sur le CV ; Stack en texte ; calendrier GitHub remplacé par un lien ; mise en production quand toutes les pages sont refaites.
+Décisions toujours valables : aucune animation ; en-tête « Jack0237 » seul ; FR à `/`, EN à `/en` ; contact en section de l'Accueil plus popup à formulaire (2026-12-06, section 5) ; téléphone seulement sur le CV ; Stack en texte ; calendrier GitHub remplacé par un lien ; mise en production quand toutes les pages sont refaites.
 
 ## 12. Questions ouvertes
 

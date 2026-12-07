@@ -370,6 +370,111 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
   .site-footer__cv { grid-column: auto; }
 }
 
+/* ---------- Popup de contact (DESIGN 5) : <dialog> natif, papier, bordure encre, sans ombre ni animation ---------- */
+/* Défilement de la page bloqué tant que la popup est ouverte. La place de la barre reste réservée pour que la
+   page ne se décale pas (barres classiques ; sans effet avec les barres superposées). Posé seulement à
+   l'ouverture : sur html en permanence, il décalerait de 7,5 px les pages trop courtes pour défiler (404). */
+html:has(.contact-dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+
+.contact-dialog {
+  width: min(var(--dialog-max-w), 100% - 2 * var(--dialog-inset));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--dialog-inset));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+}
+/* Le contenu défile dans la boîte (et non le <dialog>) : un clic sur sa barre de défilement ne vise pas le voile */
+.contact-dialog[open] { display: flex; flex-direction: column; }
+.contact-dialog::backdrop { background: var(--color-veil); }
+.contact-dialog__inner {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--dialog-pad);
+}
+.contact-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.contact-dialog__title {
+  /* Première ligne centrée sur le bouton Fermer de 44 px */
+  margin-top: max(0px, (var(--target-min) - 1lh) / 2);
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+}
+.contact-dialog__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  transition: var(--transition-ui);
+}
+.contact-dialog__close:hover { background: var(--color-ink); color: var(--color-brand); }
+.contact-dialog__icon { width: var(--icon-ui); height: var(--icon-ui); }
+.contact-dialog__intro { margin-top: var(--space-3); color: var(--color-text-2); }
+
+.contact-form { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+.contact-form__field { display: grid; gap: var(--space-2); }
+.contact-form__label {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+}
+.contact-form__input {
+  width: 100%;
+  min-height: var(--field-h);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-body); /* 17 px : pas de zoom automatique sur iOS */
+  line-height: var(--leading-small);
+}
+.contact-form__textarea { display: block; padding-block: var(--space-3); resize: vertical; }
+.contact-form__help,
+.contact-form__error,
+.contact-form__privacy { font-size: var(--text-small); line-height: var(--leading-small); }
+.contact-form__help,
+.contact-form__privacy { color: var(--color-text-2); }
+.contact-form__error { color: var(--color-danger); }
+.contact-form__alert { color: var(--color-danger); overflow-wrap: anywhere; }
+/* Vide, la zone reste rendue (un role="alert" qui passe de display:none à visible n'est pas toujours annoncé, QA QC-02) ;
+   hors flux, elle n'occupe pas de piste de la grille, donc aucun écart en trop. */
+.contact-form__alert:empty { position: absolute; }
+.contact-form__actions { display: grid; gap: var(--space-3); justify-items: start; }
+.contact-form__submit { width: 100%; }
+.contact-form__submit[aria-disabled="true"] { cursor: progress; }
+/* Champ piège : hors écran mais rendu (pas de display:none, que certains robots repèrent) */
+.contact-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.contact-dialog__done { display: grid; gap: var(--space-2); margin-top: var(--space-6); }
+.contact-dialog__done-title { font-size: var(--text-h4); line-height: var(--leading-h4); }
+.contact-dialog__done-close { margin-top: var(--space-6); }
+
+@media (min-width: 600px) {
+  .contact-form__submit { width: auto; }
+}
+
 /* ---------- 404 (restylée au lot 5, ici seulement adaptée aux tokens) ---------- */
 .nf {
   display: grid;

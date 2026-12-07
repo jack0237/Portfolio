@@ -70,6 +70,16 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
 - **Aucune certification** : la section est masquée tant qu'il n'y en a pas ; `/certifications` redirige alors vers `/resume`.
 - Page EN traduite (`/en/resume`) + PDF anglais.
 
+**Popup de contact, décisions du 2026-12-06** (demande de l'utilisateur après validation du lot 4) :
+- Les boutons de contact ouvrent une **popup avec un formulaire** (nom, e-mail, message). Remplace la décision « sans formulaire » de DESIGN 6.6.
+- Envoi par une **route Next.js sur Vercel** (`/api/contact`) vers la boîte de l'utilisateur via un service d'envoi (Resend, appelé en HTTP, clé en variable d'environnement Vercel). **Rien sur le serveur OVH ni dans n8n.** Réponse au visiteur par « Répondre » (`reply_to` = e-mail du visiteur).
+- Anti-spam simple : champ piège invisible, délai minimal de remplissage, longueurs bornées. Pas de captcha tiers.
+- Le lien **Contact quitte la navigation** (desktop et menu mobile). La section « Parlons-en » de l'Accueil **reste**, son bouton principal ouvre la popup. Le lien Contact du pied de page ouvre aussi la popup. L'adresse e-mail reste écrite en clair (section, pied de page, CV).
+- Sans JavaScript, les boutons gardent un lien de repli (section Contact de l'Accueil ou `mailto:`). Sans clé d'envoi configurée ou en cas d'échec, la popup affiche l'adresse e-mail en repli.
+
+- **Popup de contact validée par l'utilisateur le 2026-12-07** (QA « Popup de contact » d'AUDIT : PRÊT ; QC-01, QC-03 et QC-04 acceptés tels quels, QC-02 corrigé).
+- **Textes de la popup validés par l'utilisateur le 2026-12-06** (CONTENT §9) : aucun délai de réponse annoncé ; pas de page de politique de confidentialité, la phrase sous le bouton suffit. Envoi : compte Resend gratuit de l'utilisateur (sans domaine vérifié, envoi vers l'adresse du compte), clé posée par l'utilisateur dans Vercel.
+
 **Données** : Firebase est abandonné depuis le 2026-09-27. Le site lit l'API auto-hébergée `https://api.jack0237.com` (repo `portfolio-api`, voir `docs/MIGRATION.md`). Les mentions de Firebase plus bas sont historiques.
 
 ## Objectifs

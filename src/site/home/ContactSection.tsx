@@ -3,8 +3,9 @@ import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIALS, cvPath } from "@/lib/site";
 import { ExternalLink } from "@/site/components/ExternalLink";
 import { Icon } from "@/site/components/Icon";
 
-// Parlons-en (DESIGN.md 6.6) : bandeau jaune pleine largeur, section de l'Accueil, sans formulaire.
-// « M'écrire » est le bouton principal de la zone ; l'adresse reste écrite en clair. Pas de téléphone.
+// Parlons-en (DESIGN.md 6.6) : bandeau jaune pleine largeur, section de l'Accueil.
+// « M'écrire » est le bouton principal de la zone : il ouvre la popup de contact (data-contact), avec mailto:
+// en repli sans JavaScript. L'adresse reste écrite en clair (lien mailto: ordinaire). Pas de téléphone.
 export function ContactSection({ dict, id }: { dict: Dictionary; id: string }) {
   const c = dict.home.contact;
   return (
@@ -15,7 +16,7 @@ export function ContactSection({ dict, id }: { dict: Dictionary; id: string }) {
         </h2>
         <p className="contact__text text-lead">{c.text}</p>
         <div className="actions contact__actions">
-          <a className="btn btn--primary" href={CONTACT_MAILTO}>
+          <a className="btn btn--primary" href={CONTACT_MAILTO} data-contact="">
             {c.cta}
           </a>
           <a className="btn" href={cvPath(dict.locale)} download>

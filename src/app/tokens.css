@@ -108,6 +108,12 @@
   --logo-face-radius: 5px;
   --logo-gap: 10px;
   --capture-pad: var(--space-4);
+  /* Popup de contact (DESIGN 5) : boîte de 560 px au plus, à 16 px des bords ; champs de 48 px */
+  --dialog-max-w: 560px;
+  --dialog-inset: var(--space-4);
+  --dialog-pad: var(--space-6);
+  --field-h: var(--button-h);
+  --icon-ui: var(--space-5);
 
   /* 4 Motion : retour d'interface seulement, aucune animation */
   --transition-ui: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out,
@@ -136,9 +142,16 @@
   --z-skip: 20;
 }
 
+/* Voile de la popup de contact. Déclaré sur ::backdrop, qui n'hérite pas des variables de :root
+   dans les navigateurs d'avant 2024. */
+::backdrop { --color-veil: rgb(22 20 15 / 0.6); }
+
 /* md : 600 px */
 @media (min-width: 600px) {
-  :root { --margin: var(--space-7); }
+  :root {
+    --margin: var(--space-7);
+    --dialog-pad: var(--space-7);
+  }
 }
 
 /* lg : 960 px */

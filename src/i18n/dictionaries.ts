@@ -217,6 +217,39 @@ const fr = {
       profilesLabel: "Profils et e-mail",
     },
   },
+  // Popup de contact (CONTENT.md 9, textes validés le 2026-12-06). {email} : lien mailto rendu par le composant.
+  contactDialog: {
+    title: "Écrivez-moi",
+    intro: "Vous recrutez ou vous avez un projet ? Je lis chaque message et je réponds par e-mail.",
+    close: "Fermer",
+    formAria: "Formulaire de contact",
+    name: { label: "Nom" },
+    email: { label: "E-mail" },
+    message: {
+      label: "Message",
+      help: "Le contexte, ce que vous attendez et l'échéance si elle existe.",
+    },
+    error: {
+      nameRequired: "Indiquez votre nom.",
+      emailRequired: "Indiquez votre adresse e-mail pour que je puisse vous répondre.",
+      emailInvalid: "Cette adresse e-mail semble incorrecte. Vérifiez qu'elle ressemble à nom@exemple.fr.",
+      messageRequired: "Écrivez votre message.",
+      messageTooShort: "Votre message est trop court. Ajoutez quelques mots (10 caractères au minimum).",
+      messageTooLong: "Votre message est trop long. Réduisez-le à 5 000 caractères au maximum.",
+      network: "Le message n'a pas pu partir. Réessayez dans un instant, ou écrivez-moi directement à {email}.",
+      rateLimited:
+        "Trop de messages ont été envoyés en peu de temps. Patientez un peu avant de réessayer, ou écrivez-moi directement à {email}.",
+    },
+    submit: "Envoyer",
+    submitting: "Envoi…",
+    privacy:
+      "Vos informations ne servent qu'à vous répondre. Rien n'est enregistré sur ce site ; le message passe par un service d'envoi d'e-mails avant d'arriver dans ma boîte.",
+    success: {
+      title: "Message envoyé",
+      text: "Merci. Je vous réponds par e-mail à l'adresse indiquée.",
+      close: "Fermer",
+    },
+  },
   projects: {
     meta: {
       title: "Projets : Relanceo, automatisations n8n et IA, apps",
@@ -635,6 +668,38 @@ const en: Dictionary = {
       cv: "Download my resume",
       cvSuffix: " (PDF)",
       profilesLabel: "Profiles and email",
+    },
+  },
+  contactDialog: {
+    title: "Send me a message",
+    intro: "Hiring, or got a project in mind? I read every message and reply by email.",
+    close: "Close",
+    formAria: "Contact form",
+    name: { label: "Name" },
+    email: { label: "Email" },
+    message: {
+      label: "Message",
+      help: "Context, what you expect and the deadline if there is one.",
+    },
+    error: {
+      nameRequired: "Enter your name.",
+      emailRequired: "Enter your email address so I can reply.",
+      emailInvalid: "This email address doesn't look right. Check that it looks like name@example.com.",
+      messageRequired: "Write your message.",
+      messageTooShort: "Your message is too short. Add a few more words (10 characters minimum).",
+      messageTooLong: "Your message is too long. Please keep it to 5,000 characters or fewer.",
+      network: "The message couldn't be sent. Try again in a moment, or write to me directly at {email}.",
+      rateLimited:
+        "Too many messages were sent in a short time. Wait a little before trying again, or write to me directly at {email}.",
+    },
+    submit: "Send",
+    submitting: "Sending…",
+    privacy:
+      "Your details are only used to reply to you. Nothing is stored on this site; the message goes through an email delivery service before reaching my inbox.",
+    success: {
+      title: "Message sent",
+      text: "Thank you. I'll reply by email at the address you gave.",
+      close: "Close",
     },
   },
   projects: {

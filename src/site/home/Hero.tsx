@@ -20,7 +20,8 @@ export function Hero({ dict, ids }: { dict: Dictionary; ids: { projects: string;
           <a className="btn btn--primary" href={`#${ids.projects}`}>
             {h.ctaProjects}
           </a>
-          <a className="btn" href={`#${ids.contact}`}>
+          {/* Ouvre la popup de contact (data-contact) ; repli sans JavaScript : la section Contact. */}
+          <a className="btn" href={`#${ids.contact}`} data-contact="">
             {h.ctaContact}
           </a>
         </div>

@@ -6,6 +6,8 @@ const PATHS = {
   arrowUpRight: "M7 7h10v10M7 17 17 7",
   arrowRight: "M5 12h14M12 5l7 7-7 7",
   arrowDown: "M12 5v14M19 12l-7 7-7-7",
+  // Croix (Lucide « x ») du bouton Fermer de la popup de contact.
+  close: "M18 6 6 18M6 6l12 12",
 } as const;
 
 export type IconName = keyof typeof PATHS;
