@@ -193,3 +193,54 @@ Serveurs 3132 et fausse API 4130 arrêtés ; `npm run build` final contre la vra
 
 ## Verdict lot 4
 Prêt : 0 bloquant, 0 à corriger, 6 améliorations (Q4-03 à faire valider par l'utilisateur).
+
+---
+
+# Popup de contact (hors lot, demande du 2026-12-06)
+
+Audit QA du 2026-12-06, changements non commités de `redesign/v2`. Build de production sur le port 3139, deux états : (A) sans `RESEND_API_KEY` ; (B) clé factice et faux Resend (`NODE_OPTIONS=--require`, le script du développeur) pour le succès, la charge utile et le 429 réel. Chrome piloté par playwright-core, axe-core 4.x, Lighthouse mobile (3 passes). Spec : BRIEF « Popup de contact », DESIGN §5, CONTENT §9. Serveur 3139 arrêté en fin d'audit.
+
+## Scores Lighthouse mobile `/` (3 passes, headless local, état B)
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 ms |
+
+Aucune régression (le lot 1 était à 90-94 en perf, 100 ailleurs ; la popup est un `<dialog>` fermé au chargement).
+
+## Vérifié (preuve)
+
+- **Déclencheurs** : sur `/` et `/en`, les 4 (hero, Services, « M'écrire », pied de page) ouvrent une seule popup, focus initial sur Nom, URL inchangée, puis fermeture par Échap, voile, bouton Fermer : le focus revient chaque fois au déclencheur exact. Lien Contact du pied de page sur `/projects`, `/resume`, `/blog`, `/blog/nope` (404 d'article) et `/en/projects`, `/en/resume`, `/en/blog` : ouvre la popup (titre FR ou EN selon la page), un seul `<dialog>` par page, console vide. Ctrl+clic : non intercepté.
+- **Sans JavaScript** : popup absente (`display: none`) ; les liens restent visibles et fonctionnent : `#contact` (hero, Services), `mailto:jasonngueguim@gmail.com` (« M'écrire », dans la section Contact elle-même), `/#contact` ou `/en#contact` (pied de page, mène à la section).
+- **Clavier** : Tab et Maj+Tab restent dans la popup, l'arrière-plan est inerte, Échap ferme même depuis le textarea, le focus revient au bouton du hero. Ordre : Fermer, Nom, E-mail, Message, Envoyer. Contour plein de 3 px sur chaque arrêt, y compris Envoyer (`contact-fr-1440-clavier-envoyer.png`) et Fermer (`-clavier-fermer.png`). Page derrière : la molette ne la fait pas défiler.
+- **Validation (FR)** : les 6 messages de CONTENT §9.3 sont mot pour mot (espace insécable dans « 5 000 »). Envoi vide : 3 erreurs, `aria-invalid="true"` x3, `aria-describedby` vers l'erreur (le message cite d'abord l'aide puis l'erreur), focus sur Nom ; avec Nom valide et e-mail invalide : focus sur E-mail, `aria-invalid` retiré de Nom ; message de 5 001 caractères : focus sur Message. L'erreur disparaît dès que le champ devient valide. Erreurs en `rgb(180 35 24)` 15 px.
+- **États** : (1) envoi avant 3 s : 400 TOO_FAST, alerte `role="alert"` avec lien `mailto:`, champs conservés ; (2) sans clé : 503, même alerte ; (3) pendant l'envoi : « Envoi… » et `aria-disabled="true"`, double clic et Entrée répétés = 1 seul POST ; (4) réseau coupé : alerte ; (5) succès (faux Resend) : le formulaire est remplacé par `role="status"` focalisé, « Message sent / Thank you… » (EN), bouton Fermer, charge utile `reply_to` = e-mail du visiteur, réouverture avec formulaire vide ; (6) 429 réel au 6e envoi (5 par 10 minutes) : texte « rateLimited » exact avec lien `mailto:`. API : GET 405, mauvais type 415, JSON invalide 400, e-mail `a,b@c.fr` 400, corps de 20 Ko 413, champ piège rempli 200 muet.
+- **Mise en page** : 1440, 960, 600, 390, 320 px en FR et EN, plus 390x600, 720x450 (zoom 200 % d'un 1440x900), 640x360 (zoom 200 % d'un 1280x720) et 320x256 (zoom 400 %) : boîte toujours entre 16 px du haut et `hauteur - 16`, largeur 560 (ou `100% - 32`), contenu qui défile dans la boîte, Envoyer atteignable, 0 débordement horizontal (popup et page), vérifié aussi avec les erreurs et l'alerte affichées. Captures : `docs/screenshots/v2/contact-*`.
+- **Charte** : bordure encre 2 px, rayon 6, `box-shadow: none`, `animation-name: none`, aucune transition sur la boîte, voile `rgb(22 20 15 / 0.6)`, champs fond blanc 48 px de haut, texte 17 px (aussi le textarea), bordure encre 2 px, bouton Fermer 44x44, Envoyer 48 px, textarea redimensionnable en hauteur, titre Bricolage 700 32 px, libellés Mona 600 15 px, confidentialité 15 px gris `rgb(87 83 74)`, champ piège à `left: -10000px`, `tabindex="-1"`.
+- **axe** (WCAG 2 A/AA, 2.1, 2.2 AA, bonnes pratiques), popup ouverte puis avec erreurs, à 1440 et 390 sur `/`, `/en`, `/projects` : 0 violation, 0 incomplete. États succès et échec à 390 : 0 violation.
+- **Régressions** : en-tête et menu mobile (FR et EN) sans Contact (Projets, CV, Blog). axe sur `/`, `/en`, `/projects`, `/en/projects`, `/resume`, `/en/resume`, `/blog`, `/en/blog`, `/blog/nope` à 1440 et 390 : 0 violation ; 0 débordement, console sans erreur. Seul « incomplete » : `color-contrast` sur `/` et `/en`, déjà connu avant la popup (titre « Projets » sur la bande jaune, voir lot 1).
+- **Texte public** : 0 tiret cadratin et 0 numéro de téléphone dans le DOM rendu de ces 9 pages (popup incluse) et dans `contactDialog.*` des deux langues, qui reprend CONTENT §9.
+
+## Non vérifié
+
+Lecteur d'écran réel (annonces `role="alert"` et `role="status"`), Safari et iOS (zoom automatique des champs, `dialog` en WebKit), Firefox, `prefers-reduced-motion`, vrai Resend et en-têtes `x-real-ip` sous Vercel (limite par IP testée avec l'IP « unknown » en local), réception réelle de l'e-mail, Tab qui sort vers l'interface du navigateur (non observable en headless : le focus passe par le document avant de revenir à Fermer).
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **QC-01 Bande de 15 px non voilée sur le bord droit avec barre de défilement classique** (`src/app/globals.css`, `html:has(.contact-dialog:modal) { scrollbar-gutter: stable }`). Popup ouverte à 1440 px, la place réservée à la barre reste claire, le voile ne la couvre pas (`contact-fr-1440.png`, bord droit). Sans effet avec les barres superposées (macOS, mobile). Piste : accepter, ou fond de `html` assombri pendant l'ouverture. Rôle : `frontend-dev` (priorité basse).
+- **QC-02 Alerte d'échec dans une région `role="alert"` masquée tant qu'elle est vide** (`ContactDialog.tsx`, `.contact-form__alert:empty { display: none }`). Une région qui passe de `display: none` à visible avec son texte n'est pas toujours annoncée par les lecteurs d'écran ; la région « à lire » devrait exister dans l'arbre avant le texte. Non testable sans lecteur d'écran. Piste : garder la région rendue (vide, hauteur nulle) au lieu de `display: none`. Rôle : `frontend-dev`. **Corrigé le 2026-12-06** : région vide gardée rendue, hors flux (`position: absolute`), écart de la grille inchangé (20 px mesurés), alerte remplie de nouveau dans le flux.
+- **QC-03 Un visiteur rapide peut recevoir l'erreur « n'a pas pu partir » à tort** : `startedAt` est posé à la première ouverture du brouillon, et un envoi sous 3 s (autoremplissage du navigateur puis Entrée) donne 400 TOO_FAST, présenté comme une panne réseau. Le second essai passe (champs conservés). Piste : accepter, ou compter le délai à partir de la première saisie. Rôle : `frontend-dev` ou orchestrateur.
+- **QC-04 Écarts de périmètre à connaître** : (a) les pages hors routes (`/zzz`, `/en/blog/x`) servent la 404 globale, sans pied de page, donc sans lien Contact ni popup (cohérent, pas de déclencheur) ; (b) aucune page autre que l'Accueil n'a de lien « Me contacter » dans son corps (DESIGN §5 en cite « des autres pages »), seul le pied de page ouvre la popup ; (c) l'e-mail reçu est toujours en français, quelle que soit la langue de la page (la langue est indiquée dans le corps). Rôle : orchestrateur.
+
+## Remise en état
+Serveur 3139 arrêté ; `.next` laissé tel que construit (aucune fausse clé n'y est écrite : les variables étaient dans l'environnement du processus) ; scripts et axe/lighthouse dans le répertoire de session. Captures `contact-*` remplacées ou ajoutées dans `docs/screenshots/v2/`. Aucun fichier de code modifié, aucun commit.
+
+## Verdict popup de contact
+Prêt : 0 bloquant, 0 à corriger, 4 améliorations. À faire hors QA avant mise en ligne : poser `RESEND_API_KEY` dans Vercel et envoyer un vrai message de bout en bout.
