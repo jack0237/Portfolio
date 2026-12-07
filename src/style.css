@@ -1,5 +1,5 @@
 /* ===================================================
-   PORTFOLIO — STITCH FUTURISTIC THEME
+   PORTFOLIO: STITCH FUTURISTIC THEME
    Exact palette from Stitch HTML: Space Grotesk + Manrope
    =================================================== */
 
@@ -190,7 +190,7 @@ button:focus { box-shadow: none !important; outline: none !important; }
 }
 
 /* ═══════════════════════════════════════════════════
-   NAVBAR — Centered Floating Pill (from Stitch HTML)
+   NAVBAR: Centered Floating Pill (from Stitch HTML)
    ═══════════════════════════════════════════════════ */
 
 .curator-nav-wrapper {
@@ -525,7 +525,7 @@ button:focus { box-shadow: none !important; outline: none !important; }
   animation: fadeInUp 0.8s 0.3s both;
 }
 
-/* Primary CTA — frosted glass tile */
+/* Primary CTA, frosted glass tile */
 .hero-cta-primary {
   position: relative;
   padding: 1.25rem 2.5rem;

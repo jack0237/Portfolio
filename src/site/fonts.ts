@@ -1,37 +1,29 @@
 import localFont from "next/font/local";
 
-// Auto-hébergées (OFL 1.1), aucun appel à Google Fonts. DESIGN.md 3.1, ASSETS.md 2.
-// Seule Mona Sans est préchargée : le mot géant du hero est l'élément LCP.
+// Deux familles auto-hébergées (OFL 1.1), aucun appel à Google Fonts (DESIGN.md 2.2).
+// Mona Sans : texte, graisses 400 et 600, largeur normale. Le code utilise la pile mono système.
 export const mona = localFont({
   src: "../fonts/mona-sans-var-latin.woff2",
-  weight: "200 900",
+  weight: "400 600",
   style: "normal",
   variable: "--font-mona",
   display: "swap",
   preload: true,
   adjustFontFallback: "Arial",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+  declarations: [{ prop: "font-stretch", value: "100%" }],
 });
 
-export const newsreader = localFont({
-  src: "../fonts/newsreader-italic-var-fr.woff2",
-  weight: "200 800",
-  style: "italic",
-  variable: "--font-voice",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: "Times New Roman",
-});
-
-export const jetbrains = localFont({
-  src: "../fonts/jetbrains-mono-400-fr.woff2",
-  weight: "400",
+// Bricolage Grotesque : titres de 20 px et plus et logotype, graisse 700 seule, sous-ensemble latin.
+export const bricolage = localFont({
+  src: "../fonts/bricolage-grotesque-700-latin.woff2",
+  weight: "700",
   style: "normal",
-  variable: "--font-mono",
+  variable: "--font-bricolage",
   display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  fallback: ["ui-monospace", "Consolas", "monospace"],
+  preload: true,
+  adjustFontFallback: "Arial",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
 });
 
-export const fontVariables = `${mona.variable} ${newsreader.variable} ${jetbrains.variable}`;
+export const fontVariables = `${mona.variable} ${bricolage.variable}`;

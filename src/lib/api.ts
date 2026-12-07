@@ -1,14 +1,16 @@
 // Client de l'API du portfolio (https://api.jack0237.com, Fastify + PostgreSQL), remplace Firebase.
 //
 // Deux usages :
-// - Lectures publiques côté serveur (Server Components, sitemap) : fetch ISR, revalidate 300 s et tags
-//   identiques au contrat de revalidation de l'API (`blogs`, `blog-<id>`, `projects`, `experiences`,
-//   `skills`, `certifications`). Une écriture dans l'API appelle /api/revalidate avec ces tags.
+// - Lectures publiques côté serveur (Server Components, sitemap) : seuls les articles (`blogs`) sont lus,
+//   en fetch ISR, revalidate 300 s, tags `blogs` et `blog-<id>`. Une écriture dans l'API appelle
+//   /api/revalidate avec les tags de sa collection.
 //   API injoignable ou en erreur : liste vide (jamais d'échec de build, jamais de contenu inventé).
 // - Admin (navigateur) : `adminFetch` envoie le cookie de session de api.jack0237.com
 //   (`credentials: "include"`) et remonte les erreurs de l'API sous forme d'`ApiError`.
 //
 // Ce module n'importe rien de spécifique au serveur : il est utilisable des deux côtés.
+
+import type { Locale } from "@/lib/site";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://api.jack0237.com").replace(/\/+$/, "");
 
@@ -16,6 +18,7 @@ export const REVALIDATE_SECONDS = 300;
 /** Au-delà, une lecture est abandonnée : l'API down ne doit pas bloquer le build ni une page. */
 const READ_TIMEOUT_MS = 8000;
 
+// projects, experiences, skills, certifications : collections conservées par l'API, plus lues par le site (lots 2 et 3).
 export const COLLECTIONS = ["blogs", "projects", "experiences", "skills", "certifications"] as const;
 export type CollectionName = (typeof COLLECTIONS)[number];
 
@@ -30,44 +33,15 @@ export type BlogPost = Meta & {
   readTime?: string | number;
   eyebrow?: string;
   tags?: string[];
-  /** URL complète (média de l'API ou externe) ou clé d'image locale historique (`blogImg1`...). */
+  /** URL complète (média de l'API ou externe) ou clé historique du workflow n8n (`blogImg1`..., ignorée). */
   image?: string;
+  /** `en` pour un article en anglais ; absent = français (voir `postLocale`). */
   lang?: string;
   /** Corps Markdown : seulement avec `getBlogPosts({ withContent: true })` ou `getBlogPost()`. */
   content?: string;
   publishedAt?: string;
   /** Horodatage de publication (ms), dérivé de `publishedAt`, sinon d'un identifiant `Date.now()`. */
   timestamp?: number;
-};
-
-export type Project = Meta & {
-  title: string;
-  description?: string;
-  image?: string;
-  tags?: string[];
-  category?: string;
-  status?: string;
-  link?: string;
-  sortOrder?: number;
-};
-
-export type Experience = Meta & {
-  title: string;
-  company?: string;
-  date?: string;
-  description?: string;
-  sortOrder?: number;
-};
-
-export type Skill = Meta & { label: string; level?: number; sortOrder?: number };
-
-export type Certification = Meta & {
-  title: string;
-  issuer?: string;
-  date?: string;
-  status?: "completed" | "ongoing";
-  link?: string;
-  sortOrder?: number;
 };
 
 type ListResponse<T> = { items?: T[]; total?: number };
@@ -152,44 +126,27 @@ export async function getBlogPost(id: string): Promise<BlogPost | null> {
   return toPost((await res.json()) as Partial<BlogPost>);
 }
 
-export const getProjects = () => readList<Project>("projects");
-export const getExperiences = () => readList<Experience>("experiences");
-export const getSkills = () => readList<Skill>("skills");
-export const getCertifications = () => readList<Certification>("certifications");
-
 /** Date ISO 8601 de publication (JSON-LD, sitemap, Open Graph). */
 export function postDateISO(post: BlogPost): string | undefined {
   return post.timestamp ? new Date(post.timestamp).toISOString() : undefined;
 }
 
-// ------------------------------------------------------------------ images d'articles
-
-/** Clés historiques envoyées par n8n (`image: "blogImg1"`) : visuels de repli de `public/images/blog/`. */
-const LEGACY_IMAGE_KEYS: Record<string, BlogFallback> = {
-  blogImg1: "grille",
-  blogImg2: "fil",
-  blogImg3: "brume",
-};
-export const BLOG_FALLBACKS = ["grille", "fil", "brume"] as const;
-export type BlogFallback = (typeof BLOG_FALLBACKS)[number];
-
-export type BlogImage =
-  | { kind: "url"; src: string }
-  | { kind: "fallback"; name: BlogFallback; avif: string; webp: string; og: string };
-
-function fallback(name: BlogFallback): BlogImage {
-  const base = `/images/blog/blog-fallback-${name}`;
-  return { kind: "fallback", name, avif: `${base}.avif`, webp: `${base}.webp`, og: `${base}-og.jpg` };
+/**
+ * Langue d'un article : `en` si son champ `lang` l'indique (« en », « en-GB »…), sinon **français**
+ * (champ absent ou autre valeur : le prompt du workflow n8n est en français, BRIEF lot 4).
+ */
+export function postLocale(post: Pick<BlogPost, "lang">): Locale {
+  return post.lang && /^en\b/i.test(post.lang.trim()) ? "en" : "fr";
 }
 
+// ------------------------------------------------------------------ images d'articles
+
 /**
- * Image d'un article : URL https (média de l'API ou externe), clé historique connue, sinon un visuel
- * de repli choisi de façon stable à partir de `seed` (horodatage ou rang).
+ * Couverture d'un article : seulement une vraie image (URL https, média de l'API ou externe).
+ * Les clés historiques du workflow n8n (`blogImg1`...) ne désignent plus aucune image (DESIGN 8, Article).
  */
-export function resolveBlogImage(image: string | undefined, seed = 0): BlogImage {
-  if (image && /^https:\/\//.test(image)) return { kind: "url", src: image };
-  if (image && LEGACY_IMAGE_KEYS[image]) return fallback(LEGACY_IMAGE_KEYS[image]);
-  return fallback(BLOG_FALLBACKS[Math.abs(Math.trunc(seed)) % BLOG_FALLBACKS.length]);
+export function blogCoverUrl(image: string | undefined): string | undefined {
+  return image && /^https:\/\//.test(image) ? image : undefined;
 }
 
 // ------------------------------------------------------------------ admin (navigateur)

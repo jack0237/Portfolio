@@ -1,92 +1,185 @@
-/* Design tokens : docs/DESIGN.md section 2 et 3.3. Les composants n'utilisent que les tokens sémantiques. */
+/* Design tokens : docs/DESIGN.md section 2 (charte « Jaune signal », refonte 2).
+   Les composants n'utilisent que ces tokens, jamais une valeur brute. */
 :root {
-  /* 2.1 Couleurs */
-  --color-bg: #07090b;
-  --color-panel: #0f1720;
-  --color-raised: #16202a;
-  --color-line: #1e2a35;
-  --color-line-strong: #2c3a47;
-  --color-text: #f2f6f8;
-  --color-text-2: #a3b1ba;
-  --color-text-3: #7a8a95;
-  --color-cyan: #00f0ff;
-  --color-cyan-dim: #00b8c4;
-  --color-ember: #ff7a3d;
-  --color-on-accent: #07090b;
+  /* 2.1 Couleurs (contrastes calculés dans DESIGN.md) */
+  --color-brand: #ffd43b;
+  --color-brand-pale: #fff3c4;
+  --color-brand-deep: #e8bc1e;
+  --color-ink: #16140f;
+  --color-ink-2: #3a362c;
+  --color-bg: #f7f5ee;
+  --color-surface: #ffffff;
+  --color-text: #16140f;
+  --color-text-2: #57534a;
+  --color-text-on-ink: #f7f5ee;
+  --color-text-2-on-ink: #b8b2a3;
+  --color-line: #d9d3c2;
+  --color-line-on-ink: #3a362c;
+  --color-danger: #b42318;
+  /* Encre par défaut, jaune dans les sections encre (redéfini sur .section--ink et le pied de page) */
+  --color-focus: var(--color-ink);
+
+  /* 2.2 Typographie : Bricolage Grotesque 700 (titres de 20 px et plus), Mona Sans 400 et 600 */
+  --font-sans: var(--font-mona), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: var(--font-bricolage), var(--font-mona), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --weight-title: 700;
+
+  /* Échelle mobile (< 960 px) ; valeurs bureau plus bas */
+  --text-display: 2.75rem;
+  --text-h1: 2.5rem;
+  --text-h2: 2.25rem;
+  --text-h2-card: 2.25rem;
+  --text-h3: 1.625rem;
+  --text-h4: 1.375rem;
+  --text-h4-service: 1.375rem;
+  --text-post: 1.1875rem;
+  --text-job: 1.25rem;
+  --text-lead: 1.125rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-caption: 0.875rem;
+  --text-button: 1rem;
+  --text-logo: 1.3125rem;
+  --text-logo-key: 1.125rem;
+
+  --leading-display: 1.02;
+  --leading-h1: 1.05;
+  --leading-h2: 1.08;
+  --leading-h3: 1.1;
+  --leading-h4: 1.25;
+  --leading-job: 1.3;
+  --leading-lead: 1.55;
+  --leading-body: 1.6;
+  --leading-small: 1.5;
+  --leading-caption: 1.45;
+  --leading-button: 1;
+  --tracking-title: -0.01em;
+  --measure-lead: 36em;
+  --measure-contact: 38em;
+  --measure-read: 680px;
+  /* Corps d'article (DESIGN 8, Article) : texte 17 / 1,7, intertitres Bricolage 28 et 22 */
+  --leading-prose: 1.7;
+  --text-prose-h2: 1.75rem;
+  --text-prose-h3: 1.375rem;
+  --leading-prose-h: 1.2;
+  --code-pad: var(--space-4) var(--space-5);
+  --quote-rule: 4px;
 
   /* 2.3 Espacements (base 4 px) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-  --space-10: 128px;
-  --space-11: 192px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 96px;
+  --space-12: 104px;
 
-  /* 2.4 Rayons, ombres */
-  --radius-0: 0;
-  --radius-1: 2px;
-  --radius-pill: 999px;
-  --shadow-capture: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  /* 2.3 Rayons, bordures (aucune ombre) */
+  --radius-pill: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --border-ink: 2px solid var(--color-ink);
+  --border: 1px solid var(--color-line);
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --underline: 1px;
+  --underline-strong: 2px;
+  --underline-brand: 4px;
+  --underline-offset: 4px;
 
-  /* 2.5 Mouvement. Deux familles (DESIGN 6.5) :
-     retours d'interface (survol, bouton, interrupteur, menu) 150 à 300 ms en ease-out ;
-     révélations et scroll (moteur GSAP) 0,8 à 1 s en ease-out marqué. */
-  --dur-instant: 150ms;
-  --dur-fast: 200ms;
-  --dur-base: 300ms;
-  --dur-reveal: 800ms;
-  --dur-slow: 900ms;
-  --dur-epic: 1200ms;
-  --ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-linear: linear;
+  /* Composants de base */
+  --target-min: 44px;
+  --button-h: 48px;
+  --button-pad-x: 22px;
+  --pill-pad: 3px 10px;
+  --avail-pad: 4px 12px;
+  --bullet: 8px;
+  --menu-min-w: 220px;
+  --logo-size: 36px;
+  --logo-face-inset: 3px 3px 7px;
+  --logo-face-radius: 5px;
+  --logo-gap: 10px;
+  --capture-pad: var(--space-4);
+  /* Popup de contact (DESIGN 5) : boîte de 560 px au plus, à 16 px des bords ; champs de 48 px */
+  --dialog-max-w: 560px;
+  --dialog-inset: var(--space-4);
+  --dialog-pad: var(--space-6);
+  --field-h: var(--button-h);
+  --icon-ui: var(--space-5);
 
-  /* 3 Typographie */
-  --font-info: var(--font-mona), "Mona Sans", Arial, sans-serif;
-  --font-serif: var(--font-voice), "Newsreader", Georgia, serif;
-  --font-data: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  /* 4 Motion : retour d'interface seulement, aucune animation */
+  --transition-ui: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out,
+    text-decoration-color 150ms ease-out;
 
-  --type-display: clamp(44px, 7vw, 112px);
-  --type-h2: clamp(30px, 3.6vw, 52px);
-  --type-h3: clamp(20px, 1.8vw, 26px);
-  --type-voice: clamp(22px, 2.4vw, 36px);
-  --type-voice-sm: 17px;
-  --type-body: 16px;
-  --type-small: 14px;
-  --type-meta: 12px;
-  --type-button: 15px;
-
-  /* 4 Grille (xs par défaut, mobile first) */
-  --margin: 20px;
-  /* Marge de droite : égale à --margin, élargie là où l'onglet de contact fixe est affiché
-     (>= 1280 px) pour qu'aucun contenu ne passe dessous (QA F03, 2026-09-26). */
-  --margin-end: var(--margin);
-  --tab-w: 44px;
-  --gutter: 16px;
-  --bands: 2;
-  --nav-h: 60px;
-  --content-max: 1600px;
-  --scene-pad: var(--space-8);
+  /* 3 Grille (mobile d'abord) */
+  --container-max: 1120px;
+  --margin: var(--space-5);
+  --gutter: var(--space-6);
+  --header-h: 64px;
+  --hero-pad-top: var(--space-7);
+  --hero-pad-bottom: var(--space-9);
+  --page-band-pad-top: var(--space-7);
+  --page-band-pad-bottom: var(--space-9);
+  --section-pad: var(--space-10);
+  --overlap: var(--space-11);
+  --card-pad: var(--space-6) var(--space-5);
+  --split-gap: var(--space-4);
+  --head-gap: 28px;
+  --row-pad: 28px;
+  --row-pad-tight: 18px;
+  --automations-gap: 56px;
+  --footer-pad-top: 56px;
+  --footer-pad-bottom: 36px;
+  --z-popover: 10;
+  --z-skip: 20;
 }
 
-@media (min-width: 640px) {
-  :root { --margin: 24px; }
+/* Voile de la popup de contact. Déclaré sur ::backdrop, qui n'hérite pas des variables de :root
+   dans les navigateurs d'avant 2024. */
+::backdrop { --color-veil: rgb(22 20 15 / 0.6); }
+
+/* md : 600 px */
+@media (min-width: 600px) {
+  :root {
+    --margin: var(--space-7);
+    --dialog-pad: var(--space-7);
+  }
 }
-@media (min-width: 768px) {
-  :root { --margin: 32px; --gutter: 20px; --type-body: 17px; }
-}
-@media (min-width: 1024px) {
-  :root { --margin: 40px; --gutter: 24px; --bands: 4; --nav-h: 72px; --scene-pad: var(--space-9); }
-}
-@media (min-width: 1280px) {
-  :root { --margin: 48px; --margin-end: max(var(--margin), calc(var(--tab-w) + var(--space-5))); }
-}
-@media (min-width: 1440px) {
-  :root { --margin: 64px; }
+
+/* lg : 960 px */
+@media (min-width: 960px) {
+  :root {
+    --text-display: 4.5rem;
+    --text-h1: 3.5rem;
+    --text-h2: 3rem;
+    --text-h2-card: 2.75rem;
+    --text-h3: 2rem;
+    --text-h4: 1.5rem;
+    --text-h4-service: 1.625rem;
+    --text-post: 1.375rem;
+    --text-job: 1.4375rem;
+    --text-lead: 1.1875rem;
+
+    --margin: var(--space-8);
+    --header-h: 76px;
+    --hero-pad-top: 56px;
+    --hero-pad-bottom: var(--space-10);
+    --page-band-pad-top: var(--space-9);
+    --page-band-pad-bottom: var(--space-10);
+    --section-pad: var(--space-12);
+    --overlap: 120px;
+    --card-pad: 44px;
+    --capture-pad: var(--space-6);
+    --split-gap: 56px;
+    --automations-gap: 88px;
+    --footer-pad-top: 72px;
+  }
 }

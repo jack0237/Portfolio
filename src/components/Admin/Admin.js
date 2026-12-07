@@ -13,7 +13,7 @@
 // Bootstrap n'est chargé que sur cette page (formulaires react-bootstrap).
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState, useEffect, useCallback } from "react";
-import { Container, Form, Button, Row, Col, Table } from "react-bootstrap";
+import { Container, Form, Button, Row, Col } from "react-bootstrap";
 import MDEditor from "@uiw/react-md-editor";
 import { adminFetch, ApiError, ADMIN_ORIGINS } from "../../lib/api";
 import "./Admin.css";
@@ -25,18 +25,10 @@ const ADMIN_EMAIL = "jasonngueguim@gmail.com";
 // et le déduit de l'identifiant Date.now() à la création.
 const FIELDS = {
   blogs: { title: "string", date: "string", readTime: "string", eyebrow: "string", tags: "tags", image: "string", lang: "string", content: "text" },
-  projects: { title: "string", description: "text", image: "string", tags: "tags", category: "string", status: "string", link: "string", sortOrder: "int" },
-  experiences: { title: "string", company: "string", date: "string", description: "text", sortOrder: "int" },
-  skills: { label: "string", level: "int", sortOrder: "int" },
-  certifications: { title: "string", issuer: "string", date: "string", status: "string", link: "string", sortOrder: "int" },
 };
 
 const LABELS = {
   blogs: "Article",
-  projects: "Projet",
-  experiences: "Expérience",
-  skills: "Compétence",
-  certifications: "Certification",
 };
 
 /** Corps d'écriture propre : seulement les champs connus, types attendus par l'API. */
@@ -49,7 +41,6 @@ function toPayload(collection, item) {
     else if (type === "text") out[name] = typeof v === "string" ? v : "";
     else out[name] = typeof v === "string" ? v.trim() : v == null ? "" : String(v);
   }
-  if (collection === "certifications" && !["completed", "ongoing"].includes(out.status)) out.status = "completed";
   return out;
 }
 
@@ -60,7 +51,6 @@ function Admin() {
   const [status, setStatus] = useState("checking"); // checking | anon | authed
   const [user, setUser] = useState(null);
   const [notice, setNotice] = useState(null); // { type: "ok" | "error", text }
-  const [activeTab, setActiveTab] = useState("blog");
 
   // Formulaire de connexion
   const [email, setEmail] = useState(ADMIN_EMAIL);
@@ -69,17 +59,13 @@ function Admin() {
 
   // Données
   const [blogs, setBlogs] = useState([]);
-  const [experiences, setExperiences] = useState([]);
-  const [skills, setSkills] = useState([]);
-  const [certifications, setCertifications] = useState([]);
-  const [projects, setProjects] = useState([]);
   const [busy, setBusy] = useState(null); // clé "collection:id" de l'opération en cours
 
   // Saisie des tags d'article (chaîne libre, convertie en tableau à chaque frappe)
   const [blogTagInputs, setBlogTagInputs] = useState({});
   const [allExistingTags, setAllExistingTags] = useState([]);
 
-  const setters = { blogs: setBlogs, projects: setProjects, experiences: setExperiences, skills: setSkills, certifications: setCertifications };
+  const setters = { blogs: setBlogs };
 
   const say = (type, text) => setNotice({ type, text });
 
@@ -97,19 +83,9 @@ function Admin() {
 
   const loadAdminData = useCallback(async () => {
     try {
-      const [b, e, s, c, p] = await Promise.all([
-        adminFetch("/v1/blogs?limit=500&withContent=true"),
-        adminFetch("/v1/experiences?limit=500"),
-        adminFetch("/v1/skills?limit=500"),
-        adminFetch("/v1/certifications?limit=500"),
-        adminFetch("/v1/projects?limit=500"),
-      ]);
+      const b = await adminFetch("/v1/blogs?limit=500&withContent=true");
       const blogData = b.items || [];
       setBlogs(blogData);
-      setExperiences(e.items || []);
-      setSkills(s.items || []);
-      setCertifications(c.items || []);
-      setProjects(p.items || []);
 
       const tagMap = {};
       const tagsSet = new Set();
@@ -243,13 +219,6 @@ function Admin() {
     setBlogs([{ id, title: "NEW ENTRY", date: "", readTime: "", eyebrow: "", image: "", lang: "fr", content: "", tags: [] }, ...blogs]);
     setBlogTagInputs((prev) => ({ ...prev, [id]: "" }));
   };
-  const addExperience = () =>
-    setExperiences([{ id: newId(), title: "New Role", company: "", date: "", description: "", sortOrder: 0 }, ...experiences]);
-  const addSkill = () => setSkills([...skills, { id: newId(), label: "New Skill", level: 1, sortOrder: skills.length }]);
-  const addCert = () =>
-    setCertifications([{ id: newId(), title: "New Certificate", issuer: "", date: "", status: "completed", link: "", sortOrder: 0 }, ...certifications]);
-  const addProject = () =>
-    setProjects([{ id: newId(), title: "New Project", description: "", image: "", tags: [], category: "Web Design", status: "In Progress", link: "", sortOrder: 0 }, ...projects]);
 
   const handleBlogTagChange = (id, value) => {
     const upperValue = value.toUpperCase();
@@ -265,10 +234,6 @@ function Admin() {
     const tagsSet = new Set(allExistingTags);
     tagsArray.forEach((t) => tagsSet.add(t));
     setAllExistingTags(Array.from(tagsSet).sort());
-  };
-
-  const handleProjectTagChange = (id, tagString) => {
-    updateLocal("projects", id, "tags", tagString.split(",").map((t) => t.trim()).filter((t) => t !== ""));
   };
 
   const isBusy = (collection, id) => busy === `${collection}:${id}`;
@@ -362,340 +327,99 @@ function Admin() {
 
         {noticeBox}
 
-        {/* Tab Navigation */}
-        <div className="admin-tabs mb-4">
-          <button className={`admin-tab ${activeTab === "blog" ? "active" : ""}`} onClick={() => setActiveTab("blog")}>BLOG MANAGEMENT</button>
-          <button className={`admin-tab ${activeTab === "resume" ? "active" : ""}`} onClick={() => setActiveTab("resume")}>EXPERIENCE TIMELINE</button>
-          <button className={`admin-tab ${activeTab === "projects" ? "active" : ""}`} onClick={() => setActiveTab("projects")}>PROJECTS</button>
-          <button className={`admin-tab ${activeTab === "skills" ? "active" : ""}`} onClick={() => setActiveTab("skills")}>SKILL MATRIX</button>
-          <button className={`admin-tab ${activeTab === "certs" ? "active" : ""}`} onClick={() => setActiveTab("certs")}>CERTIFICATIONS</button>
-        </div>
-
         <div className="admin-content-card">
-          {/* BLOG MANAGEMENT TAB */}
-          {activeTab === "blog" && (
-            <div>
-              <div className="d-flex justify-content-between mb-4">
-                <h3 className="admin-section-title">Blog Entries ({blogs.length})</h3>
-                <button className="admin-btn" onClick={addBlog}>+ NEW ENTRY</button>
-              </div>
-              {blogs.length === 0 && <p className="text-muted">Aucun article.</p>}
+          {/* Articles du blog : seule collection encore gérée ici (CV et projets sont dans le code) */}
+          <div>
+            <div className="d-flex justify-content-between mb-4">
+              <h3 className="admin-section-title">Blog Entries ({blogs.length})</h3>
+              <button className="admin-btn" onClick={addBlog}>+ NEW ENTRY</button>
+            </div>
+            {blogs.length === 0 && <p className="text-muted">Aucun article.</p>}
 
-              {blogs.map((blog) => (
-                <div key={blog.id} className="admin-item-block mb-4">
-                  <Row>
-                    <Col md={6}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Title</Form.Label>
-                        <Form.Control type="text" value={blog.title || ""} onChange={(e) => updateLocal("blogs", blog.id, "title", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Date</Form.Label>
-                        <Form.Control type="text" value={blog.date || ""} onChange={(e) => updateLocal("blogs", blog.id, "date", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Category/Eyebrow</Form.Label>
-                        <Form.Control type="text" value={blog.eyebrow || ""} onChange={(e) => updateLocal("blogs", blog.id, "eyebrow", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col md={8}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Tags (Comma separated, e.g. #AI, #WEB3)</Form.Label>
-                        <Form.Control
-                          type="text"
-                          list="tag-history"
-                          value={blogTagInputs[blog.id] ?? (blog.tags || []).join(", ")}
-                          onChange={(e) => handleBlogTagChange(blog.id, e.target.value)}
-                          className="admin-input"
-                          placeholder="#RESEARCH, #DESIGN, #AI"
-                        />
-                        <datalist id="tag-history">
-                          {allExistingTags.map((tag, idx) => (
-                            <option key={idx} value={tag} />
-                          ))}
-                        </datalist>
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Read time</Form.Label>
-                        <Form.Control type="text" value={blog.readTime ?? ""} onChange={(e) => updateLocal("blogs", blog.id, "readTime", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Lang (fr, en)</Form.Label>
-                        <Form.Control type="text" value={blog.lang || ""} onChange={(e) => updateLocal("blogs", blog.id, "lang", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Cover Image (upload, URL or legacy key blogImg1/2/3)</Form.Label>
-                    <div className="d-flex align-items-center gap-3 flex-wrap">
-                      <Form.Control type="text" aria-label="Image URL" value={blog.image || ""} onChange={(e) => updateLocal("blogs", blog.id, "image", e.target.value)} className="admin-input flex-grow-1" style={{ minWidth: "220px", width: "auto" }} />
-                      <Form.Control type="file" aria-label="Upload image" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" disabled={isBusy("blogs", blog.id)} onChange={(e) => uploadImage(e, "blogs", blog.id)} className="admin-input" style={{ maxWidth: "320px" }} />
-                      {imagePreview(blog.image)}
-                    </div>
-                  </Form.Group>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Detailed Content (Markdown Supported)</Form.Label>
-                    <div data-color-mode="dark">
-                      <MDEditor
-                        value={blog.content || ""}
-                        onChange={(val) => updateLocal("blogs", blog.id, "content", val || "")}
-                        preview="edit"
-                        height={300}
-                        style={{ backgroundColor: "var(--midnight-charcoal)", border: "1px solid var(--neon-cyan)" }}
+            {blogs.map((blog) => (
+              <div key={blog.id} className="admin-item-block mb-4">
+                <Row>
+                  <Col md={6}>
+                    <Form.Group className="mb-2">
+                      <Form.Label>Title</Form.Label>
+                      <Form.Control type="text" value={blog.title || ""} onChange={(e) => updateLocal("blogs", blog.id, "title", e.target.value)} className="admin-input" />
+                    </Form.Group>
+                  </Col>
+                  <Col md={3}>
+                    <Form.Group className="mb-2">
+                      <Form.Label>Date</Form.Label>
+                      <Form.Control type="text" value={blog.date || ""} onChange={(e) => updateLocal("blogs", blog.id, "date", e.target.value)} className="admin-input" />
+                    </Form.Group>
+                  </Col>
+                  <Col md={3}>
+                    <Form.Group className="mb-2">
+                      <Form.Label>Category/Eyebrow</Form.Label>
+                      <Form.Control type="text" value={blog.eyebrow || ""} onChange={(e) => updateLocal("blogs", blog.id, "eyebrow", e.target.value)} className="admin-input" />
+                    </Form.Group>
+                  </Col>
+                </Row>
+                <Row>
+                  <Col md={8}>
+                    <Form.Group className="mb-2">
+                      <Form.Label>Tags (Comma separated, e.g. #AI, #WEB3)</Form.Label>
+                      <Form.Control
+                        type="text"
+                        list="tag-history"
+                        value={blogTagInputs[blog.id] ?? (blog.tags || []).join(", ")}
+                        onChange={(e) => handleBlogTagChange(blog.id, e.target.value)}
+                        className="admin-input"
+                        placeholder="#RESEARCH, #DESIGN, #AI"
                       />
-                    </div>
-                  </Form.Group>
-                  <div className="mt-3 d-flex align-items-center flex-wrap gap-2">
-                    <button className="admin-btn" disabled={isBusy("blogs", blog.id)} onClick={() => saveItem("blogs", blog)}>SAVE</button>
-                    <button className="admin-btn-danger" disabled={isBusy("blogs", blog.id)} onClick={() => deleteItem("blogs", blog.id)}>DELETE ENTRY</button>
-                    <a className="ms-2" style={{ fontSize: "0.8rem" }} href={`/blog/${encodeURIComponent(blog.id)}`} target="_blank" rel="noreferrer">
-                      /blog/{blog.id}
-                    </a>
+                      <datalist id="tag-history">
+                        {allExistingTags.map((tag, idx) => (
+                          <option key={idx} value={tag} />
+                        ))}
+                      </datalist>
+                    </Form.Group>
+                  </Col>
+                  <Col md={2}>
+                    <Form.Group className="mb-2">
+                      <Form.Label>Read time</Form.Label>
+                      <Form.Control type="text" value={blog.readTime ?? ""} onChange={(e) => updateLocal("blogs", blog.id, "readTime", e.target.value)} className="admin-input" />
+                    </Form.Group>
+                  </Col>
+                  <Col md={2}>
+                    <Form.Group className="mb-2">
+                      <Form.Label>Lang (fr, en)</Form.Label>
+                      <Form.Control type="text" value={blog.lang || ""} onChange={(e) => updateLocal("blogs", blog.id, "lang", e.target.value)} className="admin-input" />
+                    </Form.Group>
+                  </Col>
+                </Row>
+                <Form.Group className="mb-2">
+                  <Form.Label>Cover Image (upload, URL or legacy key blogImg1/2/3)</Form.Label>
+                  <div className="d-flex align-items-center gap-3 flex-wrap">
+                    <Form.Control type="text" aria-label="Image URL" value={blog.image || ""} onChange={(e) => updateLocal("blogs", blog.id, "image", e.target.value)} className="admin-input flex-grow-1" style={{ minWidth: "220px", width: "auto" }} />
+                    <Form.Control type="file" aria-label="Upload image" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" disabled={isBusy("blogs", blog.id)} onChange={(e) => uploadImage(e, "blogs", blog.id)} className="admin-input" style={{ maxWidth: "320px" }} />
+                    {imagePreview(blog.image)}
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* EXPERIENCE TIMELINE TAB */}
-          {activeTab === "resume" && (
-            <div>
-              <div className="d-flex justify-content-between mb-4">
-                <h3 className="admin-section-title">Experience Cards ({experiences.length})</h3>
-                <button className="admin-btn" onClick={addExperience}>+ NEW ROLE</button>
-              </div>
-              {experiences.length === 0 && <p className="text-muted">Aucune expérience.</p>}
-
-              {experiences.map((exp) => (
-                <div key={exp.id} className="admin-item-block mb-4">
-                  <Row>
-                    <Col md={4}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Role Title</Form.Label>
-                        <Form.Control type="text" value={exp.title || ""} onChange={(e) => updateLocal("experiences", exp.id, "title", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Company</Form.Label>
-                        <Form.Control type="text" value={exp.company || ""} onChange={(e) => updateLocal("experiences", exp.id, "company", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Date Range</Form.Label>
-                        <Form.Control type="text" value={exp.date || ""} onChange={(e) => updateLocal("experiences", exp.id, "date", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Order</Form.Label>
-                        <Form.Control type="number" value={exp.sortOrder ?? 0} onChange={(e) => updateLocal("experiences", exp.id, "sortOrder", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Description Content</Form.Label>
-                    <Form.Control as="textarea" rows={4} value={exp.description || ""} onChange={(e) => updateLocal("experiences", exp.id, "description", e.target.value)} className="admin-input" />
-                  </Form.Group>
-                  <div className="mt-3">
-                    <button className="admin-btn me-2" disabled={isBusy("experiences", exp.id)} onClick={() => saveItem("experiences", exp)}>SAVE</button>
-                    <button className="admin-btn-danger" disabled={isBusy("experiences", exp.id)} onClick={() => deleteItem("experiences", exp.id)}>DELETE ROLE</button>
+                </Form.Group>
+                <Form.Group className="mb-2">
+                  <Form.Label>Detailed Content (Markdown Supported)</Form.Label>
+                  <div data-color-mode="dark">
+                    <MDEditor
+                      value={blog.content || ""}
+                      onChange={(val) => updateLocal("blogs", blog.id, "content", val || "")}
+                      preview="edit"
+                      height={300}
+                      style={{ backgroundColor: "var(--midnight-charcoal)", border: "1px solid var(--neon-cyan)" }}
+                    />
                   </div>
+                </Form.Group>
+                <div className="mt-3 d-flex align-items-center flex-wrap gap-2">
+                  <button className="admin-btn" disabled={isBusy("blogs", blog.id)} onClick={() => saveItem("blogs", blog)}>SAVE</button>
+                  <button className="admin-btn-danger" disabled={isBusy("blogs", blog.id)} onClick={() => deleteItem("blogs", blog.id)}>DELETE ENTRY</button>
+                  <a className="ms-2" style={{ fontSize: "0.8rem" }} href={`/blog/${encodeURIComponent(blog.id)}`} target="_blank" rel="noreferrer">
+                    /blog/{blog.id}
+                  </a>
                 </div>
-              ))}
-            </div>
-          )}
-
-          {/* SKILL MATRIX TAB */}
-          {activeTab === "skills" && (
-            <div>
-              <div className="d-flex justify-content-between mb-4">
-                <h3 className="admin-section-title">Technical Proficiency ({skills.length})</h3>
-                <button className="admin-btn" onClick={addSkill}>+ NEW SKILL</button>
               </div>
-              {skills.length === 0 && <p className="text-muted">Aucune compétence.</p>}
-
-              {skills.length > 0 && (
-                <Table variant="dark" className="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Skill Label</th>
-                      <th width="130">Level (0-6)</th>
-                      <th width="110">Order</th>
-                      <th width="200">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {skills.map((skill) => (
-                      <tr key={skill.id}>
-                        <td>
-                          <Form.Control type="text" aria-label="Skill label" value={skill.label || ""} onChange={(e) => updateLocal("skills", skill.id, "label", e.target.value)} className="admin-input" />
-                        </td>
-                        <td>
-                          <Form.Control type="number" aria-label="Level" min="0" max="6" value={skill.level ?? 0} onChange={(e) => updateLocal("skills", skill.id, "level", e.target.value)} className="admin-input" />
-                        </td>
-                        <td>
-                          <Form.Control type="number" aria-label="Order" value={skill.sortOrder ?? 0} onChange={(e) => updateLocal("skills", skill.id, "sortOrder", e.target.value)} className="admin-input" />
-                        </td>
-                        <td className="d-flex gap-2">
-                          <button className="admin-btn py-1 px-2" style={{ fontSize: "0.8rem" }} disabled={isBusy("skills", skill.id)} onClick={() => saveItem("skills", skill)}>SAVE</button>
-                          <button className="admin-btn-danger py-1 px-2" disabled={isBusy("skills", skill.id)} onClick={() => deleteItem("skills", skill.id)}>DEL</button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              )}
-            </div>
-          )}
-
-          {/* PROJECTS TAB */}
-          {activeTab === "projects" && (
-            <div>
-              <div className="d-flex justify-content-between mb-4">
-                <h3 className="admin-section-title">Project Showcase ({projects.length})</h3>
-                <button className="admin-btn" onClick={addProject}>+ NEW PROJECT</button>
-              </div>
-              {projects.length === 0 && <p className="text-muted">Aucun projet.</p>}
-
-              {projects.map((proj) => (
-                <div key={proj.id} className="admin-item-block mb-4">
-                  <Row>
-                    <Col md={4}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Project Title</Form.Label>
-                        <Form.Control type="text" value={proj.title || ""} onChange={(e) => updateLocal("projects", proj.id, "title", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Category</Form.Label>
-                        <Form.Select value={proj.category || "Web Design"} onChange={(e) => updateLocal("projects", proj.id, "category", e.target.value)} className="admin-input">
-                          <option value="Web Design">Web Design</option>
-                          <option value="Full-Stack">Full-Stack</option>
-                          <option value="AI/ML">AI/ML</option>
-                        </Form.Select>
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Status</Form.Label>
-                        <Form.Select value={proj.status || "In Progress"} onChange={(e) => updateLocal("projects", proj.id, "status", e.target.value)} className="admin-input">
-                          <option value="In Progress">In Progress</option>
-                          <option value="Done">Done</option>
-                          <option value="Released">Released</option>
-                        </Form.Select>
-                      </Form.Group>
-                    </Col>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Project Link (https://...)</Form.Label>
-                        <Form.Control type="url" value={proj.link || ""} onChange={(e) => updateLocal("projects", proj.id, "link", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={1}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Order</Form.Label>
-                        <Form.Control type="number" value={proj.sortOrder ?? 0} onChange={(e) => updateLocal("projects", proj.id, "sortOrder", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Tags (Comma separated)</Form.Label>
-                    <Form.Control type="text" value={(proj.tags || []).join(", ")} onChange={(e) => handleProjectTagChange(proj.id, e.target.value)} className="admin-input" />
-                  </Form.Group>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Description</Form.Label>
-                    <Form.Control as="textarea" rows={3} value={proj.description || ""} onChange={(e) => updateLocal("projects", proj.id, "description", e.target.value)} className="admin-input" />
-                  </Form.Group>
-                  <Form.Group className="mb-2">
-                    <Form.Label>Project Image (upload or URL)</Form.Label>
-                    <div className="d-flex align-items-center gap-3 flex-wrap">
-                      <Form.Control type="text" aria-label="Image URL" value={proj.image || ""} onChange={(e) => updateLocal("projects", proj.id, "image", e.target.value)} className="admin-input flex-grow-1" style={{ minWidth: "220px", width: "auto" }} />
-                      <Form.Control type="file" aria-label="Upload image" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" disabled={isBusy("projects", proj.id)} onChange={(e) => uploadImage(e, "projects", proj.id)} className="admin-input" style={{ maxWidth: "320px" }} />
-                      {imagePreview(proj.image)}
-                    </div>
-                  </Form.Group>
-                  <div className="mt-3">
-                    <button className="admin-btn me-2" disabled={isBusy("projects", proj.id)} onClick={() => saveItem("projects", proj)}>SAVE</button>
-                    <button className="admin-btn-danger" disabled={isBusy("projects", proj.id)} onClick={() => deleteItem("projects", proj.id)}>DELETE PROJECT</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* CERTIFICATIONS TAB */}
-          {activeTab === "certs" && (
-            <div>
-              <div className="d-flex justify-content-between mb-4">
-                <h3 className="admin-section-title">Certifications ({certifications.length})</h3>
-                <button className="admin-btn" onClick={addCert}>+ NEW CERT</button>
-              </div>
-              {certifications.length === 0 && <p className="text-muted">Aucune certification.</p>}
-
-              {certifications.map((cert) => (
-                <div key={cert.id} className="admin-item-block mb-4">
-                  <Row>
-                    <Col md={3}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Certificate</Form.Label>
-                        <Form.Control type="text" value={cert.title || ""} onChange={(e) => updateLocal("certifications", cert.id, "title", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Issuer</Form.Label>
-                        <Form.Control type="text" value={cert.issuer || ""} onChange={(e) => updateLocal("certifications", cert.id, "issuer", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Date/Year</Form.Label>
-                        <Form.Control type="text" value={cert.date || ""} onChange={(e) => updateLocal("certifications", cert.id, "date", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Status</Form.Label>
-                        <Form.Select value={cert.status || "completed"} onChange={(e) => updateLocal("certifications", cert.id, "status", e.target.value)} className="admin-input">
-                          <option value="completed">Completed</option>
-                          <option value="ongoing">Ongoing</option>
-                        </Form.Select>
-                      </Form.Group>
-                    </Col>
-                    <Col md={2}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Verify URL (Opt)</Form.Label>
-                        <Form.Control type="url" value={cert.link || ""} onChange={(e) => updateLocal("certifications", cert.id, "link", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                    <Col md={1}>
-                      <Form.Group className="mb-2">
-                        <Form.Label>Order</Form.Label>
-                        <Form.Control type="number" value={cert.sortOrder ?? 0} onChange={(e) => updateLocal("certifications", cert.id, "sortOrder", e.target.value)} className="admin-input" />
-                      </Form.Group>
-                    </Col>
-                  </Row>
-                  <div className="mt-3">
-                    <button className="admin-btn me-2" disabled={isBusy("certifications", cert.id)} onClick={() => saveItem("certifications", cert)}>SAVE</button>
-                    <button className="admin-btn-danger" disabled={isBusy("certifications", cert.id)} onClick={() => deleteItem("certifications", cert.id)}>DELETE CERT</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </Container>
     </div>

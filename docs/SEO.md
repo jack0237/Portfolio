@@ -182,7 +182,7 @@ Slugs (P2) : champ facultatif `slug` écrit par n8n, puis route `/blog/[id]/[slu
 | Ancienne URL | Nouvelle URL | Code | Remarque |
 |---|---|---|---|
 | `/`, `/projects`, `/resume`, `/blog`, `/blog/[id]` | inchangées | 200 | Aucune redirection |
-| `/certifications` | `/resume#certifications` | 308 (`permanent: true` dans Next.js, traité comme un 301 par Google) | Si CV et certifications fusionnent, comme le prévoit le brief |
+| `/certifications`, `/en/certifications` | `/resume`, `/en/resume` | 308 (`permanent: true` dans Next.js, traité comme un 301 par Google) | CV et certifications fusionnés ; sans ancre depuis le lot 3 (2026-12-05) : aucune certification publiée, la section est absente |
 | `blog.jack0237.com/` | `https://jack0237.com/blog` | 308 | Option A |
 | `blog.jack0237.com/[id]` | `https://jack0237.com/blog/[id]` | 308 | Option A |
 | `www.jack0237.com/*` | `https://jack0237.com/*` | 308 | DNS `www` à créer + domaine ajouté dans Vercel |

@@ -1,0 +1,148 @@
+/* Blog et article (DESIGN.md 8). La liste réutilise la bande de page (globals.css) et les lignes à filets
+   du Blog de l'Accueil (home.css) ; ce fichier ajoute la bande courte de l'article et son corps. */
+
+.blog-list { padding-block: var(--section-pad); }
+
+/* ---------- Article : bande jaune courte ---------- */
+.article-band__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  margin-bottom: var(--space-4);
+}
+.article-band__meta { margin-top: var(--space-4); }
+
+/* ---------- Article : corps sur papier, colonne de 680 px ---------- */
+.article { padding-block: var(--section-pad); }
+.article > * { max-width: var(--measure-read); }
+
+/* Couverture : seulement une vraie image, bordure encre 2 px */
+.article__cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-9);
+  overflow: hidden;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+}
+.article__cover img { object-fit: cover; }
+
+.prose {
+  font-size: var(--text-body);
+  line-height: var(--leading-prose);
+  overflow-wrap: break-word;
+}
+.prose > * + * { margin-top: var(--space-5); }
+.prose h2,
+.prose h3 { line-height: var(--leading-prose-h); }
+.prose h2 { font-size: var(--text-prose-h2); }
+.prose h3 { font-size: var(--text-prose-h3); }
+.prose h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+}
+.prose > h2 { margin-top: var(--space-9); }
+.prose > h3 { margin-top: var(--space-7); }
+.prose > h4 { margin-top: var(--space-6); }
+.prose > :is(h2, h3, h4) + * { margin-top: var(--space-3); }
+.prose > :first-child { margin-top: 0; }
+
+/* Listes : puces carrées encre de l'Accueil, numéros pour les listes ordonnées */
+.prose ul,
+.prose ol { padding-left: var(--space-6); }
+.prose ul { list-style: none; }
+.prose ul > li { position: relative; }
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-6) + var(--space-1));
+  top: calc(var(--leading-prose) * 0.5em - var(--bullet) / 2);
+  width: var(--bullet);
+  height: var(--bullet);
+  background: var(--color-ink);
+}
+.prose li + li,
+.prose li > :is(ul, ol) { margin-top: var(--space-2); }
+.prose li > p + p { margin-top: var(--space-2); }
+
+/* Liens : encre, soulignés 1 px (socle), aucun jaune dans le texte courant */
+.prose a { overflow-wrap: anywhere; }
+
+/* Code : pile mono système 15 px, fond blanc, filet, rayon 6, défilement horizontal */
+.prose code {
+  font-size: var(--text-small);
+  padding: 0.1em 0.3em;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+}
+.prose pre {
+  padding: var(--code-pad);
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  tab-size: 2;
+}
+.prose pre code {
+  padding: 0;
+  font-size: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  white-space: pre;
+}
+
+/* Citations : filet gauche jaune, texte droit encre */
+.prose blockquote {
+  padding-left: var(--space-5);
+  border-left: var(--quote-rule) solid var(--color-brand);
+}
+.prose blockquote > * + * { margin-top: var(--space-3); }
+
+.prose img {
+  border-radius: var(--radius-sm);
+}
+.prose hr {
+  margin-block: var(--space-9);
+  border: 0;
+  border-top: var(--border);
+}
+
+/* Tableaux (GFM) : défilement horizontal dans leur conteneur */
+.prose__table { overflow-x: auto; }
+.prose table {
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+.prose :is(th, td) {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th { font-weight: var(--weight-strong); }
+
+/* ---------- Fin d'article : note de production et liens, filet au-dessus ---------- */
+.article__end {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding-top: var(--space-7);
+  border-top: var(--border);
+}
+.article__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+.article__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}

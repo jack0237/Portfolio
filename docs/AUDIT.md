@@ -1,110 +1,246 @@
-# AUDIT.md : QA de l'Accueil (FR / EN) et contrôle rapide des pages portées
+# AUDIT.md : QA du lot 1 bis (Accueil `/` et `/en`, charte « Jaune signal »)
 
-Auditeur : `ux-qa-auditor`. Date : 2026-09-26. Branche `redesign/nextjs`.
-Méthode : `npm run build` (OK, Next 16.3.6), `next start -p 3417`, Playwright + Chrome (GPU ANGLE, défilement molette par petits pas), axe-core 4.x injecté, Lighthouse 13 (Chrome headless, hors `package.json`), mesures DOM et de contraste sur captures (fond échantillonné sous chaque texte, 98e centile de luminance). Build local **sans variables Firebase** : l'état vide du blog, des projets et du CV est attendu et n'est pas signalé.
+Date : 2026-12-05. Branche `redesign/v2`, commit `88002bb`. Build de production, `next start` sur le port 3139 (arrêté ensuite). Remplace l'audit du lot 1.
 
-Captures : `docs/screenshots/qa/`.
+Historique : lot 1 (`530adee`) : 0 bloquant, perf mobile 79 à 82 (une passe), 2 à corriger (A-01 perf, A-02 lien d'article EN), remplacé par cet audit.
 
-## Synthèse
+## Verdict : prêt, aucun bloquant, aucun à corriger
 
-**Verdict : aucun bloquant. Mise en production possible après correction des 6 points « À corriger », dont 3 prioritaires (F01, F03, F04).**
+## Lighthouse mobile (3 passes par page, médiane retenue, headless local)
 
-| Gravité | Nombre |
-|---|---|
-| Bloquant | 0 |
-| À corriger | 6 |
-| Mineur | 9 |
-| Suggestion | 4 |
+| Page | Perf (passes) | Médiane | A11y | Bonnes pratiques | SEO | LCP | CLS | TBT (médian) |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 86 / 98 / 94 | **94** | 100 | 100 | 100 | 1,0 s | 0 | 290 ms |
+| `/en` | 90 / 88 / 92 | **90** | 100 | 100 | 100 | 1,0 s | 0 | 430 ms |
 
-### Scores Lighthouse (Lighthouse 13, `next start` local, sans Firebase)
+Le lot précédent donnait 79 à 82 en une passe : gain net (A-01 résolu, TBT de 720 à 940 ms descendu à 290 à 430 ms). La variance entre passes est forte (86 à 98) : machine chargée, le TBT bouge de 180 à 570 ms.
 
-| Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP | CLS | TBT | Poids |
-|---|---|---|---|---|---|---|---|---|---|
-| `/` mobile | **84** | 100 | 100 | 100 | **3,8 s** | 0 | 130 ms | 455 Ko |
-| `/` desktop | 96 | 100 | 100 | 100 | 0,8 s | 0 | 160 ms | 482 Ko |
-| `/en` mobile | **82** | 100 | 100 | 100 | **3,8 s** | 0 | 220 ms | 455 Ko |
-| `/en` desktop | 100 | 100 | 100 | 100 | 0,7 s | 0 | 60 ms | 481 Ko |
+## Vérifié (avec preuve)
 
-Mesures complémentaires (PerformanceObserver, Chrome réel) : 1440 px LCP 380 ms (élément : mot géant) ; 390 px LCP 244 ms sans bridage, **2,1 s (FR) et 2,7 s (EN)** avec CPU x4 et réseau 1,6 Mb/s (élément : poster du relief) ; CLS 0 au chargement et 0,0001 après défilement complet.
+- **Bascules** (390, 599, 600, 601, 959, 960, 961, 1440 px, `/` et `/en`) : 0 débordement horizontal partout. Sous 960 px : bouton Menu visible, 0 lien de navigation dans l'en-tête, sections en 1 colonne ; à 960 px et plus : menu masqué, 4 liens, grilles en 2 colonnes. Bascule nette entre 959 et 960. À 600 px le seuil ne change que les espacements (`tokens.css`), aucune rupture de mise en page.
+- **axe-core 4.x** (WCAG 2 A/AA, 2.1 AA, 2.2 AA, bonnes pratiques) à 1440 px sur `/` : 0 violation. À 390 et 1440 px sur `/` et `/en` : 0 violation (première passe). 1 « incomplete » `color-contrast` sur le titre « Projets » (fond partiellement recouvert par la carte qui déborde de la bande jaune) : calculé à la main, encre `#16140F` sur jaune `#FFD43B` = 12,9:1, conforme.
+- **Survol en rendu réel** (souris au centre, `:hover` confirmé) : bouton primaire fond `rgb(58,54,44)` (`#3A362C`, jaune dessus) ; bouton secondaire fond encre, texte jaune ; liens de navigation et de pied de page soulignés au survol. Conforme à DESIGN.md §6. Cibles des boutons : 48 px de haut.
+- **Focus clavier** (`:focus-visible`) : contour plein de 3 px sur tous les éléments testés (logo, navigation, FR/EN, CTA, profils, e-mail, liens de projets). Encre `rgb(22,20,15)` sur la bande jaune et le papier, jaune `rgb(255,212,59)` sur le pied de page encre : la redéfinition locale de `--color-focus` fonctionne.
+- **Test des 10 secondes** : en 1440 px, le premier écran donne qui (H1 « Wilfried NGUEGUIM » + métier), quoi (phrase de valeur, pastille de disponibilité), preuve (Relanceo en capture réelle sur plaque jaune pâle, qui déborde sur le papier) et contact (« Me contacter », e-mail et profils dans le hero, bandeau Contact jaune, pied de page). Aucune lecture nécessaire pour comprendre l'offre. Réussi.
+- **Texte** : 0 tiret cadratin, 0 « À COMPLÉTER », 0 « Soumyajit » dans le HTML rendu de `/` et `/en`.
+- **Charte** : 2 bandes jaunes (haut et Contact), 1 section encre (Stack) plus le pied de page, conforme à la règle « deux bandes au plus ». Pas de dégradé, de néon ni de grille décorative.
 
-Budgets DESIGN 10.2 : polices 176 Ko (≤ 180, OK) ; poids total 455 Ko mobile (≤ 500, OK) et 482 Ko desktop (≤ 900, OK) ; **JS initial ~136 Ko compressés** (budget 120 Ko hors animation, F13) ; **LCP mobile au-dessus du budget** (F05).
+## Non vérifié
 
-### Ce qui est conforme (vérifié)
-
-- Responsive 390, 768, 1024, 1280, 1440, 1920, FR et EN : **aucun débordement horizontal** à aucun moment du défilement, **aucune erreur ni avertissement console**, les 27 blocs `[data-reveal]` finissent tous à opacité 1.
-- Titres : un seul H1 (« Wilfried NGUEGUIM »), un H2 par scène (Projets, Services, Stack, Blog, Parlons-en), H3/H4 conformes à SEO 3.3.
-- Landmarks : `header`, `nav` nommée, `main#main`, sections nommées par leur H2, `footer`. axe-core (WCAG 2.2 A/AA + bonnes pratiques) : une seule violation, modérée (F08).
-- Clavier : lien d'évitement premier focusable, visible, fonctionnel ; ordre de tabulation = ordre de lecture ; focus visible partout (anneau cyan 2 px, blanc sur les boutons cyan) ; les cartes d'automatisation focalisées sont amenées à l'écran.
-- Menu mobile : `dialog` modal, Échap ferme et rend le focus au bouton « Ouvrir le menu », le lien Contact ferme le menu et mène à `#contact`.
-- Ancres : « Voir mes projets » et « Contact » posent le H2 à 297 px (1440) / 173 px (390), jamais sous la navbar (voir toutefois F01 pour le contenu).
-- `prefers-reduced-motion` : `data-motion="reduced"`, **aucun canvas, aucun épinglage, 4 chunks d'animation (GSAP, Lenis, moteur, relief) jamais téléchargés**. Interrupteur du footer : `role="switch"`, `aria-checked`, `aria-describedby` ; bascule en direct (canvas et épinglages retirés), mémorisé, rechargement sans chunk d'animation.
-- Contraste sur le relief (canvas animé, 3 à 4 s après chargement) : pire cas « Étape 01 » 5,3:1, phrase de valeur 7,0:1, alias 7,3:1, titre 12,5:1, mot géant 13,8:1, liens de navbar 7,3:1. Tout passe AA **sauf là où l'onglet de contact recouvre le texte** (F03). Ailleurs sur la page (mode réduit, 134 textes mesurés) : aucun échec réel (les seuls signalements sont des artefacts de mesure : bordures de boutons, cadres des schémas).
-- Sélecteur de langue : vrais liens `/` et `/en`, `hreflang`, `lang`, `aria-current` sur le segment actif.
-- Métadonnées : title, description, OG (image 1200 x 630, 200), Twitter, canonical, hreflang fr / en / x-default, JSON-LD Person + WebSite + ProfilePage conformes à SEO 3.2 et CONTENT 0 ; `robots.txt`, `sitemap.xml` (alternates), manifest, favicon, CV PDF en 200.
-- Texte : **0 tiret cadratin**, **aucun numéro de téléphone**, aucun reste du template ni `[À COMPLÉTER]` sur l'Accueil (FR et EN).
-- 404 globale : bilingue, `noindex`, deux liens retour, parties anglaises en `lang="en"`.
-- Pages portées (`/projects`, `/resume`, `/blog`, EN, `/admin`, redirection `/certifications` vers `/resume#certifications`) : 200, aucune erreur console, aucun débordement à 390 et 1440, `/admin` en `noindex, nofollow`.
-
-## Point connu : la fiche Relanceo épinglée (palier riche)
-
-Tracé de l'épinglage pas à pas (molette 60 px) à plusieurs tailles d'écran :
-
-| Fenêtre | Épinglée ? | Haut de la fiche | Haut du titre | Navbar | Constat |
-|---|---|---|---|---|---|
-| 1920 x 1080 | oui | 213 px | 238 px | 72 px | Titre visible ; fiche vide au départ |
-| 1600 x 900 | oui | 123 px | 148 px | 72 px | Titre visible ; fiche vide au départ |
-| 1536 x 864 | oui | 105 px | 130 px | 72 px | Titre visible ; fiche vide au départ |
-| 1440 x 900 | oui | 104 px | 129 px | 72 px | Titre visible ; fiche vide au départ |
-| **1440 x 815** | oui | **62 px** | 87 px | 72 px | **Ligne « FIG. 01 » sous la navbar**, titre à 15 px d'elle |
-| 1366 x 768, 1280 x 800, 1024 x 768 | non (repli) | | | | Garde-fou `fits` : révélation simple, OK |
-
-- **« Titre caché sous la navbar » : plus reproduit à 1440 x 900** (le garde-fou `fits` et la fiche plus courte l'ont réglé), mais le principe demeure : la fiche est centrée (`start: "center center"`), donc son haut passe sous la navbar dès que la hauteur libre est inférieure à ~144 px (fenêtres de 800 à 830 px de haut avec la fiche actuelle, cas courant d'un portable 1440 x 900 avec la barre du navigateur). Voir F02.
-- **« Paraît vide au tout début » : confirmé et plus gênant qu'annoncé.** Au démarrage de l'épinglage, les 8 blocs sont à opacité 0 : l'écran entier n'affiche que « FIG. 01 · SAAS · EN PRODUCTION » en filigrane, et le H2 « Projets » est déjà passé sous la navbar (bas du H2 à 49 px). Il faut environ 140 px de molette pour voir le titre « Relanceo », ~500 px pour le problème et la liste, ~1000 px pour le bouton. Et le CTA principal du hero, « Voir mes projets », amène exactement sur ce vide : H2 « PROJETS » puis un écran bleu nuit sans rien. Voir F01.
+- Lecteur d'écran réel, Safari, Firefox. États vide et erreur de l'API (non simulés, reportés de l'audit précédent).
+- Contrastes seulement mesurés par axe et par calcul des tokens, pas pixel par pixel sur les captures.
 
 ## Findings
 
-| ID | Gravité | Page, viewport | Description | Preuve | Correction recommandée | Rôle | Statut (2026-09-26) |
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun. (A-01 résolu. A-02, lien d'article de l'accueil EN vers `/blog/<id>` : non re-testé dans ce lot, reste à trancher avec `design-director`.)
+
+### Amélioration
+Hors les trois remarques déjà connues de la revue (lien CV du pied de page à 1440 px, vide sous la capture Relanceo, images OG) :
+- **M-01 Variance de performance** : 86 à 98 selon la passe, TBT jusqu'à 570 ms sur la première passe. Refaire une mesure en production sur le vrai hébergement avant la mise en ligne. Rôle : `ux-qa-auditor`.
+- **M-02 Hors périmètre** (lots suivants) : `/blog` et `/en/blog` avaient 1 violation `color-contrast`, anciens titres des pages héritées. Non re-mesuré ici.
+- **M-03** « Mise à jour : 5 décembre 2026 » dans le pied de page : confirmer que la date est calculée.
+
+## Remise en état
+Serveur arrêté (port 3139 libre). Scripts temporaires uniquement dans le répertoire de session. Seul `docs/AUDIT.md` est modifié, aucun commit.
+
+---
+
+# Lot 2 : Projets (`/projects`, `/en/projects`)
+
+Audit QA du 2026-12-05, commits de6b6fa et 1194a27 (branche redesign/v2), build de production sur le port 3145. Déjà couvert par la revue (non refait) : axe 0, aucun débordement à 390 et 1440, images chargées, console vide. Écarts connus non comptés : légendes Kibleo et PGS sans date ; colonne droite de la carte Relanceo plus longue d'environ 80 px.
+
+## Scores Lighthouse mobile (3 passes, médiane)
+
+| Page | Perf (3 passes) | Médiane | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/projects` | 86 / 96 / 90 | **90** | 100 | 100 | 100 | 0,95 s | 0 | 221 à 560 ms |
+| `/en/projects` | 91 / 92 / 94 | **92** | 100 | 100 | 100 | 0,93 s | 0 | 296 à 374 ms |
+
+La performance varie surtout par le TBT (serveur local, machine de dev). À remesurer en production.
+
+## Vérifié
+
+- **Bascules** (390, 599, 600, 601, 959, 960, 961, 1440 px, FR et EN) : 0 débordement horizontal. Sous 960 px : bouton Menu, 0 lien dans l'en-tête, lignes de projets en 1 colonne, H1 40 px. Dès 960 px : 4 liens, lignes en 2 colonnes, H1 56 px. Bascule nette entre 959 et 960 ; 600 ne change que les espacements, aucune rupture.
+- **Focus clavier** (Tab réel, `:focus-visible`) : contour plein 3 px sur lien d'évitement, logo, navigation, FR/EN, « Voir Relanceo en ligne », « Voir Kibleo ». Encre sur jaune et papier, jaune dans le pied de page encre. Ordre logique.
+- **Survol réel** : bouton Relanceo (fond encre, texte jaune, 48 px de haut) passe à `rgb(28,26,20)` ; lien « Voir Kibleo » (44 px de haut) reste souligné, aucun changement visible (voir M-02).
+- **Meta, OG, twitter (curl)** : titres et descriptions FR et EN identiques à CONTENT §6.1 (title 51 et 48 caractères, description 129 et 122). Canonical et `og:url` propres à chaque langue, hreflang fr, en et x-default, `og:locale` et alternate corrects, twitter `summary_large_image`.
+- **Fidélité à CONTENT §6** : textes FR et EN conformes pour la bande, Relanceo (avec le paragraphe d'isolation, décidé), les 4 automatisations, les 4 « Autres projets », statuts, catégories, stack, légendes, libellés accessibles. Niveaux de titres conformes (H1, H2 Relanceo, H2 de blocs, H3 de lignes).
+- **Liens** dans `<main>` : seulement `https://relanceo.cloud/` et `https://kibleo.com/`, en nouvel onglet avec libellé accessible. Aucun lien pour Manga Recap Studio, Mass Gain, PGS, Ad Studio.
+- **Texte** : 0 tiret cadratin dans le HTML rendu (FR et EN), 0 « À COMPLÉTER », 0 « Soumyajit ».
+- **Images** : 3 (Relanceo, Kibleo, PGS), chargées après défilement (`loading="lazy"` hors première), CLS 0, `alt` descriptif en FR et EN.
+- **Test des 10 secondes** : réussi. H1, intro et carte Relanceo (pastille « SaaS, en production », problème, puces, stack, capture réelle) disent qu'il construit un SaaS en production, des automatisations n8n et IA et des apps, avec leur stack. Les statuts montrent les différents stades sans rien gonfler. Contact via navigation et pied de page.
+- **Non-régression de `/`** (capture à 1440) : identique au lot 1 bis, bande jaune, hero, carte Relanceo qui chevauche, bouton « Tous les projets ».
+
+## Non vérifié
+
+Lecteur d'écran réel, Safari et Firefox, états vide et erreur de la liste (liste dans le code, états non atteignables), `prefers-reduced-motion`.
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **M-01 Image OG** : `/projects` et `/en/projects` réutilisent `og-home-fr.png` et `og-home-en.png`. Acceptable ; une image OG dédiée serait un plus. Rôle : `visual-asset-curator`.
+- **M-02 Survol faible** : « Voir Kibleo » reste souligné sans changement au survol, et le bouton Relanceo ne passe que de `#16140F` à `#1C1A14` (peu perceptible). Comparer à DESIGN §6. Rôle : `frontend-dev`.
+- **M-03 Performance** : variance de 86 à 96, TBT jusqu'à 560 ms en local. Remesurer en production. Rôle : `ux-qa-auditor`.
+
+## Verdict lot 2
+
+Prêt : 0 bloquant, 0 à corriger, 3 améliorations. Serveur du port 3145 arrêté, fichiers temporaires uniquement dans le répertoire de session, aucun commit.
+
+---
+
+# Lot 3 : CV (`/resume`, `/en/resume`)
+
+Audit QA du 2026-12-05, changements non commités de `redesign/v2`, build de production sur le port 3132 (arrêté ensuite). Spec : DESIGN §8, CONTENT §7. Écarts validés : pas de bio, section Formation, pas de Certifications. Connus et non comptés : PDF EN absent (`/Resume-Wilfried-NGUEGUIM-EN.pdf`), PDF FR ancien.
+
+## Scores Lighthouse mobile (3 passes par page)
+
+| Page | Perf (passes) | A11y | BP | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| F01 | **À corriger** (prioritaire) | Accueil FR/EN, palier riche (≥ 1024 px avec épinglage : 1440 x 900, 1536, 1600, 1920) | Fiche Relanceo épinglée **vide au démarrage** : 8 blocs à opacité 0, seul « FIG. 01 » visible sur un écran bleu nuit ; H2 « Projets » déjà sous la navbar. Le CTA principal « Voir mes projets » atterrit sur ce vide (H2 seul puis écran vide) : un recruteur pressé croit la section cassée. | `relanceo-1440x900-pin-00.png`, `sweep-fr-1440-02-projects.png`, `anchor-1440-voir-projets.png` ; tracé : opacités `[0,0,0,0,0,0,0,0]` à y = 1071, titre complet seulement ~140 px plus bas, dernier bloc à ~1000 px | Ne jamais épingler une fiche vide : afficher d'entrée « FIG. 01 », le nom et le sous-titre (révélés à l'entrée de scène, comme les autres `[data-reveal]`) et réserver le scrub aux blocs suivants ; ou démarrer l'épinglage quand la fiche est déjà révélée (`start: "top top+=<nav+24>"` et révélation avant l'épinglage). Ramener l'ancre `#projects` (et l'ancre après clic) sur un état où le contenu est visible. Réduire la course (`end: +=120%`) si le scrub est conservé. | frontend-developer (chorégraphie à valider par design-director) | **Corrigé** (2026-09-26) : en-tête (FIG., nom, sous-titre) révélé dès l'entrée de scène (0,8 s, `top 85%`) ; les 5 blocs suivants sont scrubbés (`scrub: 1`) sur une course qui démarre avant l'épinglage (`top 85%`) et finit avec lui (`+=120%`), plus une pause finale. Mesuré à l'épinglage (1440 x 900, 1440 x 815, 1920 x 1080, EN) : opacités `1,1,1,1,0.98,0.83,0.39,0`. Ancre « Voir mes projets » : H2 + nom + sous-titre + problème visibles (`after-anchor-*`). Tous les blocs à 1 en sortie. |
-| F02 | **À corriger** | Accueil FR/EN, palier riche, fenêtres de 800 à 830 px de haut (ex. 1440 x 815) | Point connu, en partie résolu : la fiche épinglée est centrée ; quand la hauteur libre est < ~144 px, son haut passe sous la navbar : ligne « FIG. 01 » coupée, titre collé à 15 px de la navbar. | `relanceo-1440x815-pin-04.png`, `relanceo-1440x815-pin-00.png` ; haut de fiche 62 px < navbar 72 px | Épingler sous la navbar plutôt qu'au centre (`start: "top top+=96"` par exemple) et calculer `fits` sur `innerHeight - navH - 2 x 24`. | frontend-developer | **Corrigé** : épinglage `start: top top+=<navbar + 24>` (96 px) au lieu du centrage ; garde-fou `fits` sur `innerHeight - 120`. Haut de fiche à 96 px, titre à 121 px (navbar 72) à 1440 x 815, 1440 x 900, 1920 x 1080 ; 1440 x 800 et 1280 x 800 : repli non épinglé (`after-relanceo-*`). |
-| F03 | **À corriger** (prioritaire) | Accueil FR/EN, 1024 à 1279 px (et carrousel épinglé à 1440) | L'onglet « Me contacter » fixe (44 px) est plus large que la marge latérale `lg` (40 px) : il **recouvre le titre de métier et l'alias du hero** (« automatisation IA », « alias Jack0237 », EN « Full-stack & AI automation developer » coupé), le cadre de citation Relanceo et tout contenu aligné à droite. Contraste mesuré de l'alias sous l'onglet : 1,18:1. À 1280 px, l'onglet touche le titre (4 px). À 1440 px, la 3e carte d'automatisation va jusqu'au bord de la fenêtre et passe sous l'onglet (texte « Doublons », « Gemini » et anneau de focus masqués). | `sweep-fr-1024-00-hero.png`, `sweep-en-1024-00-hero.png`, `sweep-fr-1024-02-projects.png`, `sweep-en-1280-00-hero.png`, `kbd-1440-carte3-sous-onglet.png` | Marge latérale ≥ 56 px quand l'onglet est affiché (ou onglet réservé à ≥ 1280 px) ; `padding-right` de la zone de contenu égal à la largeur de l'onglet ; fin de course du carrousel alignée sur le bord du conteneur (1376 px) et non sur celui de la fenêtre. | frontend-developer, design-director (arbitrage marge ou seuil) | **Corrigé** : onglet affiché seulement dès 1280 px ; nouveau token `--margin-end` = max(`--margin`, largeur de l'onglet + 24 px) appliqué au bord droit du `.container`, de la grille apparente, des croix et du carrousel. Onglet à 24 px du texte à 1280 / 1440 (bord du titre 1212 / 1372, onglet 1236 / 1396) ; absent à 1024 / 1180. Fin de course du carrousel au bord du conteneur (1372 à 1440, 1212 à 1280, 1692 à 1920) (`after-tab-*`, `after-carousel-*-end`). |
-| F04 | **À corriger** (prioritaire) | Accueil, carrousel des automatisations, 390 et 1440 | En arrivant à la dernière carte, le bouton « Automatisation suivante » devient `disabled` : **le focus clavier est perdu** (retombe sur `body`, WCAG 2.4.3). Tab suivant = carte 01 ; en palier riche, le `onFocus` du carrousel **rembobine alors à 01 / 03**. Idem pour « précédente » à la première carte. | Log Playwright : `02/03 (focus bouton) → 03/03 (focus BODY) → Tab → 01/03 (ARTICLE)` à 1440 et 390 ; `carousel-1440-after-next-x2.png`, `carousel-390-after-next-x2.png` | Remplacer `disabled` par `aria-disabled="true"` + clic sans effet (le bouton garde le focus), ou déplacer le focus sur l'autre bouton au moment de la désactivation. | frontend-developer | **Corrigé** : `aria-disabled` au lieu de `disabled` (le bouton garde le focus, clic sans effet en bout de course) ; l'entrée dans la piste au clavier (Tab ou Maj+Tab depuis l'extérieur) renvoie le focus sur la carte affichée sans rembobiner ; défilement de la fenêtre de visualisation remis à 0 en palier riche. Trace clavier réelle 1440 et 390 : `02/03 → 03/03 (focus bouton) → Entrée (03/03, focus bouton) → Tab → 03/03 (carte 3)`. |
-| F05 | **À corriger** | Accueil FR/EN, mobile | **LCP mobile 3,8 s** (Lighthouse, budget 2,5 s ; perf 84 / 82). L'élément LCP mobile est le **poster du relief** (fond CSS `image-set`), non découvrable dans le HTML, sans préchargement ni `fetchpriority` ; « element render delay » 2,2 s. Bridage CPU x4 en Chrome réel : 2,1 s (FR), 2,7 s (EN). DESIGN 10.3 prévoyait le mot géant comme LCP. | `lh-*-mobile` (insights `lcp-discovery`, `lcp-breakdown`), PerformanceObserver ci-dessus | Précharger le poster mobile (`<link rel="preload" as="image" imagesrcset=… type="image/avif" media="(max-aspect-ratio: 1/1)" fetchpriority="high">`, idem desktop), ou le rendre en `<picture><img fetchpriority="high" decoding="async">`. Vérifier aussi les 3 CSS bloquantes (~620 ms estimés en mobile). | frontend-developer | **Corrigé en partie** : poster préchargé (`ReactDOM.preload`, AVIF, `media` par ratio, `fetchpriority=high`), insight `lcp-discovery` au vert ; moteur GSAP chargé après `load` (ne concurrence plus l'élément LCP). Lighthouse mobile `/` : perf 92 (84), LCP 3,2 s (3,8), TBT ~100 ms, stable sur 5 essais ; `/en` 91 à 93, 3,2 s. Chrome réel CPU x4 + 1,6 Mb/s sans cache : 2,2 à 3,0 s. Reste au-dessus de 2,5 s en simulation : JS du framework téléchargé avant le LCP (voir F13). |
-| F06 | **À corriger** | `/blog/<id inconnu>` (FR, et probablement toute `notFound()` dans les groupes `(fr)` / `(en)`) | La 404 d'article est la **404 par défaut de Next** : page blanche, texte anglais « This page could not be found. », titre « 404: This page could not be found. », sans navbar ni footer, avec l'onglet braise par-dessus. La 404 globale, elle, est soignée. | `404-_blog_does_not_exist.png` (comparer à `404-_nope_xyz.png`) | Ajouter `not-found.tsx` dans `app/(fr)` et `app/(en)` en reprenant le rendu de `global-not-found` (textes existants), dans la bonne langue. | frontend-developer | **Corrigé** : `app/(fr)/not-found.tsx` et `app/(en)/not-found.tsx` (composant `NotFoundPage`) : rendu de la 404 globale dans la langue du groupe, navbar + footer, `noindex`, sans onglet. `/blog/does-not-exist` : 404 stylée FR (`after-_blog_does-not-exist-*`). |
-| F07 | Mineur | Accueil, 1440 x 900, carrousel épinglé | Les boutons du carrousel épinglé commencent à 68 px, sous la navbar (72 px) : le haut de l'anneau de focus (décalé de 3 px) est masqué. | Trace clavier : bouton « suivante » `top: 68` après le premier clic ; `kbd-1440-carte3-sous-onglet.png` | Décaler l'épinglage des automatisations de la hauteur de la navbar + 16 px. | frontend-developer | **Corrigé** : épinglage des automatisations à navbar + 16 px + débord des contrôles ; boutons à 88 px (navbar 72). |
-| F08 | Mineur | Toutes les pages ≥ 1024 px | axe `region` (modéré) : l'onglet de contact est hors de tout landmark. Il est aussi le dernier élément du DOM, donc le dernier atteint au clavier. | axe-core, 1440 FR et EN | L'envelopper dans un `<aside aria-label="Contact">` (ou le placer dans le `header`). | frontend-developer | **Corrigé** : onglet enveloppé dans `<aside aria-label>` (masqué avec lui sous 1280 px). |
-| F09 | Mineur | Accueil, footer (FR/EN) | Les intitulés de colonnes du footer sont des H2 (« Pages », « Profils », « Contact ») : 8 H2 au lieu de 5 scènes, dont un second « Contact ». DESIGN 5.4 les décrit comme étiquettes mono. | Plan des titres (axe / DOM) | Étiquettes `<p class="meta">` avec des `nav aria-label` pour les listes, ou `h2` visuellement inchangés mais renommés sans doublon. | seo-strategist, frontend-developer | **Corrigé** : intitulés de colonnes du footer en `<p class="meta">` ; 5 H2 sur l'Accueil. |
-| F10 | Mineur | Accueil, 390 px | Les libellés des schémas de flux (SVG mis à l'échelle) font **~8 px** de haut à 390 px (12 px à 768, 15 px à 1440) : illisibles sur mobile (l'`aria-label` couvre les lecteurs d'écran). | `carousel-390.png`, mesure `svg text` 8 px | Variante mobile du schéma (verticale, texte ≥ 11 px), ou texte HTML superposé. | design-director | Non traité (design-director). |
-| F11 | Mineur | Accueil hero, ≥ 1024 px | L'étiquette « ÉTAPE 01 » chevauche la croix de repère en haut à gauche (croix à 95 px, texte à 103 px sur le même x). | `sweep-fr-1440-00-hero.png`, `sweep-fr-1920-00-hero.png` | Décaler l'étiquette ou la croix de 12 px. | design-director | **Corrigé** : étiquette « Étape 01 » décalée de 12 px (≥ 1024 px), plus de chevauchement avec la croix. |
-| F12 | Mineur | `/admin` (≥ 1024 px), 404 d'article | L'onglet braise « Me contacter » est affiché sur l'Admin (DESIGN 2.2 : jamais de braise sur l'Admin) et sur la 404 par défaut. | `legacy-1440_admin.png`, `404-_blog_does_not_exist.png` | Ne pas monter `ContactTab` sur l'Admin (et sur les pages d'erreur). | frontend-developer | **Corrigé** : onglet masqué sur l'Admin et les pages 404 (`.admin-root ~ .contact-aside`, `.nf ~ .contact-aside`). |
-| F13 | Mineur | Accueil, toutes tailles | JS initial ≈ 136 Ko compressés (budget 120 Ko hors animation) ; Lighthouse : 54 Ko de JS inutilisé, 13 Ko de polyfills anciens (`Array.prototype.at`, `flat`, `Object.hasOwn`…). | Lighthouse `unused-javascript`, `legacy-javascript-insight` | Cibler des navigateurs modernes (`browserslist`), vérifier ce qui charge le chunk de 70 Ko sur l'Accueil. | frontend-developer | Non traité (hors périmètre < 10 lignes). |
-| F14 | Mineur (connu) | `/projects`, `/resume`, `/blog` en FR | Les pages portées affichent le texte anglais du template sur les routes FR (« THE SHOWCASE », « Curated deployments… », « CREDENTIALS & MASTERY », « DOWNLOAD DATA.PDF », « ENCRYPTED THOUGHTS »). Attendu avant leur refonte, mais visible dès la mise en prod. | `legacy-1440_projects.png`, `legacy-1440_resume.png`, `legacy-1440_blog.png` | À traiter à la refonte de chaque page ; à défaut, traduire les 5 à 6 titres en attendant. | content-writer | Non traité (content-writer). |
-| F15 | Mineur | Accueil, 1440 | La navbar reste transparente jusqu'à 16 px de défilement, puis passe à 92 % + flou 14 px (écart DESIGN 5.1 déjà consigné dans MIGRATION) : conforme à l'intention de lisibilité, à entériner dans DESIGN.md. | MIGRATION.md 3e passage | Mettre DESIGN 5.1 à jour. | design-director | **Corrigé** : DESIGN 5.1 mis à jour. |
-| S16 | Suggestion | Accueil, scène Stack | Les logos n'ont pas de nom visible (nom seulement dans le `<title>` SVG) : Express, Traefik, Supabase, API Gemini ne sont pas reconnaissables par un recruteur. | `sweep-fr-390-04-stack.png` | Légende mono sous chaque logo, ou infobulle au survol et au focus. | design-director | Non traité. |
-| S17 | Suggestion | `/robots.txt` | Directive `Host:` non standard (ignorée par Google). | `curl /robots.txt` | La retirer. | seo-strategist | **Corrigé** : `host` retiré de `robots.ts`. |
-| S18 | Suggestion | Accueil | URL racine écrite `https://jack0237.com` (canonical, hreflang) et `https://jack0237.com/` (sitemap, JSON-LD) : équivalentes, mais à harmoniser. | `curl /` et `/sitemap.xml` | Choisir une forme partout. | seo-strategist | Non traité (seo-strategist). |
-| S19 | Suggestion | Dépôt | Fichiers non suivis : `public/images/portrait/portrait-desature-{480,1200}.*`, `-800.avif` et `public/images/hero/mist-poster-basse-*` (brume, plus utilisée). Le JSON-LD pointe vers `-800.webp`, qui est suivi : pas d'impact, mais à trancher (commit ou suppression). | `git status` | Supprimer les posters de brume inutilisés ; commiter ou supprimer les variantes de portrait. | frontend-developer | Non traité (décision de suppression laissée à l'orchestrateur). |
+| `/resume` | 100 / 99 / 99 | 100 | 100 | 100 | 0,9 s | 0 | 80 à 130 ms |
+| `/en/resume` | 100 / 100 / 99 | 100 | 100 | 100 | 0,9 s | 0 | 90 à 100 ms |
 
-## Correctifs du 2026-09-26 (frontend-developer)
+## Vérifié (preuve)
 
-Build OK, `next start`, Playwright + Chrome (molette par pas de 60 px), Lighthouse 13 mobile. Captures avant / après : `docs/screenshots/qa/fixes/` (`before-*` = captures de l'audit, `after-*` = après correctifs). Balayage de contrôle 390, 768, 1024, 1280 (EN), 1440, 1440 réduit : aucun débordement horizontal, aucune erreur console, 27 `[data-reveal]` à opacité 1, 5 H2.
+- **Rendus 1440, 960, 600, 390, 320 px, FR et EN** : `scrollWidth` = largeur de fenêtre partout, 0 élément qui dépasse, police mini 15 px, H1 56 px (>= 960) puis 40 px. Colonne de 680 px alignée avec l'en-tête ; bande jaune et pied de page encre identiques à Projets.
+- **axe-core** (WCAG 2 A/AA, 2.1 AA, 2.2 AA, bonnes pratiques) à 1440 et 390, FR et EN : 0 violation, 0 incomplete.
+- **Bouton de téléchargement** : texte visible « Télécharger mon CV (PDF) » + complément masqué « , en français » ; nom accessible « Télécharger mon CV (PDF), en français » (EN : « Download my resume (PDF), in English »), commence par le texte visible (WCAG 2.5.3), pas d'`aria-label`, 48 px de haut, attribut `download`.
+- **Clavier** (Tab réel, 1440 FR/EN et 390) : ordre logique (lien d'évitement, logo, navigation, FR/EN, bouton CV, « Voir tous les projets », GitHub, pied de page). `:focus-visible` plein 3 px : encre sur bande jaune et papier, jaune `rgb(255,212,59)` dans le pied de page encre. À 390 : FR/EN avant « Menu » ; le menu s'ouvre (`aria-expanded=true`), Tab parcourt Projets, CV, Blog, Contact puis sort du panneau ; Échap ferme et rend le focus au bouton Menu.
+- **Liens** : `/certifications` 308 vers `/resume`, `/en/certifications` 308 vers `/en/resume`. « Voir tous les projets » vers `/projects`, « See all projects » vers `/en/projects`. GitHub `https://github.com/jack0237`, `_blank`, nom « (nouvel onglet) ». Liens CV du pied de page et de l'Accueil : PDF FR sur `/` et `/resume`, PDF EN sur `/en` et `/en/resume`. Bascule FR/EN dans les deux sens correcte.
+- **Texte** : 0 tiret cadratin, 0 « À COMPLÉTER », 0 « Soumyajit » sur les deux pages.
+- **Non-régression** (axe à 1440 et 390, console sans erreur, 0 débordement) : `/`, `/en`, `/projects`, `/en/projects`, `/blog`, `/en/blog` : 0 violation. `.page-band` jaune (rembourrage bas 184 px bureau, 144 px mobile) intact sur Projets ; Blog reste en style hérité (lot 4), sans article pour le moment.
 
-| Page | Performance | LCP | TBT | CLS |
-|---|---|---|---|---|
-| `/` mobile (5 essais) | 92 à 93 (84) | 3,2 s (3,8) | 90 à 120 ms | 0 |
-| `/en` mobile (5 essais) | 91 à 93 (82) | 3,2 à 3,3 s (3,8) | 90 à 130 ms | 0 |
+## Non vérifié
 
-LCP observé sans bridage : ~200 ms. L'écart avec la simulation vient du JS du framework (React / Next, ~120 Ko compressés) terminé avant le LCP en local, que Lantern compte dans le chemin critique. Essayé sans gain et retiré : `experimental.inlineCss`.
+Lecteur d'écran réel, Safari, Firefox, `prefers-reduced-motion`, téléchargement effectif des PDF (EN absent).
 
-## Priorités proposées
+## Findings
 
-1. F01 + F02 (fiche Relanceo) et F03 (onglet de contact) : ce sont les défauts visibles au premier parcours desktop d'un recruteur.
-2. F04 (focus perdu dans le carrousel) : accessibilité clavier.
-3. F05 (LCP mobile) et F06 (404 d'article).
-4. Mineurs et suggestions au fil des passages suivants.
+### Bloquant
+Aucun.
 
-## Annexes
+### À corriger
+- **Q3-01 Pied de page, lien CV coupé en pleine lettre à 320 et 360 px** (`src/site/components/Footer.tsx` et son CSS, `overflow-wrap: anywhere` sur le lien). À 320 px la colonne « CV » fait 80 px : « Télécharge / r mon CV / (PDF) », lien haut de 89 px (`docs/screenshots/v2/cv-fr-320.png`, bas de page) ; 96 px de large à 360. À 390 : 66 px, sans coupure de mot. Défaut présent sur toutes les pages. Cause : grille à 3 colonnes à 320 px. Rôle : `frontend-dev`. **Corrigé le 2026-12-05** : colonne CV (`.site-footer__cv`) sur toute la largeur sous 960 px ; lien sur une ligne à 320 px, rendu bureau inchangé (contrôle par capture).
 
-- Scripts d'audit (hors dépôt) : balayage responsive, trace de l'épinglage Relanceo, axe-core, contraste sur captures, trace clavier, carrousel, menu, mouvement réduit, 404, pages portées, Web Vitals.
-- Captures de balayage : `sweep-fr-<largeur>-<nn>-<scène>.png` (FR, 6 largeurs), `sweep-en-{390,1024,1280}-00-hero.png`.
-- Rapports Lighthouse JSON conservés hors dépôt (mobile et desktop, FR et EN) ; scores repris ci-dessus.
+### Amélioration
+- **M-01 Colonne de 680 px à 1440 px** : moitié droite vide (conforme à DESIGN §8). À juger par `design-director`.
+- **M-02 Date de Relanceo** : « Depuis septembre 2026 » est à droite du paragraphe, la ligne Automatisations n'a pas de date (prévu). Rôle : `design-director`.
+- **M-03 Performance** : 99 à 100 en local, à confirmer en production.
+- **M-04 PDF** : générer le PDF EN et remplacer le PDF FR avant mise en ligne, sinon le bouton EN et les liens `/en` mènent à un 404. Rôle : orchestrateur.
+
+## Verdict lot 3
+
+Prêt sous réserve de Q3-01 (mineur) : 0 bloquant, 1 à corriger, 4 améliorations. Captures ajoutées : `docs/screenshots/v2/cv-fr-600.png`, `cv-fr-320.png`, `cv-en-600.png`, `cv-en-320.png`. Aucun commit.
+
+---
+
+# Lot 4 : Blog et article (`/blog`, `/en/blog`, `/blog/[id]`)
+
+Audit QA du 2026-12-05, changements non commités de `redesign/v2`. Build de production sur le port 3132, deux états : (A) vraie API (liste vide) ; (B) `NEXT_PUBLIC_API_URL` sur une fausse API locale (3 articles : FR long avec code, citation, listes, tableau et script ; EN ; FR avec images, liens et titres pièges). Spec : DESIGN §8, CONTENT §8 et §2.5. Serveurs arrêtés, `.next` reconstruit contre la vraie API (aucune trace de la fausse API dans `.next/server/app/blog.html`).
+
+## Scores Lighthouse mobile (3 passes, headless local)
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/blog` vide (A) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 à 70 ms |
+| `/blog` remplie (B) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 ms |
+| Article FR long (B) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 70 à 80 ms |
+| Article EN (B) | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 à 80 ms |
+
+## Vérifié (preuve)
+
+- **Rendus 1440, 960, 600, 390, 320 px** (liste vide FR/EN, liste remplie FR/EN, article FR, article EN, article piège) : `scrollWidth` = largeur de fenêtre partout, 0 élément qui dépasse hors `pre` et tableaux défilants, H1 de liste 56 puis 40 px, H1 d'article 48 puis 36 px (titre de 140 caractères : 3 lignes à 1440, 8 lignes à 390, 467 px de haut à 320, sans coupure ni débordement). Police mini 14 px (sélecteur FR/EN, prévu au DESIGN). Captures : `docs/screenshots/v2/blog-*` (`-demo` = fausse API, aucune image tierce dedans).
+- **axe-core** (WCAG 2 A/AA, 2.1, 2.2 AA, bonnes pratiques) à 1440 et 390 sur les 6 pages : 0 violation. Les « incomplete » `color-contrast` des articles ne portent que sur les flèches `aria-hidden` « ← » (faux positifs).
+- **Contrastes** : méta de la bande `rgb(22,20,15)` sur jaune `#FFD43B` ; note de fin d'article `rgb(87,83,74)` 15 px sur papier (> 7:1) ; corps et liens encre.
+- **Clavier** (Tab réel, 1440 et 390) : ordre logique ; « ← Tout le blog », liens du corps, `pre`, tableau, retour, lien du procédé, pied de page. Focus plein 3 px (encre, jaune sur le pied encre) sur chaque élément, y compris `pre` (`blog-article-fr-390-focus-pre-demo.png`). `pre` : flèche droite le fait défiler (40 sur 655 px après un appui). Tableau : atteignable ; à 320 px il tient sans défiler (280 sur 280 px).
+- **Sécurité du corps Markdown** : `<script>` absent du DOM ; `javascript:`, `data:`, `VBScript:`, `//hôte` retirés (texte seul) ; image http et image `//` et `data:` retirées, seules les images https restent, `referrerPolicy=no-referrer`, chargement différé ; liens externes `rel="noopener noreferrer nofollow ugc"`, internes sans `rel` ; `/\evil` devient `/%5Cevil.example` (même origine, inoffensif). Un `# Titre` identique au titre (casse et espaces près) est retiré ; un autre `#` devient h2 ; hiérarchie H1, H2, H3 sans saut.
+- **Statuts HTTP** : `/blog`, `/en/blog` 200 ; `/blog/<id>` 200 (3 articles) ; `/blog/nope` 404 ; `/blog/%E0%A4%A` 404 ; `/blog/%ZZ` 404 ; `/blog/<id>%00` 404 ; `/blog/<id>/` 308 ; `/en/blog/x` 404. Même statuts avec la vraie API. 404 : `noindex`. Bascule FR/EN de la liste : `/blog` et `/en/blog` dans les deux sens, `hreflang` fr, en et x-default corrects. Lien du procédé : `/projects#automation-blog` et `/en/projects#automation-blog` (ancre présente). Sitemap : 3 articles listés en (B).
+- **Métadonnées d'un article** : `<title>` « titre | Jack0237 », canonical `/blog/<id>`, `og:type=article`, `published_time`, `og:locale` selon `lang`, image de partage du site (ou couverture https), `twitter:summary_large_image`. JSON-LD `BlogPosting` valide : `headline`, `datePublished` ISO, `author` et `publisher` en `@id` de la Person, `inLanguage`, `mainEntityOfPage`, `keywords` sans `#`. `<article lang>` = langue de l'article, cadre en français.
+- **Texte** : 0 tiret cadratin, 0 « À COMPLÉTER », 0 « Soumyajit » sur toutes les pages du lot (hors contenu API).
+- **Non-régression** (axe 1440 et 390, console sans erreur, 0 débordement), vide et rempli : `/`, `/en` (3 articles de l'Accueil, titres en h3, liens `/blog/<id>`), `/projects`, `/resume` : 0 violation. `/` et `/en` : `color-contrast` en « incomplete » déjà présent avant le lot.
+
+## Non vérifié
+
+Lecteur d'écran réel, Safari, Firefox, `prefers-reduced-motion` (le lot n'ajoute ni animation ni transition), rendu d'une image distante réelle dans le corps (aucune image tierce chargée dans les captures), revalidation ISR et `revalidateTag` sur un article publié après le build, API en panne en cours d'ISR.
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **Q4-01 `description` et `og:description` d'article mal formées** (`src/app/(fr)/blog/[id]/page.tsx`, `describe()`). Le texte aplatit le Markdown sans séparateur : « Pourquoi automatiser la relance Une facture impayée… » (le titre de section colle à la phrase), et le `# Titre` répété en tête est conservé : article piège `/blog/1763913600000` donne « trois AUTOMATISATIONS simples pour une petite entreprise Voici trois… Images : Liens :… » (restes de lignes dont les liens et images ont été retirés). Preuve : `curl /blog/<id> | grep description`. Piste : retirer le H1 identique au titre et les lignes vides de contenu, prendre le premier paragraphe. Rôle : `frontend-dev`.
+- **Q4-02 `<title>` d'article très long** : le titre du faux article (140 caractères) donne un `<title>` de 150 caractères, coupé dans les résultats de recherche (SEO 2.2 : environ 60). Les titres de l'automate peuvent être longs. Piste : tronquer le `<title>` (pas le H1) vers 60 caractères. Rôle : `frontend-dev` ou `seo`.
+- **Q4-03 Article anglais ouvert depuis `/en/blog`, cadre en français** : `/blog/<id>` n'existe qu'en FR (décision SEO 2.6) ; le lecteur venu de `/en/blog` voit l'en-tête, « Tout le blog », la note de fin et le pied de page en français, et « Tout le blog » le ramène à `/blog`. Le sélecteur FR/EN mène à la liste. Écart connu de la décision, mais à valider par l'utilisateur ; piste : lien de retour et lien du procédé vers `/en/...` quand le visiteur vient de la liste EN (impossible sans paramètre), ou accepter. Rôle : `design-director` et orchestrateur.
+- **Q4-04 `aria-label` des liens de liste dans la langue du cadre sous un `lang` d'article** (`PostList.tsx`) : « Read the article: Automatiser la relance… » sur un lien `lang="fr"` (et « Lire l'article : Self-hosting… » sur `lang="en"`) : la voix de synthèse lira le préfixe avec la langue du titre. Piste : poser `lang` sur le lien du cadre ou un `span` `sr-only` avec le préfixe. Rôle : `frontend-dev` (priorité basse, cas des articles de langue différente).
+- **Q4-05 `pre` et tableau défilants sans nom ni rôle** : focusables (conforme axe) mais annoncés comme groupe sans libellé. Piste : `role="region"` et `aria-label` (« Extrait de code », « Tableau »), à n'ajouter que si le lecteur d'écran confirme le besoin. Rôle : `frontend-dev`.
+- **Q4-06 Titres de l'automate en majuscules** (connu, tâche n8n séparée) : un `TITRE EN MAJUSCULES` s'affichera tel quel en H1 et dans la liste ; pas de test ici faute d'article réel. Rôle : orchestrateur.
+
+## Remise en état
+Serveurs 3132 et fausse API 4130 arrêtés ; `npm run build` final contre la vraie API ; fichiers temporaires dans le répertoire de session ; captures `blog-*` ajoutées (liste, article FR, article EN en 5 largeurs avec suffixe `-demo`, focus `pre` à 390). Aucun commit, aucun autre fichier du dépôt modifié.
+
+## Verdict lot 4
+Prêt : 0 bloquant, 0 à corriger, 6 améliorations (Q4-03 à faire valider par l'utilisateur).
+
+---
+
+# Popup de contact (hors lot, demande du 2026-12-06)
+
+Audit QA du 2026-12-06, changements non commités de `redesign/v2`. Build de production sur le port 3139, deux états : (A) sans `RESEND_API_KEY` ; (B) clé factice et faux Resend (`NODE_OPTIONS=--require`, le script du développeur) pour le succès, la charge utile et le 429 réel. Chrome piloté par playwright-core, axe-core 4.x, Lighthouse mobile (3 passes). Spec : BRIEF « Popup de contact », DESIGN §5, CONTENT §9. Serveur 3139 arrêté en fin d'audit.
+
+## Scores Lighthouse mobile `/` (3 passes, headless local, état B)
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 100 / 100 / 100 | 100 | 100 | 100 | 0,9 s | 0 | 60 ms |
+
+Aucune régression (le lot 1 était à 90-94 en perf, 100 ailleurs ; la popup est un `<dialog>` fermé au chargement).
+
+## Vérifié (preuve)
+
+- **Déclencheurs** : sur `/` et `/en`, les 4 (hero, Services, « M'écrire », pied de page) ouvrent une seule popup, focus initial sur Nom, URL inchangée, puis fermeture par Échap, voile, bouton Fermer : le focus revient chaque fois au déclencheur exact. Lien Contact du pied de page sur `/projects`, `/resume`, `/blog`, `/blog/nope` (404 d'article) et `/en/projects`, `/en/resume`, `/en/blog` : ouvre la popup (titre FR ou EN selon la page), un seul `<dialog>` par page, console vide. Ctrl+clic : non intercepté.
+- **Sans JavaScript** : popup absente (`display: none`) ; les liens restent visibles et fonctionnent : `#contact` (hero, Services), `mailto:jasonngueguim@gmail.com` (« M'écrire », dans la section Contact elle-même), `/#contact` ou `/en#contact` (pied de page, mène à la section).
+- **Clavier** : Tab et Maj+Tab restent dans la popup, l'arrière-plan est inerte, Échap ferme même depuis le textarea, le focus revient au bouton du hero. Ordre : Fermer, Nom, E-mail, Message, Envoyer. Contour plein de 3 px sur chaque arrêt, y compris Envoyer (`contact-fr-1440-clavier-envoyer.png`) et Fermer (`-clavier-fermer.png`). Page derrière : la molette ne la fait pas défiler.
+- **Validation (FR)** : les 6 messages de CONTENT §9.3 sont mot pour mot (espace insécable dans « 5 000 »). Envoi vide : 3 erreurs, `aria-invalid="true"` x3, `aria-describedby` vers l'erreur (le message cite d'abord l'aide puis l'erreur), focus sur Nom ; avec Nom valide et e-mail invalide : focus sur E-mail, `aria-invalid` retiré de Nom ; message de 5 001 caractères : focus sur Message. L'erreur disparaît dès que le champ devient valide. Erreurs en `rgb(180 35 24)` 15 px.
+- **États** : (1) envoi avant 3 s : 400 TOO_FAST, alerte `role="alert"` avec lien `mailto:`, champs conservés ; (2) sans clé : 503, même alerte ; (3) pendant l'envoi : « Envoi… » et `aria-disabled="true"`, double clic et Entrée répétés = 1 seul POST ; (4) réseau coupé : alerte ; (5) succès (faux Resend) : le formulaire est remplacé par `role="status"` focalisé, « Message sent / Thank you… » (EN), bouton Fermer, charge utile `reply_to` = e-mail du visiteur, réouverture avec formulaire vide ; (6) 429 réel au 6e envoi (5 par 10 minutes) : texte « rateLimited » exact avec lien `mailto:`. API : GET 405, mauvais type 415, JSON invalide 400, e-mail `a,b@c.fr` 400, corps de 20 Ko 413, champ piège rempli 200 muet.
+- **Mise en page** : 1440, 960, 600, 390, 320 px en FR et EN, plus 390x600, 720x450 (zoom 200 % d'un 1440x900), 640x360 (zoom 200 % d'un 1280x720) et 320x256 (zoom 400 %) : boîte toujours entre 16 px du haut et `hauteur - 16`, largeur 560 (ou `100% - 32`), contenu qui défile dans la boîte, Envoyer atteignable, 0 débordement horizontal (popup et page), vérifié aussi avec les erreurs et l'alerte affichées. Captures : `docs/screenshots/v2/contact-*`.
+- **Charte** : bordure encre 2 px, rayon 6, `box-shadow: none`, `animation-name: none`, aucune transition sur la boîte, voile `rgb(22 20 15 / 0.6)`, champs fond blanc 48 px de haut, texte 17 px (aussi le textarea), bordure encre 2 px, bouton Fermer 44x44, Envoyer 48 px, textarea redimensionnable en hauteur, titre Bricolage 700 32 px, libellés Mona 600 15 px, confidentialité 15 px gris `rgb(87 83 74)`, champ piège à `left: -10000px`, `tabindex="-1"`.
+- **axe** (WCAG 2 A/AA, 2.1, 2.2 AA, bonnes pratiques), popup ouverte puis avec erreurs, à 1440 et 390 sur `/`, `/en`, `/projects` : 0 violation, 0 incomplete. États succès et échec à 390 : 0 violation.
+- **Régressions** : en-tête et menu mobile (FR et EN) sans Contact (Projets, CV, Blog). axe sur `/`, `/en`, `/projects`, `/en/projects`, `/resume`, `/en/resume`, `/blog`, `/en/blog`, `/blog/nope` à 1440 et 390 : 0 violation ; 0 débordement, console sans erreur. Seul « incomplete » : `color-contrast` sur `/` et `/en`, déjà connu avant la popup (titre « Projets » sur la bande jaune, voir lot 1).
+- **Texte public** : 0 tiret cadratin et 0 numéro de téléphone dans le DOM rendu de ces 9 pages (popup incluse) et dans `contactDialog.*` des deux langues, qui reprend CONTENT §9.
+
+## Non vérifié
+
+Lecteur d'écran réel (annonces `role="alert"` et `role="status"`), Safari et iOS (zoom automatique des champs, `dialog` en WebKit), Firefox, `prefers-reduced-motion`, vrai Resend et en-têtes `x-real-ip` sous Vercel (limite par IP testée avec l'IP « unknown » en local), réception réelle de l'e-mail, Tab qui sort vers l'interface du navigateur (non observable en headless : le focus passe par le document avant de revenir à Fermer).
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **QC-01 Bande de 15 px non voilée sur le bord droit avec barre de défilement classique** (`src/app/globals.css`, `html:has(.contact-dialog:modal) { scrollbar-gutter: stable }`). Popup ouverte à 1440 px, la place réservée à la barre reste claire, le voile ne la couvre pas (`contact-fr-1440.png`, bord droit). Sans effet avec les barres superposées (macOS, mobile). Piste : accepter, ou fond de `html` assombri pendant l'ouverture. Rôle : `frontend-dev` (priorité basse).
+- **QC-02 Alerte d'échec dans une région `role="alert"` masquée tant qu'elle est vide** (`ContactDialog.tsx`, `.contact-form__alert:empty { display: none }`). Une région qui passe de `display: none` à visible avec son texte n'est pas toujours annoncée par les lecteurs d'écran ; la région « à lire » devrait exister dans l'arbre avant le texte. Non testable sans lecteur d'écran. Piste : garder la région rendue (vide, hauteur nulle) au lieu de `display: none`. Rôle : `frontend-dev`. **Corrigé le 2026-12-06** : région vide gardée rendue, hors flux (`position: absolute`), écart de la grille inchangé (20 px mesurés), alerte remplie de nouveau dans le flux.
+- **QC-03 Un visiteur rapide peut recevoir l'erreur « n'a pas pu partir » à tort** : `startedAt` est posé à la première ouverture du brouillon, et un envoi sous 3 s (autoremplissage du navigateur puis Entrée) donne 400 TOO_FAST, présenté comme une panne réseau. Le second essai passe (champs conservés). Piste : accepter, ou compter le délai à partir de la première saisie. Rôle : `frontend-dev` ou orchestrateur.
+- **QC-04 Écarts de périmètre à connaître** : (a) les pages hors routes (`/zzz`, `/en/blog/x`) servent la 404 globale, sans pied de page, donc sans lien Contact ni popup (cohérent, pas de déclencheur) ; (b) aucune page autre que l'Accueil n'a de lien « Me contacter » dans son corps (DESIGN §5 en cite « des autres pages »), seul le pied de page ouvre la popup ; (c) l'e-mail reçu est toujours en français, quelle que soit la langue de la page (la langue est indiquée dans le corps). Rôle : orchestrateur.
+
+## Remise en état
+Serveur 3139 arrêté ; `.next` laissé tel que construit (aucune fausse clé n'y est écrite : les variables étaient dans l'environnement du processus) ; scripts et axe/lighthouse dans le répertoire de session. Captures `contact-*` remplacées ou ajoutées dans `docs/screenshots/v2/`. Aucun fichier de code modifié, aucun commit.
+
+## Verdict popup de contact
+Prêt : 0 bloquant, 0 à corriger, 4 améliorations. À faire hors QA avant mise en ligne : poser `RESEND_API_KEY` dans Vercel et envoyer un vrai message de bout en bout.

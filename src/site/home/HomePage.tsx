@@ -2,22 +2,32 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getLatestPosts } from "@/lib/api";
 import { SITE_URL, BUILD_DATE_ISO, type Locale } from "@/lib/site";
 import { Footer } from "@/site/components/Footer";
+import { Header } from "@/site/components/Header";
 import { JsonLd } from "@/site/components/JsonLd";
-import { Navbar } from "@/site/components/Navbar";
-import { BlogScene } from "./BlogScene";
-import { ContactScene } from "./ContactScene";
-import { HeroScene } from "./HeroScene";
-import { ProjectsScene } from "./ProjectsScene";
-import { ServicesScene } from "./ServicesScene";
-import { StackScene } from "./StackScene";
+import { BlogSection } from "./BlogSection";
+import { ContactSection } from "./ContactSection";
+import { Hero } from "./Hero";
+import { ProjectsSection } from "./ProjectsSection";
+import { ServicesSection } from "./ServicesSection";
+import { StackSection } from "./StackSection";
 
 const ALTERNATES = { fr: "/", en: "/en" };
 
-// Accueil : l'expédition en six scènes (DESIGN.md 7), FR à « / », EN à « /en ».
+/** Ancres de l'Accueil, dans la langue de la page. */
+export const anchors = (locale: Locale) => ({
+  projects: locale === "fr" ? "projets" : "projects",
+  contact: "contact",
+});
+
+// Accueil (DESIGN.md 6) : hero, projets, services, stack, blog, contact. FR à « / », EN à « /en ».
+// La bande jaune du haut est formée de trois blocs contigus (en-tête, hero, titre des Projets) :
+// le hero reste dans <main> et le titre « Projets » dans sa section. Tout est rendu côté serveur ;
+// seuls le menu mobile de l'en-tête et la popup de contact (montée par le pied de page) sont des composants client.
 export async function HomePage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const posts = await getLatestPosts(3);
   const url = locale === "fr" ? `${SITE_URL}/` : `${SITE_URL}/en`;
+  const ids = anchors(locale);
 
   const graph = {
     "@context": "https://schema.org",
@@ -44,19 +54,14 @@ export async function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph} />
-      <Navbar locale={locale} dict={dict} alternates={ALTERNATES} steps={6} />
+      <Header locale={locale} dict={dict} alternates={ALTERNATES} />
       <main id="main" tabIndex={-1}>
-        <HeroScene dict={dict} />
-        <div className="journey">
-          <div className="thread" aria-hidden="true">
-            <span className="thread__line" />
-          </div>
-          <ProjectsScene dict={dict} locale={locale} />
-          <ServicesScene dict={dict} />
-          <StackScene dict={dict} />
-          <BlogScene dict={dict} locale={locale} posts={posts} />
-          <ContactScene dict={dict} locale={locale} />
-        </div>
+        <Hero dict={dict} ids={ids} />
+        <ProjectsSection dict={dict} locale={locale} id={ids.projects} />
+        <ServicesSection dict={dict} contactId={ids.contact} />
+        <StackSection dict={dict} />
+        <BlogSection dict={dict} locale={locale} posts={posts} />
+        <ContactSection dict={dict} id={ids.contact} />
       </main>
       <Footer locale={locale} dict={dict} alternates={ALTERNATES} />
     </>
