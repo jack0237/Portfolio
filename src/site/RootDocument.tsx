@@ -7,7 +7,16 @@ import { LogoSprite } from "./components/Logo";
 
 // Document commun aux layouts racines FR (app/(fr)) et EN (app/(en)).
 // Deux layouts racines permettent un <html lang> correct sans segment dynamique.
-export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+// La 404 globale (app/global-not-found.tsx) le reprend aussi, sans le JSON-LD de la personne (`person`).
+export function RootDocument({
+  locale,
+  person: withPerson = true,
+  children,
+}: {
+  locale: Locale;
+  person?: boolean;
+  children: ReactNode;
+}) {
   const dict = getDictionary(locale);
   const person = {
     "@context": "https://schema.org",
@@ -23,9 +32,11 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
 
   return (
     <html lang={locale} className={fontVariables}>
-      <head>
-        <JsonLd data={person} />
-      </head>
+      {withPerson && (
+        <head>
+          <JsonLd data={person} />
+        </head>
+      )}
       <body>
         <a className="skip-link" href="#main">
           {dict.global.skip}

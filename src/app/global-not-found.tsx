@@ -1,42 +1,28 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { dictionaries } from "@/i18n/dictionaries";
-import { fontVariables } from "@/site/fonts";
+import { RootDocument } from "@/site/RootDocument";
+import { NotFoundPage } from "@/site/components/NotFoundPage";
+import { baseMetadata, baseViewport } from "@/site/metadata";
 
-// 404 globale (plusieurs layouts racines FR / EN) : vraie réponse 404, bilingue,
-// à la place de l'ancienne redirection client vers « / » (SEO.md 2.4). Refonte au lot 5.
+// 404 globale (plusieurs layouts racines FR / EN) : toute URL qui ne correspond à aucune route (`/zzz`,
+// `/projects/zzz`, `/en/zzz`, `/en/blog/zzz`), vraie réponse 404 rendue côté serveur (SEO.md 2.4). La page ne
+// connaît pas la langue du visiteur : français d'abord (langue de « / » et de <html lang>), puis la version
+// anglaise complète (NotFoundPage `bilingual`). Une 404 anglaise sous /en demanderait une route attrape-tout
+// dynamique, dont la 404 n'est rendue qu'en JavaScript (coquille d'erreur de Next) : écartée. Même document
+// que les layouts (RootDocument : lien d'évitement, sprite du logo), sans le JSON-LD de la personne.
 export const metadata: Metadata = {
-  title: "404 | Jack0237",
+  ...baseMetadata,
+  title: { absolute: "404 | Page introuvable | Jack0237" },
   description: "Page introuvable. Page not found.",
   robots: { index: false, follow: true },
 };
 
+export const viewport = baseViewport;
+
 export default function GlobalNotFound() {
-  const fr = dictionaries.fr.notFound;
-  const en = dictionaries.en.notFound;
   return (
-    <html lang="fr" className={fontVariables}>
-      <body>
-        <main id="main" className="container nf">
-          <p className="nf__lead">Erreur 404</p>
-          <h1 className="nf__code">{fr.title}</h1>
-          <p className="nf__lead">{fr.text}</p>
-          <p className="nf__code" lang="en">
-            {en.title}
-          </p>
-          <p className="nf__lead" lang="en">
-            {en.text}
-          </p>
-          <div className="nf__links">
-            <a className="btn btn--primary" href="/">
-              {fr.back}
-            </a>
-            <a className="btn" href="/en" lang="en" hrefLang="en">
-              {en.back}
-            </a>
-          </div>
-        </main>
-      </body>
-    </html>
+    <RootDocument locale="fr" person={false}>
+      <NotFoundPage locale="fr" bilingual />
+    </RootDocument>
   );
 }

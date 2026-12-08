@@ -344,7 +344,7 @@ Sources SVG des icônes et planche d'aperçu : `docs/assets-staging/favicon-touc
 
 `alt` de la capture (un seul pour les deux sources du `<picture>`) : « Page d'accueil de relanceo.cloud : présentation du produit et aperçu illustratif du tableau de bord (total impayé, factures en retard, retard moyen). » / « relanceo.cloud home page: product overview and an illustrative dashboard preview (total unpaid, overdue invoices, average delay). »
 
-Reste à faire (asset n° 4, `visual-asset-curator`) : images OG `public/og/og-home-{fr,en}.png` encore aux couleurs de « Produit clair ».
+Reste à faire (asset n° 4, `visual-asset-curator`) : images OG `public/og/og-home-{fr,en}.png` encore aux couleurs de « Produit clair ». **Fait** : voir « Logo Bloc, favicons et images OG » plus bas ; les lignes favicon de cette section ne valent plus.
 
 ## Lot 2 : Projets, captures « Autres projets » (2026-12-05, `visual-asset-curator`)
 
@@ -358,3 +358,20 @@ Licence : captures de produits de l'utilisateur, propriété de l'utilisateur. A
 Alt proposés : PGS, « Page d'accueil du site de Pacy Gaming Studio : menu et carrousel du jeu Maya : Ultimate Adventure » ; Kibleo, « Pipeline de prospection de Kibleo : colonnes À contacter, Contacté et Relance avec des entreprises de démonstration ».
 
 Sans capture réelle (pas d'image) : **Manga Recap Studio** (recap.siperizer.com répond 401, authentification Basic derrière Traefik, aucune page publique) ; **Mass Gain Tracker** (aucune capture dans le repo, le vault ni ailleurs ; ne pas en fabriquer).
+
+## Logo Bloc, favicons et images OG (2026-12-07, mis à jour au lot 5 le 2026-12-08, `frontend-developer`)
+
+Remplace les lignes favicon des sections « Refonte 2 » et « Lot 1 bis » (touche de clavier « J ») et les sections 10 et 11. Création pour le site, propriété de l'utilisateur. Attribution : non. Lettres du logo : contours de Bricolage Grotesque 700 (SIL OFL 1.1), voir `docs/directions/logo/kit/GUIDE.md`.
+
+| Fichier | Emplacement | Source | Spécification | Poids |
+|---|---|---|---|---|
+| `public/icon.svg`, `public/favicon.ico` (16, 32, 48), `public/icon-32.png` | onglet | copies à l'identique de `docs/directions/logo/kit/web/` (kit validé le 2026-12-07, DESIGN §7) | tuile encre `#16140F`, J-bloc jaune `#FFD43B` ; 16 et 32 px en coupes dédiées sur la grille de pixels | 0,3 / 1,5 / 0,4 Ko |
+| `public/apple-touch-icon.png` (180) | iOS | idem | carré encre plein (iOS arrondit), J jaune | 1,5 Ko |
+| `public/icon-192.png`, `public/icon-512.png` | manifest | idem | tuile encre arrondie, J jaune | 3,0 / 8,4 Ko |
+| `public/icon-512-maskable.png` | manifest (`purpose: maskable`) | idem | fond encre plein, J jaune dans la zone sûre de 80 % | 3,7 Ko |
+| `public/og/og-home-fr.png`, `public/og/og-home-en.png` | partage social (Accueil, Projets, CV, Blog ; article sans couverture) | **variante « tableau »** rendue par `docs/directions/og/render.mjs` depuis `og-home.html?cadre=tableau` (copies de contrôle `docs/directions/og/og-home-{fr,en}-variante-tableau.png`, identiques octet pour octet) ; capture : `docs/assets-staging/relanceo-accueil-2880x1800-2026-12-05.png`, fenêtre x 1560, y 320, 960 × 620 (même cadre que l'asset n° 2) | 1200 × 630, fond jaune, logo encre, « Wilfried NGUEGUIM », métier FR ou EN, « jack0237.com », aperçu du tableau de bord Relanceo (« Exemple illustratif ») sur plaque jaune pâle bordée d'encre ; aucune mention de gratuité ni bouton « Créer un compte gratuit » | 61,7 / 61,9 Ko |
+
+- Variante validée par l'utilisateur le 2026-12-08 (QA QL-03). L'aperçu du tableau de bord reste en français sur la carte EN (« Total impayé », « en retard ») : c'est l'interface réelle de Relanceo, accepté avec la variante.
+- `render.mjs` écrit désormais la variante « tableau » dans `public/og/` ; l'ancien cadre « accueil » (hero de relanceo.cloud avec « Créer un compte gratuit ») n'est plus produit qu'en aperçu (`docs/directions/og/og-home-{fr,en}-variante-accueil.png`).
+- Avatars (non servis par le site) : `docs/directions/logo/kit/social/avatar-400.png` et `avatar-encre-400.png`.
+
