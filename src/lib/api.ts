@@ -60,8 +60,15 @@ function isIsrRegeneration(): boolean {
   );
 }
 
-/** Liste d'une collection en ISR. Erreur réseau ou HTTP : journalisée, liste vide (voir ci-dessous). */
-async function readList<T>(collection: CollectionName, params: Record<string, string> = {}): Promise<T[]> {
+/**
+ * Liste d'une collection en ISR. `ok` distingue une liste vide confirmée par l'API (`ok: true`) d'une lecture
+ * en erreur (`ok: false`, liste vide par défaut, voir ci-dessous) : le `noindex` du blog vide n'est posé que
+ * sur une liste vide confirmée (AUDIT SEO-01).
+ */
+async function readList<T>(
+  collection: CollectionName,
+  params: Record<string, string> = {}
+): Promise<{ items: T[]; ok: boolean }> {
   const qs = new URLSearchParams({ limit: "500", ...params });
   try {
     const res = await fetch(apiUrl(`/v1/${collection}?${qs}`), {
@@ -70,13 +77,14 @@ async function readList<T>(collection: CollectionName, params: Record<string, st
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = (await res.json()) as ListResponse<T>;
-    return Array.isArray(json.items) ? json.items : [];
+    if (!Array.isArray(json.items)) throw new Error("réponse sans tableau items");
+    return { items: json.items, ok: true };
   } catch (err) {
     console.error(`[api] lecture de ${collection} impossible :`, (err as Error).message);
     // Au build et en dev : état vide, le build ne casse jamais. En régénération ISR (production) : on
     // lève, Next.js garde alors la page déjà en cache au lieu de la remplacer par une version vide.
     if (isIsrRegeneration()) throw err;
-    return [];
+    return { items: [], ok: false };
   }
 }
 
@@ -100,10 +108,18 @@ function toPost(raw: Partial<BlogPost>): BlogPost | null {
   };
 }
 
-/** Tous les articles, du plus récent au plus ancien (tri fait par l'API sur `publishedAt`). */
+/**
+ * Articles du plus récent au plus ancien (tri fait par l'API sur `publishedAt`), avec l'état de la lecture :
+ * `ok: false` = API en erreur au build ou en dev (liste vide par défaut, à ne pas prendre pour un blog vide).
+ */
+export async function getBlogList(opts: { withContent?: boolean } = {}): Promise<{ posts: BlogPost[]; ok: boolean }> {
+  const { items, ok } = await readList<Partial<BlogPost>>("blogs", opts.withContent ? { withContent: "true" } : {});
+  return { posts: items.map(toPost).filter((p): p is BlogPost => p !== null), ok };
+}
+
+/** Tous les articles (liste vide si l'API est en erreur au build ou en dev). */
 export async function getBlogPosts(opts: { withContent?: boolean } = {}): Promise<BlogPost[]> {
-  const items = await readList<Partial<BlogPost>>("blogs", opts.withContent ? { withContent: "true" } : {});
-  return items.map(toPost).filter((p): p is BlogPost => p !== null);
+  return (await getBlogList(opts)).posts;
 }
 
 export async function getLatestPosts(count = 3): Promise<BlogPost[]> {
@@ -129,6 +145,16 @@ export async function getBlogPost(id: string): Promise<BlogPost | null> {
 /** Date ISO 8601 de publication (JSON-LD, sitemap, Open Graph). */
 export function postDateISO(post: BlogPost): string | undefined {
   return post.timestamp ? new Date(post.timestamp).toISOString() : undefined;
+}
+
+/**
+ * Date ISO 8601 de dernière mise à jour (sitemap, JSON-LD `dateModified`, `article:modified_time`) :
+ * `updatedAt` de l'API s'il est valide et pas antérieur à la publication, sinon la date de publication.
+ */
+export function postUpdatedISO(post: BlogPost): string | undefined {
+  const updated = post.updatedAt ? Date.parse(post.updatedAt) : NaN;
+  if (!Number.isFinite(updated)) return postDateISO(post);
+  return new Date(Math.max(updated, post.timestamp ?? updated)).toISOString();
 }
 
 /**

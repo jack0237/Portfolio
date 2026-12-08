@@ -1,4 +1,4 @@
-/* Admin (seule page héritée, refaite au lot 5) : variables et utilitaires de l'ancien src/style.css /
+/* Admin (seule page héritée ; au lot 5, seul son en-tête est passé au socle, voir plus bas) : variables et utilitaires de l'ancien src/style.css /
    Bootstrap, limités à .legacy pour ne rien changer au socle (en-tête, pied de page, pages refaites). */
 .legacy {
   --background: #131313;
@@ -46,3 +46,27 @@
 
 /* Rien du contenu hérité ne dépasse de <main> (débordement horizontal) */
 main.legacy { contain: paint; }
+
+/* En-tête de l'admin (DESIGN 8, QA QL-02) : bande jaune simple, logo + H1. Le socle est repris tel quel ;
+   classes propres plutôt que .container et h1 seuls, que Bootstrap (chargé avec l'interface, donc après
+   ce fichier) redéfinit : sans cela l'en-tête changerait de largeur et le titre de graisse au chargement. */
+.admin-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-6);
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--margin));
+  min-height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.admin-header__title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-title);
+  line-height: var(--leading-h4);
+  letter-spacing: var(--tracking-title);
+}

@@ -318,7 +318,7 @@ function Admin() {
     <div className="admin-page page-transition">
       <Container style={{ paddingTop: "120px", paddingBottom: "100px" }}>
         <div className="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
-          <h1 className="admin-main-title">COMMAND <span className="accent-text">CENTER</span></h1>
+          <h2 className="admin-main-title">COMMAND <span className="accent-text">CENTER</span></h2>
           <div className="d-flex align-items-center gap-3">
             <span className="text-muted" style={{ fontSize: "0.8rem" }}>ADMIN: {user.email}</span>
             <button className="admin-btn-logout" onClick={handleLogout}>TERMINATE SESSION</button>
@@ -391,7 +391,7 @@ function Admin() {
                   </Col>
                 </Row>
                 <Form.Group className="mb-2">
-                  <Form.Label>Cover Image (upload, URL or legacy key blogImg1/2/3)</Form.Label>
+                  <Form.Label>Cover image (upload or https:// URL; any other value is not shown on the site)</Form.Label>
                   <div className="d-flex align-items-center gap-3 flex-wrap">
                     <Form.Control type="text" aria-label="Image URL" value={blog.image || ""} onChange={(e) => updateLocal("blogs", blog.id, "image", e.target.value)} className="admin-input flex-grow-1" style={{ minWidth: "220px", width: "auto" }} />
                     <Form.Control type="file" aria-label="Upload image" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" disabled={isBusy("blogs", blog.id)} onChange={(e) => uploadImage(e, "blogs", blog.id)} className="admin-input" style={{ maxWidth: "320px" }} />

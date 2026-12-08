@@ -2,6 +2,23 @@ import type { Metadata, Viewport } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL, type Locale } from "@/lib/site";
 
+/**
+ * Jetons de vérification de Google Search Console et de Bing Webmaster Tools (méthode « balise HTML »),
+ * lus dans `GOOGLE_SITE_VERIFICATION` et `BING_SITE_VERIFICATION` au build (voir `.env.example`).
+ * Variable vide ou absente : aucune balise. Les jetons ne sont jamais écrits dans le code (SEO.md 6.2, P2-8).
+ */
+function siteVerification(): Metadata["verification"] | undefined {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+  };
+}
+
+const verification = siteVerification();
+
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Wilfried NGUEGUIM | Jack0237", template: "%s | Jack0237" },
@@ -17,6 +34,7 @@ export const baseMetadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   formatDetection: { telephone: false },
+  ...(verification ? { verification } : {}),
 };
 
 export const baseViewport: Viewport = {
@@ -24,21 +42,26 @@ export const baseViewport: Viewport = {
   colorScheme: "light",
 };
 
+type PageMeta = { title: string; description: string; ogDescription: string; ogAlt: string };
+
 /**
  * Métadonnées d'une page refaite : title absolu, description, Open Graph et Twitter avec l'image de
- * partage de l'Accueil, canonical propre à la langue, hreflang réciproques + x-default (FR).
+ * partage de l'Accueil (seule image disponible) et un texte alternatif propre à la page, canonical propre à la
+ * langue, hreflang réciproques + x-default (FR). `robots` : seulement pour une exception (blog vide).
  */
 function refreshedMetadata(
   locale: Locale,
   paths: { fr: string; en: string },
-  m: { title: string; description: string; ogDescription: string }
+  m: PageMeta,
+  robots?: Metadata["robots"]
 ): Metadata {
-  const { ogLocale, ogAlt } = getDictionary(locale).meta;
+  const { ogLocale } = getDictionary(locale).meta;
   const url = paths[locale];
   const image = `/og/og-home-${locale}.png`;
   return {
     title: { absolute: m.title },
     description: m.description,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: url,
       languages: { fr: paths.fr, en: paths.en, "x-default": paths.fr },
@@ -51,23 +74,23 @@ function refreshedMetadata(
       description: m.ogDescription,
       locale: ogLocale,
       alternateLocale: locale === "fr" ? ["en_US"] : ["fr_FR"],
-      images: [{ url: image, width: 1200, height: 630, alt: ogAlt, type: "image/png" }],
+      images: [{ url: image, width: 1200, height: 630, alt: m.ogAlt, type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
       creator: "@Jason_0237",
       title: m.title,
       description: m.ogDescription,
-      images: [{ url: image, alt: ogAlt }],
+      images: [{ url: image, alt: m.ogAlt }],
     },
   };
 }
 
-/** Métadonnées de l'Accueil (SEO.md 3.2, CONTENT.md 0). */
+/** Métadonnées de l'Accueil (SEO.md 3.2 et 6.3, CONTENT.md 0). */
 export const homeMetadata = (locale: Locale) =>
   refreshedMetadata(locale, { fr: "/", en: "/en" }, getDictionary(locale).meta);
 
-/** Métadonnées de la page Projets (CONTENT.md 6.1). */
+/** Métadonnées de la page Projets (CONTENT.md 6.1, SEO.md 6.3). */
 export const projectsMetadata = (locale: Locale) =>
   refreshedMetadata(locale, { fr: "/projects", en: "/en/projects" }, getDictionary(locale).projects.meta);
 
@@ -75,6 +98,17 @@ export const projectsMetadata = (locale: Locale) =>
 export const resumeMetadata = (locale: Locale) =>
   refreshedMetadata(locale, { fr: "/resume", en: "/en/resume" }, getDictionary(locale).resume.meta);
 
-/** Métadonnées de la liste du blog (CONTENT.md 8.1). */
-export const blogMetadata = (locale: Locale) =>
-  refreshedMetadata(locale, { fr: "/blog", en: "/en/blog" }, getDictionary(locale).blog.meta);
+/**
+ * Métadonnées de la liste du blog (CONTENT.md 8.1, SEO.md 6.3). `indexable` faux seulement quand l'API confirme
+ * qu'il n'y a aucun article (une API en erreur laisse la page indexable, AUDIT SEO-01) : `noindex, follow`
+ * (décision du 2026-12-08, SEO.md 6.2 P2-6), pour ne pas indexer une page vide. La page redevient indexable
+ * d'elle-même à la régénération qui suit le premier article (ISR 300 s ou revalidation à la demande), en même
+ * temps qu'elle entre au sitemap. FR et EN lisent la même liste : les deux versions changent ensemble.
+ */
+export const blogMetadata = (locale: Locale, indexable: boolean) =>
+  refreshedMetadata(
+    locale,
+    { fr: "/blog", en: "/en/blog" },
+    getDictionary(locale).blog.meta,
+    indexable ? undefined : { index: false, follow: true }
+  );

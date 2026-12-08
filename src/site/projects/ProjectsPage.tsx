@@ -2,6 +2,7 @@ import type { Dictionary, OtherProject, ProjectCapture } from "@/i18n/dictionari
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/lib/site";
 import { ExternalLink } from "@/site/components/ExternalLink";
+import { Breadcrumbs } from "@/site/components/JsonLd";
 import { Footer } from "@/site/components/Footer";
 import { Header } from "@/site/components/Header";
 import { Steps } from "@/site/components/Steps";
@@ -24,6 +25,7 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
   const p = dict.projects;
   return (
     <>
+      <Breadcrumbs locale={locale} name={p.title} path={ALTERNATES[locale]} />
       <Header locale={locale} dict={dict} alternates={ALTERNATES} current="projects" />
       <main id="main" tabIndex={-1}>
         <section className="band page-band page-band--overlap" aria-labelledby="page-title">

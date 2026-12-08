@@ -1,6 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
-import { getLatestPosts } from "@/lib/api";
-import { SITE_URL, BUILD_DATE_ISO, type Locale } from "@/lib/site";
+import { getLatestPosts, postUpdatedISO } from "@/lib/api";
+import { CONTENT_UPDATED, SITE_URL, type Locale } from "@/lib/site";
 import { Footer } from "@/site/components/Footer";
 import { Header } from "@/site/components/Header";
 import { JsonLd } from "@/site/components/JsonLd";
@@ -28,6 +28,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const posts = await getLatestPosts(3);
   const url = locale === "fr" ? `${SITE_URL}/` : `${SITE_URL}/en`;
   const ids = anchors(locale);
+  // Dernière modification réelle du contenu (textes de l'Accueil ou dernier article affiché), pas la date du build.
+  const dateModified = new Date(
+    Math.max(
+      Date.parse(CONTENT_UPDATED.home),
+      ...posts.map((p) => Date.parse(postUpdatedISO(p) ?? "")).filter(Number.isFinite)
+    )
+  ).toISOString();
 
   const graph = {
     "@context": "https://schema.org",
@@ -46,7 +53,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         url,
         inLanguage: locale,
         mainEntity: { "@id": `${SITE_URL}/#person` },
-        dateModified: BUILD_DATE_ISO,
+        dateModified,
       },
     ],
   };

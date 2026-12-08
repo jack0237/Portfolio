@@ -16,6 +16,20 @@ export const PORTRAIT_URL = "/images/portrait/portrait-desature-800.webp";
 // Injectée au build par next.config.ts (donnée réelle, pas inventée).
 export const BUILD_DATE_ISO = process.env.NEXT_PUBLIC_BUILD_DATE ?? new Date().toISOString();
 
+/**
+ * Date (AAAA-MM-JJ) de la dernière modification **significative** du contenu de chaque page, FR et EN ensemble :
+ * textes, projets, CV, titre ou description. Pas la date du build : Google ignore un `lastmod` qui change à chaque
+ * déploiement (SEO.md 6.2, P1-5). À mettre à jour à la main dans le même commit que le changement de contenu ;
+ * une retouche de style ou de code sans effet sur le texte ne la change pas.
+ * Sitemap (`src/app/sitemap.ts`) et `dateModified` du `ProfilePage` de l'Accueil.
+ */
+export const CONTENT_UPDATED = {
+  home: "2026-12-08",
+  projects: "2026-12-08",
+  resume: "2026-12-05",
+  blog: "2026-12-08",
+} as const;
+
 export type Locale = "fr" | "en";
 
 /** CV en PDF dans la langue de la page (BRIEF, lot 3) : FR et EN, générés depuis le contenu de /resume. */
