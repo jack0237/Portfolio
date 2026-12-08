@@ -1,0 +1,70 @@
+
+=== a-point-du-j.svg  (402 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #000000 · gradients 0 · anchors 23
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== b-bloc.svg  (270 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #000000 · gradients 0 · anchors 11
+margins L38.0 R38.0 T36.0 B40.0 · bbox fill 0.494
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== c-crochet.svg  (365 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #000000 · gradients 0 · anchors 15
+margins L68.0 R56.0 T28.0 B28.0 · bbox fill 0.403
+· INFO [off-centre-x] Horizontal margins differ (left 68.0, right 56.0). Intentional optical centring? Otherwise centre it.
+production-readiness score: 99/100 (heuristic)
+
+=== a-point-du-j-lockup.svg  (5766 bytes)
+viewBox 0 0 1061.48 256 · aspect 4.146 (horizontal)
+colours 1: #000000 · gradients 0 · anchors 252
+margins L0.0 R8.0 T0.0 B0.0 · bbox fill 0.992
+▲ WARN [near-miss-angle] 4 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 179.2° (→0°) len 58.0 at (810,164); 147.4° (→150°) len 43.9 at (899,117); 179.5° (→0°) len 53.5 at (936,92); 179.3° (→0°) len 56.5 at (1032,92). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+· INFO [complexity] 252 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+production-readiness score: 90/100 (heuristic)
+
+=== b-bloc-lockup.svg  (4819 bytes)
+viewBox 0 0 1213.75 256 · aspect 4.741 (extra-wide)
+colours 1: #000000 · gradients 0 · anchors 225
+margins L16.1 R16.0 T31.8 B42.0 · bbox fill 0.693
+▲ WARN [near-miss-angle] 4 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 179.2° (→0°) len 87.0 at (833,182); 147.4° (→150°) len 65.9 at (966,112); 179.5° (→0°) len 80.3 at (1022,74); 179.3° (→0°) len 84.8 at (1166,74). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+· INFO [complexity] 225 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 89/100 (heuristic)
+
+=== c-crochet-lockup.svg  (5715 bytes)
+viewBox 0 0 804.73 256 · aspect 3.143 (horizontal)
+colours 1: #000000 · gradients 0 · anchors 244
+margins L8.0 R8.0 T28.0 B28.0 · bbox fill 0.766
+▲ WARN [near-miss-angle] 4 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 179.2° (→0°) len 48.5 at (593,158); 147.4° (→150°) len 36.7 at (668,119); 179.5° (→0°) len 44.8 at (699,98); 179.3° (→0°) len 47.3 at (779,98). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+· INFO [fractional-viewbox] viewBox has fractional values; integer canvases are easier to grid.
+· INFO [complexity] 244 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+production-readiness score: 90/100 (heuristic)
+
+=== a-point-du-j-tuile.svg  (419 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 23
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== b-bloc-tuile.svg  (466 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 20
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== c-crochet-tuile.svg  (563 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 24
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)

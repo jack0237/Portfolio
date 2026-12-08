@@ -28,7 +28,7 @@ export function Header({ locale, dict, alternates, current }: Props) {
   return (
     <header className="site-header band">
       <div className="container site-header__inner">
-        <Logo href={home} label={dict.nav.logoAria} />
+        <Logo href={home} label={dict.nav.logoAria} narrowSymbol />
         <nav className="site-nav" aria-label={dict.nav.label}>
           <ul role="list">
             {links.map((l) => (

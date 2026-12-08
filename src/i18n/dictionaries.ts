@@ -79,7 +79,7 @@ const fr = {
   },
   nav: {
     label: "Navigation principale",
-    logoAria: "retour à l'accueil",
+    logoAria: "Jack0237, retour à l'accueil",
     projects: "Projets",
     resume: "CV",
     blog: "Blog",
@@ -532,7 +532,7 @@ const en: Dictionary = {
   },
   nav: {
     label: "Main navigation",
-    logoAria: "back to home",
+    logoAria: "Jack0237, back to home",
     projects: "Projects",
     resume: "Resume",
     blog: "Blog",

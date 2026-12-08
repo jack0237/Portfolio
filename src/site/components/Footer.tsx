@@ -24,7 +24,7 @@ export function formatBuildDate(locale: Locale) {
   }).format(new Date(BUILD_DATE_ISO));
 }
 
-// Pied de page global (DESIGN.md 5) : fond encre, focus jaune. Identité (logo, variante touche jaune),
+// Pied de page global (DESIGN.md 5) : fond encre, focus jaune. Identité (logo sur encre : J jaune, mot papier),
 // pages, profils, CV, puis date de mise à jour et langue. Sous 960 px : identité pleine largeur, deux colonnes.
 // Le pied de page, présent sur chaque page du site et porteur lui-même d'un lien « Contact », monte aussi la
 // popup de contact (une fois par page) ; le lien garde la section Contact de l'Accueil comme repli sans JavaScript.

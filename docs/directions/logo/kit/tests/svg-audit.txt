@@ -1,0 +1,60 @@
+
+=== jack0237-logo.svg  (4006 bytes)
+viewBox 0 -715 4603 729 · aspect 6.314 (extra-wide)
+colours 1: #16140f · gradients 0 · anchors 225
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+▲ WARN [near-miss-angle] 5 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 148.5° (→150°) len 185.4 at (3301,-218); 179.2° (→0°) len 348.0 at (3143,-112); 147.4° (→150°) len 263.5 at (3677,-396); 179.5° (→0°) len 321.0 at (3899,-547); 179.3° (→0°) len 339.0 at (4475,-547). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+· INFO [complexity] 225 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 90/100 (heuristic)
+
+=== jack0237-logo-sur-encre.svg  (5776 bytes)
+viewBox 0 -715 4603 729 · aspect 6.314 (extra-wide)
+colours 2: #ffd43b #f7f5ee · gradients 0 · anchors 242
+margins L4.0 R4.0 T4.0 B4.0 · bbox fill 0.987
+▲ WARN [near-miss-angle] 5 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 148.5° (→150°) len 187.7 at (3299,-221); 179.2° (→0°) len 348.0 at (3139,-108); 147.4° (→150°) len 263.5 at (3681,-394); 179.5° (→0°) len 321.0 at (3903,-551); 179.3° (→0°) len 339.0 at (4479,-551). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+· INFO [complexity] 242 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 90/100 (heuristic)
+
+=== jack0237-symbole.svg  (275 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #16140f · gradients 0 · anchors 12
+margins L40.0 R40.0 T38.0 B42.0 · bbox fill 0.473
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== jack0237-tuile.svg  (530 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 24
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== jack0237-favicon-16.svg  (316 bytes)
+viewBox 0 0 16 16 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 19
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== jack0237-favicon-32.svg  (322 bytes)
+viewBox 0 0 32 32 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 19
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== icon.svg  (316 bytes)
+viewBox 0 0 16 16 · aspect 1.0 (square)
+colours 2: #16140f #ffd43b · gradients 0 · anchors 19
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== avatar.svg  (372 bytes)
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #ffd43b #16140f · gradients 0 · anchors 17
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
