@@ -3,6 +3,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { PORTRAIT_URL, SITE_URL, SOCIALS, type Locale } from "@/lib/site";
 import { fontVariables } from "./fonts";
 import { JsonLd } from "./components/JsonLd";
+import { LogoSprite } from "./components/Logo";
 
 // Document commun aux layouts racines FR (app/(fr)) et EN (app/(en)).
 // Deux layouts racines permettent un <html lang> correct sans segment dynamique.
@@ -30,6 +31,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
           {dict.global.skip}
         </a>
         {children}
+        <LogoSprite />
       </body>
     </html>
   );

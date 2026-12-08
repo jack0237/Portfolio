@@ -172,46 +172,41 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
   vertical-align: -0.1em;
 }
 
-/* ---------- Logo : touche « J » (DESIGN 7) ---------- */
+/* ---------- Logo : mot-symbole « Bloc » en SVG inline (DESIGN 7) ---------- */
+/* Hauteur --logo-height (22 px, 18 px sous 360 px), largeur tirée du viewBox. Survol : filet de 2 px
+   sous le logo, comme la navigation, sans changement de couleur. */
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--logo-gap);
+  flex: none;
   min-height: var(--target-min);
   color: var(--color-text);
   text-decoration: none;
 }
-.brand__key {
+.brand__logo {
   display: block;
-  flex: none;
-  width: var(--logo-size);
-  height: var(--logo-size);
-  padding: var(--logo-face-inset);
-  border-radius: var(--radius-md);
-  background: var(--color-ink);
+  height: var(--logo-height);
+  width: auto;
+  aspect-ratio: 4603 / 729;
 }
-.brand__face {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  border-radius: var(--logo-face-radius);
-  background: var(--color-ink-2);
-  color: var(--color-brand);
-  font-family: var(--font-title);
-  font-weight: var(--weight-title);
-  font-size: var(--text-logo-key);
-  line-height: 1;
+.brand::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% + var(--logo-height) / 2 + var(--underline-offset));
+  height: var(--underline-strong);
+  background: currentColor;
+  visibility: hidden;
 }
-.brand__word {
-  font-family: var(--font-title);
-  font-weight: var(--weight-title);
-  font-size: var(--text-logo);
-  line-height: 1;
-}
-.brand:hover .brand__word { text-decoration: underline; text-decoration-thickness: var(--underline-strong); }
-.brand--on-ink { color: var(--color-text-on-ink); }
-.brand--on-ink .brand__key { background: var(--color-brand); }
-.brand--on-ink .brand__face { background: var(--color-brand-deep); color: var(--color-ink); }
+.brand:hover::after { visibility: visible; }
+.brand__symbol { display: none; }
+/* Définition des chemins (Logo.tsx, LogoSprite) : hors flux, sans display: none pour rester référençable */
+.logo-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Sur encre (pied de page) : J jaune, mot papier */
+.brand--on-ink { color: var(--color-text-on-ink); --logo-j: var(--color-brand); }
+/* Contraste élevé : le remplissage SVG n'est pas forcé, le J jaune disparaîtrait sur un fond clair (QA QL-01) */
+@media (forced-colors: active) { .brand--on-ink { --logo-j: currentColor; } }
 
 /* ---------- En-tête (DESIGN 5) : dans la bande jaune, non collant ---------- */
 .site-header__inner {
@@ -287,18 +282,12 @@ a:hover { text-decoration-thickness: var(--underline-strong); }
   text-decoration-thickness: var(--underline-strong);
 }
 
-/* Sous 360 px, logo, FR / EN et « Menu » ne tiennent pas sur une ligne : la touche seule reste
-   (le mot est masqué visuellement mais reste lu : « Jack0237, retour à l'accueil »). */
-@media (max-width: 359px) {
-  .site-header .brand__word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+/* Sous 340 px, même à 18 px de haut le logo (114 px), FR / EN et « Menu » débordent sur la marge de droite
+   (335 px requis) : l'en-tête montre le symbole seul, 24 px (DESIGN 7). Le nom accessible ne change pas. */
+@media (max-width: 339px) {
+  .site-header .brand__logo { display: none; }
+  .site-header .brand__symbol { display: block; width: var(--logo-symbol-size); height: var(--logo-symbol-size); }
+  .site-header .brand::after { top: calc(50% + var(--logo-symbol-size) / 2 + var(--underline-offset)); }
 }
 @media (min-width: 960px) {
   .site-header__inner { gap: var(--space-8); }

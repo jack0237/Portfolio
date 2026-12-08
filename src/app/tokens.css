@@ -42,8 +42,6 @@
   --text-small: 0.9375rem;
   --text-caption: 0.875rem;
   --text-button: 1rem;
-  --text-logo: 1.3125rem;
-  --text-logo-key: 1.125rem;
 
   --leading-display: 1.02;
   --leading-h1: 1.05;
@@ -103,10 +101,9 @@
   --avail-pad: 4px 12px;
   --bullet: 8px;
   --menu-min-w: 220px;
-  --logo-size: 36px;
-  --logo-face-inset: 3px 3px 7px;
-  --logo-face-radius: 5px;
-  --logo-gap: 10px;
+  /* Logo (DESIGN 7) : hauteur du mot-symbole, 18 px sous 360 px (plus bas) */
+  --logo-height: 22px;
+  --logo-symbol-size: 24px; /* symbole seul de l'en-tête sous 340 px */
   --capture-pad: var(--space-4);
   /* Popup de contact (DESIGN 5) : boîte de 560 px au plus, à 16 px des bords ; champs de 48 px */
   --dialog-max-w: 560px;
@@ -145,6 +142,11 @@
 /* Voile de la popup de contact. Déclaré sur ::backdrop, qui n'hérite pas des variables de :root
    dans les navigateurs d'avant 2024. */
 ::backdrop { --color-veil: rgb(22 20 15 / 0.6); }
+
+/* Sous 360 px : logo de 18 px (DESIGN 7), le mot reste visible */
+@media (max-width: 359px) {
+  :root { --logo-height: 18px; }
+}
 
 /* md : 600 px */
 @media (min-width: 600px) {

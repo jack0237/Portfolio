@@ -58,9 +58,9 @@ Fichier : `src/app/tokens.css`, réécrit. Nommage conservé (`--color-*`, `--sp
 |---|---|---|
 | `--color-brand` | `#FFD43B` | Jaune signal : fond de la bande du haut (en-tête + hero + titre Projets) et du bandeau Contact ; pastilles (méta, étapes) ; texte des boutons primaires ; libellés de groupe sur encre ; focus sur encre |
 | `--color-brand-pale` | `#FFF3C4` | Plaque derrière la capture produit |
-| `--color-brand-deep` | `#E8BC1E` | Face de la touche du logo quand la touche est jaune (pied de page) |
+| `--color-brand-deep` | `#E8BC1E` | Réserve (n'est plus utilisé par le logo depuis le 2026-12-07) |
 | `--color-ink` | `#16140F` | Encre : fond des boutons primaires, bordure des secondaires, bordure de carte et de capture, section Stack, pied de page, logo |
-| `--color-ink-2` | `#3A362C` | Survol du bouton primaire, face de la touche encre du logo |
+| `--color-ink-2` | `#3A362C` | Survol du bouton primaire |
 | `--color-bg` | `#F7F5EE` | Papier : fond de page par défaut |
 | `--color-surface` | `#FFFFFF` | Cartes (Relanceo), panneau du menu mobile |
 | `--color-text` | `#16140F` | Texte sur jaune, papier, blanc, jaune pâle |
@@ -79,12 +79,12 @@ Supprimés : `--color-accent`, `--color-accent-hover`, `--color-on-accent` (coba
 |---|---|---|
 | encre / jaune | 12,9:1 | texte de la bande du haut et du bandeau Contact, pastilles |
 | jaune / encre | 12,9:1 | bouton primaire, libellés Stack, focus sur encre |
-| jaune / `#3A362C` | 8,5:1 | bouton primaire au survol, « J » du logo |
+| jaune / `#3A362C` | 8,5:1 | bouton primaire au survol |
 | encre / papier, blanc, jaune pâle | 16,9 / 18,4 / 16,5:1 | texte courant |
 | `#57534A` / papier, blanc, jaune pâle | 7,0 / 7,7 / 6,9:1 | texte secondaire |
 | `#57534A` / jaune | 5,4:1 | **interdit quand même** : sur jaune, tout le texte est en encre |
 | papier / encre ; `#B8B2A3` / encre | 16,9 ; 8,7:1 | Stack, pied de page |
-| encre / `#E8BC1E` | 10,2:1 | « J » de la touche jaune |
+| encre / `#E8BC1E` | 10,2:1 | réserve (ancien « J » de la touche jaune) |
 | `#B42318` / papier, blanc | 6,0 / 6,6:1 | erreurs admin |
 
 Règles :
@@ -180,7 +180,7 @@ Gabarits au bureau : **carte projet 5/7** (écart 56) ; **ligne d'automatisation
 |---------------------------------------------- filet #3A362C ---------------------------------|
 | Mise à jour : [date]                                                              FR  EN    |
 ```
-Colonnes 2/1/1/1 au bureau ; sous 960 px, logo sur toute la largeur puis deux colonnes. Titres de colonne en Mona 600 15 px papier. Logo en variante touche jaune.
+Colonnes 2/1/1/1 au bureau ; sous 960 px, logo sur toute la largeur puis deux colonnes. Titres de colonne en Mona 600 15 px papier. Logo sur encre : J jaune, mot papier (section 7).
 
 **Popup de contact** (ajoutée le 2026-12-06, BRIEF « Popup de contact ») :
 - **Déclencheurs** : « Me contacter » du hero, bouton des Services, bouton principal « M'écrire » de la section Contact, lien « Contact » du pied de page, liens « Me contacter » des autres pages. Chacun garde un `href` de repli (section `#contact` de l'Accueil) et ouvre la popup quand le JavaScript est là. Un seul composant client, monté une fois par page.
@@ -261,15 +261,29 @@ Bandeau jaune pleine largeur. Titre « Parlons-en » (h2 dans le DOM, taille `--
 
 ## 7. Logo et favicon
 
-**Logo** : touche de clavier vue de dessus. Carré 36 px rayon 8 encre, face supérieure `#3A362C` rayon 5 (retrait 3 px en haut et sur les côtés, 7 px en bas pour l'épaisseur), « J » Bricolage 700 18 px jaune ; puis « Jack0237 » Bricolage 700 21 px encre, écart 10 px. Variante sur encre (pied de page) : touche jaune, face `#E8BC1E`, « J » encre, mot papier. Implémentation : composant `Logo` en HTML/CSS ou SVG inline, touche `aria-hidden`, `aria-label` « Jack0237, retour à l'accueil » sur le lien.
+**Remplace la touche de clavier (décision du 2026-12-07, concept B « Bloc »).** Kit complet, guide et sources : `docs/directions/logo/kit/` (`GUIDE.md`, `guide.png`, `kit.png`). Recherche et concepts : `docs/directions/logo/BRIEF-LOGO.md`.
 
-**Favicon : oui, à refaire.** L'actuel (`public/icon.svg`) est un « J » papier sur `#16191D` en Mona Sans, aux couleurs de « Produit clair » : il ne correspond plus à la marque. Nouveau jeu :
-- 16 et 32 px (`favicon.ico`, `icon-32.png`, `icon.svg`) : carré encre `#16140F` rayon 6/32, « J » Bricolage 700 **jaune** `#FFD43B`, sans la face de touche (illisible à cette taille) ;
-- 180, 192, 512 px (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) : la touche complète (face `#3A362C`) ;
-- `icon-512-maskable.png` : fond jaune plein, touche encre centrée dans la zone sûre de 80 % ;
-- `src/app/manifest.ts` : `theme_color: "#FFD43B"` (la barre du navigateur mobile prolonge la bande jaune), `background_color: "#F7F5EE"` ; `themeColor` de `src/site/metadata.ts` : `#FFD43B`.
+**Logo** : mot-symbole « Jack0237 ». Le J est un bloc géométrique (un carré à un seul coin arrondi) qui tient lieu de première lettre ; le reste est en contours de Bricolage Grotesque 700, avec un 0 plus étroit (même famille, largeur 82) pour qu'il ne se lise pas O. Il n'y a **plus de symbole devant le mot** : le symbole seul ne sert qu'aux icônes et aux avatars.
 
----
+**Implémentation (`Logo.tsx`)** :
+- **SVG inline**, copié de `kit/logo/jack0237-logo-site.svg` : `viewBox="0 -715 4603 729"`, deux chemins `.logo__j` et `.logo__mot` en `fill="currentColor"`. Pas de fichier externe : la couleur se règle en CSS, aucune requête, net à toute taille. Ne pas retaper le nom en police : le J et le 0 n'existent pas dans le fichier de police.
+- **Nom accessible** : le `<svg>` porte `aria-hidden="true" focusable="false"` ; le lien contient un texte masqué visuellement « Jack0237, retour à l'accueil » (EN : « Jack0237, back to home »). Le nom accessible reste donc celui d'aujourd'hui.
+- **En-tête** (bande jaune) : hauteur **22 px** (largeur 139 px, hauteur de capitale 20 px), couleur `--color-ink`. Le lien garde `min-height: var(--target-min)` et centre le SVG. Au survol : filet de 2 px encre sous le logo (comme la navigation), pas de changement de couleur.
+- **Pied de page** (encre) : même hauteur 22 px ; `.logo__j` en `--color-brand` (J jaune), `.logo__mot` en `--color-text-on-ink` (papier). Le J jaune reprend l'image du favicon (J jaune sur encre) et garde le seul accent de la marque ; le mot papier garde le contraste de lecture (16,9:1). Les fichiers « amincis » du kit (irradiation) servent aux grandes tailles et à l'impression ; à 22 px la différence (0,1 px) est invisible, le même SVG inline suffit.
+- **Sous 360 px** : le mot **reste visible** ; hauteur **18 px** (114 px de large, capitale 16 px, au-dessus du minimum de 14 px). La règle actuelle qui masque `.brand__word` sous 360 px est supprimée. À vérifier à 320 px : si logo, FR / EN et « Menu » ne tiennent toujours pas, remplacer le mot par le symbole seul (`kit/logo/jack0237-symbole.svg`, 24 px), sans changer le nom accessible.
+- **Tokens** : supprimer `--logo-size`, `--logo-face-inset`, `--logo-face-radius`, `--text-logo-key`, `--text-logo` ; ajouter `--logo-height: 22px` (18 px sous 360 px). `--logo-gap` devient inutile. `--color-brand-deep` et `--color-ink-2` perdent leur rôle dans le logo, mais gardent leurs autres usages.
+- **Zone de protection** : un espace égal à la hauteur de l'ergot du J (0,36 × hauteur du logo, soit 8 px à 22 px) autour du logo. **Taille minimale** : 14 px de haut.
+
+**Favicon et icônes** : copier tels quels les fichiers de `kit/web/` dans `public/` (mêmes noms, même `metadata.ts`) :
+- `icon.svg` et `favicon.ico` (16, 32, 48), `icon-32.png` : tuile encre `#16140F`, J **jaune**. Les 16 et 32 px sont des **coupes dédiées** dessinées sur la grille de pixels. Pas de tuile jaune à lettre encre : on confondrait avec le logo JavaScript.
+- `apple-touch-icon.png` (180) : carré encre plein, J jaune (iOS arrondit lui-même).
+- `icon-192.png`, `icon-512.png` : tuile encre arrondie, J jaune.
+- `icon-512-maskable.png` : fond encre plein, J jaune dans la zone sûre de 80 %.
+- `src/app/manifest.ts` **inchangé** : `theme_color: "#FFD43B"` (la barre du navigateur mobile prolonge la bande jaune), `background_color: "#F7F5EE"` ; `themeColor` de `metadata.ts` : `#FFD43B`.
+
+**Avatars** (GitHub, X, LinkedIn) : `kit/social/avatar-400.png` (fond jaune, J encre, recadrage rond sûr) ; variante `avatar-encre-400.png`.
+
+**Image OG** : la skill de logo ne la produit pas ; à refaire par `frontend-developer` ou `visual-asset-curator` selon la section 9 (asset n° 4). Les fichiers actuels `public/og/og-home-*.png` sont dans l'ancienne charte cobalt et montrent « Créer un compte gratuit » et « 100 % gratuit » sur la capture Relanceo.
 
 ## 8. Pages suivantes, même esprit
 
@@ -280,7 +294,7 @@ Règle commune : **chaque page commence par la bande jaune** (en-tête + H1 de p
 - **CV + Certifications** (lot 3) : bande jaune avec H1 « CV », phrase, bouton **primaire** « Télécharger mon CV (PDF) » ; contenu en colonne de 680 px : bio, Expérience (lignes à filets : poste et entreprise à gauche, dates à droite en `tabular-nums`), Compétences en `<dl>` comme la Stack mais sur papier (libellé Mona 600 encre), Certifications (`id="certifications"` ; titre, organisme, date, « en cours » en pastille jaune). Lien « Mon activité sur GitHub ↗ » à la place du calendrier. Pas de niveaux.
 - **Blog** (lot 4) : bande jaune « Blog » + phrase ; liste à filets identique à l'Accueil, tous les articles, sans image, sans pagination sous 30 articles. Vide : « Aucun article publié pour le moment. »
 - **Article** : bande jaune courte : lien « ← Tout le blog », H1 de l'article en `--text-h2` (48 / 36, les titres sont longs), méta (date, durée, « en anglais ») ; corps sur papier, colonne de 680 px, 17 / 1,7 ; h2 internes Bricolage 28, h3 Bricolage 22 ; liens encre soulignés 1 px (pas de jaune dans le texte courant) ; code en pile mono système 15 px, fond blanc, `--border`, rayon 6, défilement horizontal ; citations : filet gauche 4 px **jaune** + texte droit encre ; couverture seulement si vraie image, bordure encre 2 px. `lang` posé sur `<article>`. Article inexistant : 404 réelle.
-- **404** : bande jaune haute (rembourrage 96 / 64) : H1 « Page introuvable », une phrase, bouton primaire « Retour à l'accueil » ; pied de page normal.
+- **404** : bande jaune haute (rembourrage 96 / 64) : H1 « Page introuvable », une phrase, bouton primaire « Retour à l'accueil » ; pied de page normal. Les 404 (de groupe et globale) n'ont aujourd'hui ni en-tête ni pied de page : en les ajoutant (lot 5), monter aussi `LogoSprite` (le logo est un `<use href="#logo-jack0237">`, vide sans le sprite).
 - **Admin** (`noindex`) : tokens appliqués, fond papier, en-tête jaune simple ; chargement « Chargement… » en texte ; erreur en `--color-danger` avec bouton « Réessayer » ; succès en texte encre.
 
 ---
@@ -293,8 +307,8 @@ Règles inchangées : captures réelles, aucune donnée ou marque de client visi
 |---|---|---|
 | 1 | Capture Relanceo bureau | existante (`public/images/projects/relanceo-accueil-*`, 16:10), inchangée |
 | 2 | Recadrage mobile Relanceo | aperçu du tableau de bord de la page d'accueil, source 2x (960 × 620), livré en 480 et 960 px ; remplace `relanceo-accueil-mobile-*` (qui met « Créer un compte gratuit » et « 100 % gratuit » au premier plan) |
-| 3 | Favicon et icônes | section 7 ; SVG source dans `docs/assets-staging/favicon-touche/` |
-| 4 | Image OG FR et EN, 1200 × 630, ≤ 200 Ko | fond jaune `#FFD43B` ; à gauche logo touche, « Wilfried NGUEGUIM » Bricolage 700 64 px encre, « Dev full-stack & automatisation IA » Mona 600 30 px encre, « jack0237.com » Mona 600 26 px encre ; à droite la capture n° 1 sur plaque jaune pâle, bordure encre 2 px ; marges ≥ 64 px ; remplace `public/og/og-home-*.png` |
+| 3 | Favicon et icônes | section 7 ; fichiers prêts dans `docs/directions/logo/kit/web/` |
+| 4 | Image OG FR et EN, 1200 × 630, ≤ 200 Ko | fond jaune `#FFD43B` ; à gauche le logo encre (`kit/logo/jack0237-logo.svg`, 44 px de haut), « Wilfried NGUEGUIM » Bricolage 700 64 px encre, « Dev full-stack & automatisation IA » Mona 600 30 px encre, « jack0237.com » Mona 600 26 px encre ; à droite la capture n° 1 sur plaque jaune pâle, bordure encre 2 px ; marges ≥ 64 px ; remplace `public/og/og-home-*.png` |
 | 5 | Workflows n8n (si validé) | thème clair, secrets et clients masqués, 16:10 |
 
 ---
@@ -310,7 +324,7 @@ Le lot 1 a implémenté « Produit clair ». La structure des composants reste ;
 | `src/site/fonts.ts` | deuxième `localFont` (`--font-bricolage`, poids 700, `display: swap`, `preload: true`, `adjustFontFallback: "Arial"`) ; `fontVariables` exporte les deux |
 | `src/app/globals.css` | `body` papier ; titres en `--font-title` 700 ; boutons primaire et secondaire ; liens ; focus via `--color-focus` ; `.section--ink` (fond encre, textes et filets « on-ink », focus jaune) ; `.band` jaune réutilisable par toutes les pages |
 | `src/app/home.css` | bande du haut + chevauchement ; carte bordée d'encre sans ombre ; plaque jaune pâle ; pastilles ; Stack en `.section--ink` ; Contact en bandeau jaune ; soulignement jaune du Blog ; bascule à 960 |
-| `Header.tsx`, `MobileMenu.tsx`, nouveau `Logo.tsx` | logo touche ; en-tête rendu dans la bande jaune (`HomePage.tsx` regroupe `Header`, `Hero` et le titre de `ProjectsSection` dans un même conteneur) ; panneau du menu sans ombre, bordure encre |
+| `Header.tsx`, `MobileMenu.tsx`, nouveau `Logo.tsx` | logo (section 7, mot-symbole « Bloc » depuis le 2026-12-07) ; en-tête rendu dans la bande jaune (`HomePage.tsx` regroupe `Header`, `Hero` et le titre de `ProjectsSection` dans un même conteneur) ; panneau du menu sans ombre, bordure encre |
 | `Footer.tsx` | fond encre, logo variante jaune, focus jaune |
 | `Hero.tsx`, `ProjectsSection.tsx` | disponibilité en pastille encre ; titre « Projets » déplacé dans la bande, `aria-labelledby` conservé |
 | `RelanceoCard.tsx` | bouton primaire ; pastille méta ; plaque ; source mobile = asset n° 2 ; texte avant la capture en mobile (retirer `order: -1` de `.relanceo__capture`) |
@@ -334,6 +348,7 @@ Fin de lot : rendus 1440, 960, 600 et 390 px dans `docs/screenshots/v2/`, aucun 
 | Blog et article | **Validé par l'utilisateur le 2026-12-06 (lot 4)** ; sortis de `LegacyShell` (`src/site/blog/`) | 2026-12-05 | articles lus dans l'API (vide : état vide) ; article sans `lang` = français ; tags et eyebrow masqués ; corps Markdown sans HTML brut ; couverture seulement si URL https ; captures `docs/screenshots/v2/blog-*` (`-demo` = faux articles d'une API locale) |
 | Contact | Section de l'Accueil, pas de page ; popup avec formulaire depuis le 2026-12-06 (section 5) | 2026-12-06 | `/contact` redirige vers `/#contact` si l'URL existe |
 | Popup de contact | **Validée par l'utilisateur le 2026-12-07** (Contact retiré de l'en-tête et du menu mobile) | 2026-12-06 | `<dialog>` monté par le pied de page (`src/site/contact/`), déclencheurs `a[data-contact]` avec repli `#contact` ou `mailto:` ; route `/api/contact` (Resend, `RESEND_API_KEY` à poser dans Vercel, voir `.env.example`) ; captures `docs/screenshots/v2/contact-*` |
+| Logo et favicon | **Intégré le 2026-12-07, à valider** (`frontend-developer`) : logo SVG inline, icônes du kit dans `public/`, images OG refaites | 2026-12-07 | chemins écrits une fois par page (`LogoSprite`, `<use>`) ; sous 340 px l'en-tête montre le symbole seul (le mot à 18 px déborde de 14 px à 320) ; OG : source `docs/directions/og/` (`og-home.html`, `render.mjs`), capture n° 1 recadrée sans la navigation ni « 100 % gratuit », le bouton « Créer un compte gratuit » reste visible (question 12.1) ; captures `docs/screenshots/v2/logo-*` |
 | 404, admin | À faire | | lot 5 |
 
 Décisions toujours valables : aucune animation ; en-tête « Jack0237 » seul ; FR à `/`, EN à `/en` ; contact en section de l'Accueil plus popup à formulaire (2026-12-06, section 5) ; téléphone seulement sur le CV ; Stack en texte ; calendrier GitHub remplacé par un lien ; mise en production quand toutes les pages sont refaites.
@@ -341,5 +356,5 @@ Décisions toujours valables : aucune animation ; en-tête « Jack0237 » seul ;
 ## 12. Questions ouvertes
 
 1. **Capture bureau de Relanceo** : elle montre, en petit, « Compte gratuit », « Créer un compte gratuit » et « 100 % gratuit » (textes du site Relanceo lui-même). La règle « sans mention de gratuité » vaut-elle aussi pour l'image ? Si oui : capture du tableau de bord avec un compte de démonstration, ou recadrage qui écarte ces zones.
-2. **Favicon** : « J » jaune sur encre (proposé) ou touche encre sur fond jaune ?
+2. ~~**Favicon**~~ : tranché le 2026-12-07, J-bloc jaune sur tuile encre (section 7).
 3. Toujours ouvertes : captures réelles des workflows n8n à la place des pastilles d'étapes ; titres d'articles générés en capitales et en anglais (à corriger dans le workflow n8n).

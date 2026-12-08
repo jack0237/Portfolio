@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  Source des images OG de l'Accueil (DESIGN.md §9, asset n° 4), charte « Jaune signal » et logo « Bloc ».
+  Paramètres : ?lang=fr|en ; ?cadre=accueil (par défaut : capture n° 1, hero de relanceo.cloud)
+  ou ?cadre=tableau (variante sans le bouton « Créer un compte gratuit », aperçu du tableau de bord seul).
+  Régénérer : node docs/directions/og/render.mjs (serveur inutile, rendu en file://).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OG Accueil</title>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("../../../src/fonts/bricolage-grotesque-700-latin.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Mona"; src: url("../../../src/fonts/mona-sans-var-latin.woff2") format("woff2"); font-weight: 200 900; }
+  :root {
+    --brand: #ffd43b; --brand-pale: #fff3c4; --ink: #16140f;
+    --m: 64px;            /* marges ≥ 64 px */
+    --col-gap: 40px;
+    --text-w: 400px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--brand);
+    color: var(--ink);
+    font-family: "Mona", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .texte {
+    position: absolute;
+    left: var(--m); top: var(--m); bottom: var(--m);
+    width: var(--text-w);
+    display: flex; flex-direction: column;
+  }
+  .logo { display: block; align-self: flex-start; height: 44px; width: auto; }
+  .bloc { margin-top: auto; margin-bottom: auto; }
+  .nom { font-family: "Bricolage"; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.01em; }
+  .metier { margin-top: 20px; font-weight: 600; font-size: 30px; line-height: 1.25; }
+  .url { font-weight: 600; font-size: 26px; line-height: 1; }
+  .plaque {
+    position: absolute;
+    right: var(--m);
+    top: 50%; transform: translateY(-50%);
+    left: calc(var(--m) + var(--text-w) + var(--col-gap));
+    padding: 24px;
+    background: var(--brand-pale);
+    border-radius: 6px;
+  }
+  .capture {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: #f6f5f1;
+    width: 100%;
+    /* Fenêtre (x, y, largeur, hauteur) dans la source 2880 × 1800, définie par le cadre choisi */
+    aspect-ratio: var(--cw) / var(--ch);
+  }
+  .capture img {
+    position: absolute;
+    left: 0; top: 0;
+    width: calc(2880 / var(--cw) * 100%);
+    transform: translate(calc(-1 * var(--cx) / 2880 * 100%), calc(-1 * var(--cy) / 1800 * 100%));
+  }
+  /* Capture n° 1 : titre, texte, aperçu du tableau de bord et boutons du hero ; écarte la navigation
+     (« Gratuit », « Compte gratuit ») et la ligne « 100 % gratuit, sans carte bancaire ». */
+  .capture[data-cadre="accueil"] { --cx: 290; --cy: 215; --cw: 2220; --ch: 740; }
+  /* Variante : aperçu du tableau de bord seul (même cadre que l'asset n° 2), aucune mention de gratuité. */
+  .capture[data-cadre="tableau"] { --cx: 1560; --cy: 320; --cw: 960; --ch: 620; }
+</style>
+</head>
+<body>
+  <div class="texte">
+    <img class="logo" src="../logo/kit/logo/jack0237-logo.svg" alt="Jack0237">
+    <div class="bloc">
+      <p class="nom">Wilfried NGUEGUIM</p>
+      <p class="metier" id="metier">Dev full-stack &amp; automatisation IA</p>
+    </div>
+    <p class="url">jack0237.com</p>
+  </div>
+  <div class="plaque">
+    <div class="capture" id="capture" data-cadre="accueil">
+      <img src="../../assets-staging/relanceo-accueil-2880x1800-2026-12-05.png" alt="">
+    </div>
+  </div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const lang = q.get("lang") === "en" ? "en" : "fr";
+  document.documentElement.lang = lang;
+  if (lang === "en") document.getElementById("metier").textContent = "Full-stack & AI automation developer";
+  document.getElementById("capture").dataset.cadre = q.get("cadre") === "tableau" ? "tableau" : "accueil";
+</script>
+</body>
+</html>

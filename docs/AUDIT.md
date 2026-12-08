@@ -244,3 +244,56 @@ Serveur 3139 arrêté ; `.next` laissé tel que construit (aucune fausse clé n'
 
 ## Verdict popup de contact
 Prêt : 0 bloquant, 0 à corriger, 4 améliorations. À faire hors QA avant mise en ligne : poser `RESEND_API_KEY` dans Vercel et envoyer un vrai message de bout en bout.
+
+---
+
+# Logo Bloc (hors lot, demande du 2026-12-07)
+
+Audit QA du 2026-12-07, changements non commités de `redesign/v2` (logo en-tête et pied de page, favicons, icônes, OG). Build de production sur le port 3139 (arrêté à la fin), Chrome piloté par playwright-core, axe-core 4.x, Lighthouse mobile (3 passes). Specs : DESIGN §7 et §9 (asset n° 4), `docs/directions/logo/kit/GUIDE.md`, BRIEF « Logo ». Captures : `docs/screenshots/v2/logo-qa-*`.
+
+## Scores Lighthouse mobile `/` (3 passes, headless local)
+
+| Page | Perf | A11y | BP | SEO | FCP | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 100 / 100 / 100 | 100 | 100 | 100 | 1,1 s | 1,1 s | 0 | 50-60 ms |
+
+Pas de régression (référence : 96-98 avec FCP 1,1 s). HTML de `/` : 90 Ko brut, 16 Ko gzip.
+
+## Vérifié (preuve)
+
+- **Largeurs** : 1440, 960, 600, 390, 360, 340, 339, 320 px, FR et EN, sur `/`, `/projects`, `/resume`, `/blog` (et équivalents `/en/...`) : 0 débordement horizontal (`scrollWidth` = largeur) ; Menu (sous 960 px) et FR / EN dans le viewport, bord droit du Menu à `largeur - 20` ; nom du lien « Jack0237, retour à l'accueil » / « Jack0237, back to home » sur chaque page.
+- **Tailles** : mot 22 px de haut (138,9 px de large) de 1440 à 360 px, 18 px (113,6 px) à 340 px et dans le pied de page sous 360 px ; à 339 et 320 px, l'en-tête montre le symbole seul (24 px, mot en `display: none`), pied de page avec le mot. Cible du lien : 44 px de haut, 24 px de large au minimum (WCAG 2.5.8).
+- **Couleurs** (pixels du rendu 2x) : en-tête `#16140F` sur `#FFD43B` (12,9:1) ; pied de page : J `#FFD43B` (12,9:1 sur l'encre), mot `#F7F5EE` (16,9:1), rien d'autre.
+- **Netteté** : rendu à 1x et 2x (1440, 390, 320) regardé agrandi : contours nets, 0 distinct de O, J crochu lisible, symbole 24 px net à 320 px.
+- **Nom accessible** : arbre d'accessibilité = `link "Jack0237, retour à l'accueil"`, commence par le mot affiché ; SVG `aria-hidden`, `focusable=false` (3 sur 3). Pas de tiret cadratin dans `logoAria` ni dans le rendu de `/` et `/en`.
+- **Focus** : contour plein de 3 px, décalage 3 px, `:focus-visible` : encre sur la bande jaune (12,9:1), jaune sur le pied de page (12,9:1) ; vu sur le mot (1440 et 390) et sur le symbole (320).
+- **Survol** : filet de 2 px sous le logo, en `currentColor` (encre en-tête, papier pied de page), sans changement de couleur.
+- **Zoom** : 200 % (720x450 et 640x360) : mot 22 px, 0 débordement, Menu à 32 px du bord ; 400 % (320x225) : symbole seul, 0 débordement.
+- **Icônes** : `<link rel=icon>` x3 (`/favicon.ico` sizes any, `/icon.svg`, `/icon-32.png`), `apple-touch-icon` 180, `rel=manifest`, `theme-color #FFD43B`. En 200 : `favicon.ico` (`image/x-icon`, 16, 32, 48 px en PNG), `icon.svg` (`image/svg+xml`), `icon-32.png`, `apple-touch-icon.png` (180, plein), `icon-192.png`, `icon-512.png` (coins transparents), `icon-512-maskable.png` (J dans 143-368 px, zone sûre 80 % respectée) tous `image/png` aux bonnes dimensions ; lus un à un : J jaune sur encre, coupes 16 et 32 nettes. Manifeste `application/manifest+json` valide (icônes 192, 512, 512 maskable, `theme_color #FFD43B`, `background_color #F7F5EE`).
+- **OG** : `og:image` et `twitter:image` pointent vers `og-home-fr.png` (FR) et `og-home-en.png` (EN) : 1200x630, 70,9 Ko chacun (limite 200 Ko), servis en 200 `image/png`. Textes lus : logo Jack0237, « Wilfried NGUEGUIM », « Dev full-stack & automatisation IA » / « Full-stack & AI automation developer », « jack0237.com » ; 0 tiret cadratin.
+- **Non-régression** : popup de contact ouverte depuis le lien « Contact » du pied de page à 1440 (`/`), 390 (`/en/projects`), 320 (`/resume`) : `dialog` modal, focus sur Nom, Échap ferme et rend le focus au lien. Menu mobile à 390, 320, 600 : ouvre (`aria-expanded`), panneau sans chevauchement du logo, Échap ferme. Impression du CV (`emulateMedia print`, FR et EN) : en-tête et pied de page masqués par la feuille d'impression, aucun logo cassé ni vide. axe (WCAG 2 A/AA, 2.1, 2.2 AA, bonnes pratiques) à 1440, 390 et 320 sur les 4 pages x 2 langues : 0 violation, console sans erreur ; seul incomplete : `color-contrast` sur `#projects-title` de l'Accueil (déjà connu).
+- **404** : `/zzz`, `/projects/zzz`, `/en/blog/zzz` : ni en-tête ni logo (connu, lot 5), aucun logo vide. `/blog/zzz` (404 d'article) : en-tête et pied de page complets, logo 139x22 correct, sprite présent.
+
+## Non vérifié
+
+Rendu du favicon dans un vrai onglet (headless, PNG et ICO lus à la place), Safari et iOS (apple-touch-icon, rendu SVG `<use>`), Firefox, Windows en contraste élevé réel (émulation `forcedColors` de Chrome seulement), lecteur d'écran, partage réel sur LinkedIn / X (cache et recadrage de l'aperçu), impression papier du logo, `prefers-reduced-motion` (le logo n'a pas d'animation).
+
+## Findings
+
+### Bloquant
+Aucun.
+
+### À corriger
+- **QL-01 Mode contraste élevé clair : le J jaune du pied de page est presque invisible.** Pied de page, `forcedColors: active` avec `colorScheme: light` : le fond passe à Canvas (blanc), le mot suit la couleur de lien, mais le J garde `--logo-j: var(--color-brand)` (jaune `#FFD43B`, 1,43:1 sur blanc) car le remplissage SVG n'est pas forcé (`logo-qa-fc-light-footer.png`). Le nom accessible reste correct, mais la lettre est à peine visible (en contraste élevé sombre, tout est jaune lisible ; en-tête OK dans les deux cas). Piste : `@media (forced-colors: active) { .brand--on-ink { --logo-j: currentColor; } }`. Rôle : `frontend-developer`. **Corrigé le 2026-12-07** : `@media (forced-colors: active) { .brand--on-ink { --logo-j: currentColor; } }` (vérifié : J en LinkText en contraste élevé, jaune sinon).
+
+### Amélioration
+- **QL-02 `/admin` n'a ni en-tête ni logo** : la page ne rend que `<main class="legacy admin-root">` (« Loading… »), alors que DESIGN §8 prévoit « en-tête jaune simple ». Le sprite du logo y est monté pour rien. axe y signale `page-has-heading-one` (modéré, hérité, hors logo). Rôle : `frontend-developer` (à planifier avec le lot Admin).
+- **QL-03 Image OG : capture Relanceo en français sur la carte EN, et illisible en miniature** : `og-home-en.png` montre « Créer un compte gratuit » et « Voir comment ça marche » ; les textes de la capture font 8 à 10 px dans l'image, donc illisibles en aperçu. La même image `og-home-*` est aussi servie pour `/projects`, `/resume` et `/blog` (comportement antérieur). Piste : recadrer la capture sur le titre, ou la remplacer par une version anglaise. Rôle : `visual-asset-curator`.
+- **QL-04 Aperçu d'onglet non vu** : le favicon n'a pas pu être capturé dans un onglet Chrome ; à regarder à la main (onglet clair et sombre, favoris) avant mise en ligne. Rôle : orchestrateur.
+- **QL-05 Hors logo, vu au passage : la 404 d'article** (`/blog/zzz`) affiche les deux boutons « Retour à l'accueil » et « Back to home » dans la même page FR. Rôle : `frontend-developer` (lot 5).
+
+## Remise en état
+Serveur 3139 arrêté ; ports 3000 et 8080 non touchés ; scripts, mesures et JSON Lighthouse dans le répertoire de session. Captures `logo-qa-*` ajoutées à `docs/screenshots/v2/`. Aucun fichier de code modifié, aucun commit.
+
+## Verdict Logo Bloc
+Prêt : 0 bloquant, 1 à corriger (QL-01, contraste élevé, correctif d'une ligne), 4 améliorations.
