@@ -82,6 +82,13 @@ Le point commun attendu : une charte écrite d'abord (positionnement, « ce que 
 
 **Logo, demande du 2026-12-07** : l'utilisateur veut un logo « simple et pro » comme ceux de Relanceo (`relanceo/brand/`), Kibleo (`kibleo/brand/logo/`) et PGS (`pacy-gaming-studio/brand/v3/`), à la place de la touche de clavier « J » (DESIGN §7). Décisions : le logo porte **Jack0237** (symbole construit sur le « J » + nom) ; il garde les couleurs **Jaune signal** (jaune `#FFD43B`, encre `#16140F`, papier `#F7F5EE`). Méthode : skill `logo-design` (copie dans `kibleo/.claude/skills/logo-design/`). Le workflow n8n est mis de côté à la demande de l'utilisateur (2026-12-07). **Concept retenu par l'utilisateur le 2026-12-07 : B « Bloc »** (`docs/directions/logo/`) : le J géométrique remplit un carré à un seul coin arrondi, remplace la première lettre du nom (« Jack0237 » d'un seul mot) et sert seul de favicon et d'avatar. **Kit final validé par l'utilisateur le 2026-12-07** (`docs/directions/logo/kit/`, DESIGN §7) ; images OG à refaire dans la nouvelle charte avec le logo.
 
+**SEO, décisions du 2026-12-08** (plan `docs/SEO.md` 6, mis en oeuvre en 6.7) :
+- **Textes de SEO 6.3 validés tels quels**, FR et EN : description de l'Accueil, titles Projets et Blog, description du Blog (reportés dans `docs/CONTENT.md`).
+- **`/blog` et `/en/blog` en `noindex, follow` tant qu'aucun article n'est publié** ; ils redeviennent indexables d'eux-mêmes avec le premier article et n'entrent au sitemap qu'à ce moment.
+- **CV PDF laissés indexables** (pas de `X-Robots-Tag`).
+- **Pas d'e-mail dans le JSON-LD `Person`** (le téléphone n'y figure jamais).
+- Vérification Search Console et Bing : par DNS de préférence ; balise HTML possible en repli via `GOOGLE_SITE_VERIFICATION` et `BING_SITE_VERIFICATION` (jetons fournis par l'utilisateur, jamais dans le code).
+
 **Données** : Firebase est abandonné depuis le 2026-09-27. Le site lit l'API auto-hébergée `https://api.jack0237.com` (repo `portfolio-api`, voir `docs/MIGRATION.md`). Les mentions de Firebase plus bas sont historiques.
 
 ## Objectifs

@@ -3,6 +3,7 @@ import type { BlogPost } from "@/lib/api";
 import type { Locale } from "@/lib/site";
 import { Footer } from "@/site/components/Footer";
 import { Header } from "@/site/components/Header";
+import { Breadcrumbs } from "@/site/components/JsonLd";
 import { PostList } from "./PostList";
 import "./blog.css";
 
@@ -17,6 +18,7 @@ export function BlogListPage({ locale, posts }: { locale: Locale; posts: BlogPos
   const b = dict.blog;
   return (
     <>
+      <Breadcrumbs locale={locale} name={b.title} path={BLOG_ALTERNATES[locale]} />
       <Header locale={locale} dict={dict} alternates={BLOG_ALTERNATES} current="blog" />
       <main id="main" tabIndex={-1}>
         <section className="band page-band" aria-labelledby="page-title">

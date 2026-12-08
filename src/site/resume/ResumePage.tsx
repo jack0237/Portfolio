@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, CONTACT_MAILTO, SITE_URL, SOCIALS, cvPath, localePath, t
 import { ExternalLink } from "@/site/components/ExternalLink";
 import { Footer } from "@/site/components/Footer";
 import { Header } from "@/site/components/Header";
+import { Breadcrumbs } from "@/site/components/JsonLd";
 import "./resume.css";
 
 const ALTERNATES = { fr: "/resume", en: "/en/resume" };
@@ -22,6 +23,7 @@ export function ResumePage({ locale }: { locale: Locale }) {
   const r = dict.resume;
   return (
     <>
+      <Breadcrumbs locale={locale} name={r.title} path={ALTERNATES[locale]} />
       <Header locale={locale} dict={dict} alternates={ALTERNATES} current="resume" />
       <main id="main" tabIndex={-1}>
         <PrintHead role={dict.footer.role} />

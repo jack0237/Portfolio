@@ -71,9 +71,13 @@ const fr = {
   meta: {
     title: "Wilfried NGUEGUIM | Dev full-stack & automatisation IA",
     description:
-      "Wilfried NGUEGUIM (Jack0237), développeur full-stack : applis web et mobiles, automatisations n8n et IA. Relanceo en ligne, projets, blog et contact.",
+      "Wilfried NGUEGUIM (Jack0237), développeur full-stack et freelance n8n : sites, applis web et mobiles, automatisations IA. Relanceo en ligne, projets et contact.",
     ogDescription: "Dev full-stack et automatisation n8n / IA. Projets, services et blog.",
-    ogAlt: "Wilfried NGUEGUIM, dev full-stack et automatisation IA",
+    /** Texte alternatif de l'image de partage (og:image:alt, twitter:image:alt), propre à chaque page. */
+    ogAlt:
+      "Wilfried NGUEGUIM, dev full-stack et automatisation IA, à côté d'un aperçu du tableau de bord de Relanceo (exemple illustratif)",
+    /** Premier maillon du fil d'Ariane (JSON-LD BreadcrumbList). */
+    breadcrumbHome: "Accueil",
     jobTitle: "Développeur full-stack et automatisation IA",
     ogLocale: "fr_FR",
   },
@@ -252,11 +256,13 @@ const fr = {
   },
   projects: {
     meta: {
-      title: "Projets : Relanceo, automatisations n8n et IA, apps",
+      title: "Projets de Wilfried NGUEGUIM : Relanceo et automatisations n8n",
       description:
         "Les projets de Wilfried NGUEGUIM (Jack0237) : Relanceo en ligne, automatisations n8n et IA, apps web et mobiles, avec leur stack.",
       ogDescription:
         "Relanceo, automatisations n8n et IA, apps web et mobiles : ce que j'ai construit et avec quoi.",
+      ogAlt:
+        "Aperçu du tableau de bord de Relanceo, le SaaS de relance de factures de Wilfried NGUEGUIM (exemple illustratif)",
     },
     title: "Projets",
     intro:
@@ -386,6 +392,7 @@ const fr = {
       description:
         "CV de Wilfried NGUEGUIM (Jack0237), développeur full-stack : expérience, formation et compétences en React, Node.js, React Native et n8n.",
       ogDescription: "Parcours, formation et compétences de Wilfried NGUEGUIM, dev full-stack. CV en PDF.",
+      ogAlt: "Wilfried NGUEGUIM, dev full-stack et automatisation IA, avec le logo Jack0237 et l'adresse jack0237.com",
     },
     title: "CV",
     intro:
@@ -491,10 +498,10 @@ const fr = {
   },
   blog: {
     meta: {
-      title: "Blog de Jack0237 : automatisation, IA et dev web",
-      description:
-        "Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation, l'IA et le développement web, rédigés avec Gemini et publiés par n8n.",
+      title: "Blog de Jack0237 : automatisation n8n, IA et développement web",
+      description: "Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation n8n, l'IA et le développement web.",
       ogDescription: "Articles sur l'automatisation, l'IA et le développement web, publiés par un workflow n8n.",
+      ogAlt: "Logo Jack0237 et nom de l'auteur du blog, Wilfried NGUEGUIM, dev full-stack et automatisation IA",
     },
     title: "Blog",
     intro:
@@ -524,9 +531,11 @@ const en: Dictionary = {
   meta: {
     title: "Wilfried NGUEGUIM | Full-stack & AI automation developer",
     description:
-      "Wilfried NGUEGUIM (Jack0237), full-stack developer: web and mobile apps, n8n and AI automations. Relanceo is live. Projects, blog and contact.",
+      "Wilfried NGUEGUIM (Jack0237), full-stack developer and n8n freelancer: websites, web and mobile apps, AI automations. Relanceo is live. Projects and contact.",
     ogDescription: "Full-stack developer and n8n / AI automation. Projects, services and blog.",
-    ogAlt: "Wilfried NGUEGUIM, full-stack and AI automation developer",
+    ogAlt:
+      "Wilfried NGUEGUIM, full-stack and AI automation developer, next to a preview of the Relanceo dashboard (illustrative example, in French)",
+    breadcrumbHome: "Home",
     jobTitle: "Full-stack and AI automation developer",
     ogLocale: "en_US",
   },
@@ -704,10 +713,12 @@ const en: Dictionary = {
   },
   projects: {
     meta: {
-      title: "Projects: Relanceo, n8n and AI automations, apps",
+      title: "Projects by Wilfried NGUEGUIM: Relanceo and n8n automations",
       description:
         "Projects by Wilfried NGUEGUIM (Jack0237): Relanceo is live, n8n and AI automations, web and mobile apps, with their stack.",
       ogDescription: "Relanceo, n8n and AI automations, web and mobile apps: what I built and with what.",
+      ogAlt:
+        "Preview of the dashboard of Relanceo, the invoice reminder SaaS built by Wilfried NGUEGUIM (illustrative example, in French)",
     },
     title: "Projects",
     intro:
@@ -836,6 +847,7 @@ const en: Dictionary = {
       description:
         "Resume of Wilfried NGUEGUIM (Jack0237), full-stack developer: experience, education and skills in React, Node.js, React Native and n8n.",
       ogDescription: "Experience, education and skills of Wilfried NGUEGUIM, full-stack developer. Resume as a PDF.",
+      ogAlt: "Wilfried NGUEGUIM, full-stack and AI automation developer, with the Jack0237 logo and the jack0237.com address",
     },
     title: "Resume",
     intro: "Full-stack and automation developer: my experience, education and skills, with the resume to download.",
@@ -939,10 +951,10 @@ const en: Dictionary = {
   },
   blog: {
     meta: {
-      title: "Jack0237 blog: automation, AI and web development",
-      description:
-        "Jack0237 blog by Wilfried NGUEGUIM: articles on automation, AI and web development, written with Gemini and published through n8n.",
+      title: "Jack0237 blog: n8n automation, AI and web development",
+      description: "Jack0237 blog by Wilfried NGUEGUIM: articles on n8n automation, AI and web development.",
       ogDescription: "Articles on automation, AI and web development, published by an n8n workflow.",
+      ogAlt: "Jack0237 logo and the name of the blog's author, Wilfried NGUEGUIM, full-stack and AI automation developer",
     },
     title: "Blog",
     intro:

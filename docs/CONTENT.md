@@ -27,10 +27,11 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160). Le nom est en tête (
 | Champ | FR (`/`) | EN (`/en`) |
 |---|---|---|
 | `title` (absolu, sans suffixe) | Wilfried NGUEGUIM \| Dev full-stack & automatisation IA (54) | Wilfried NGUEGUIM \| Full-stack & AI automation developer (56) |
-| `description` | Wilfried NGUEGUIM (Jack0237), développeur full-stack : applis web et mobiles, automatisations n8n et IA. Relanceo en ligne, projets, blog et contact. (149) | Wilfried NGUEGUIM (Jack0237), full-stack developer: web and mobile apps, n8n and AI automations. Relanceo is live. Projects, blog and contact. (142) |
+| `description` (validée le 2026-12-08, `SEO.md` 6.3) | Wilfried NGUEGUIM (Jack0237), développeur full-stack et freelance n8n : sites, applis web et mobiles, automatisations IA. Relanceo en ligne, projets et contact. (160) | Wilfried NGUEGUIM (Jack0237), full-stack developer and n8n freelancer: websites, web and mobile apps, AI automations. Relanceo is live. Projects and contact. (157) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Dev full-stack et automatisation n8n / IA. Projets, services et blog. | Full-stack developer and n8n / AI automation. Projects, services and blog. |
-| `og:image:alt` | Wilfried NGUEGUIM, dev full-stack et automatisation IA | Wilfried NGUEGUIM, full-stack and AI automation developer |
+| `og:image:alt` et `twitter:image:alt` (2026-12-08, décrit l'image servie ; proposé par `frontend-developer`, à relire) | Wilfried NGUEGUIM, dev full-stack et automatisation IA, à côté d'un aperçu du tableau de bord de Relanceo (exemple illustratif) | Wilfried NGUEGUIM, full-stack and AI automation developer, next to a preview of the Relanceo dashboard (illustrative example, in French) |
+| Fil d'Ariane (JSON-LD `BreadcrumbList`, premier maillon) | Accueil | Home |
 | JSON-LD `jobTitle` | Développeur full-stack et automatisation IA | Full-stack and AI automation developer |
 
 Variante de title avec pseudo (`SEO.md` 3.2) : `Wilfried NGUEGUIM (Jack0237), dev full-stack et IA` / `Wilfried NGUEGUIM (Jack0237), full-stack and AI dev`. Non retenue : le pseudo est déjà dans la description et l'en-tête.
@@ -354,10 +355,11 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160).
 
 | Champ | FR | EN |
 |---|---|---|
-| `title` (absolu) | Projets : Relanceo, automatisations n8n et IA, apps (51) | Projects: Relanceo, n8n and AI automations, apps (48) |
+| `title` (absolu, validé le 2026-12-08, `SEO.md` 6.3) | Projets de Wilfried NGUEGUIM : Relanceo et automatisations n8n (62) | Projects by Wilfried NGUEGUIM: Relanceo and n8n automations (59) |
 | `description` | Les projets de Wilfried NGUEGUIM (Jack0237) : Relanceo en ligne, automatisations n8n et IA, apps web et mobiles, avec leur stack. (129) | Projects by Wilfried NGUEGUIM (Jack0237): Relanceo is live, n8n and AI automations, web and mobile apps, with their stack. (122) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Relanceo, automatisations n8n et IA, apps web et mobiles : ce que j'ai construit et avec quoi. | Relanceo, n8n and AI automations, web and mobile apps: what I built and with what. |
+| `og:image:alt` et `twitter:image:alt` (2026-12-08, image de l'Accueil ; à relire) | Aperçu du tableau de bord de Relanceo, le SaaS de relance de factures de Wilfried NGUEGUIM (exemple illustratif) | Preview of the dashboard of Relanceo, the invoice reminder SaaS built by Wilfried NGUEGUIM (illustrative example, in French) |
 
 ### 6.2 Bande jaune
 
@@ -527,6 +529,7 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160).
 | `description` | CV de Wilfried NGUEGUIM (Jack0237), développeur full-stack : expérience, formation et compétences en React, Node.js, React Native et n8n. (137) | Resume of Wilfried NGUEGUIM (Jack0237), full-stack developer: experience, education and skills in React, Node.js, React Native and n8n. (135) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Parcours, formation et compétences de Wilfried NGUEGUIM, dev full-stack. CV en PDF. | Experience, education and skills of Wilfried NGUEGUIM, full-stack developer. Resume as a PDF. |
+| `og:image:alt` et `twitter:image:alt` (2026-12-08, image de l'Accueil ; à relire) | Wilfried NGUEGUIM, dev full-stack et automatisation IA, avec le logo Jack0237 et l'adresse jack0237.com | Wilfried NGUEGUIM, full-stack and AI automation developer, with the Jack0237 logo and the jack0237.com address |
 
 ### 7.2 Bande jaune
 
@@ -663,12 +666,14 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160). Le title de `SEO.md` 
 
 | Champ | FR (`/blog`) | EN (`/en/blog`) |
 |---|---|---|
-| `title` (absolu) | Blog de Jack0237 : automatisation, IA et dev web (49) | Jack0237 blog: automation, AI and web development (49) |
-| `description` | Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation, l'IA et le développement web, rédigés avec Gemini et publiés par n8n. (139) | Jack0237 blog by Wilfried NGUEGUIM: articles on automation, AI and web development, written with Gemini and published through n8n. (130) |
+| `title` (absolu, validé le 2026-12-08, `SEO.md` 6.3) | Blog de Jack0237 : automatisation n8n, IA et développement web (62) | Jack0237 blog: n8n automation, AI and web development (53) |
+| `description` (validée le 2026-12-08, `SEO.md` 6.3) | Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation n8n, l'IA et le développement web. (103) | Jack0237 blog by Wilfried NGUEGUIM: articles on n8n automation, AI and web development. (87) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Articles sur l'automatisation, l'IA et le développement web, publiés par un workflow n8n. | Articles on automation, AI and web development, published by an n8n workflow. |
+| `og:image:alt` et `twitter:image:alt` (2026-12-08, image de l'Accueil ; à relire) | Logo Jack0237 et nom de l'auteur du blog, Wilfried NGUEGUIM, dev full-stack et automatisation IA | Jack0237 logo and the name of the blog's author, Wilfried NGUEGUIM, full-stack and AI automation developer |
+| `robots` | `noindex, follow` tant qu'aucun article n'est publié (décision du 2026-12-08), indexable ensuite | idem |
 
-Écart avec le code : la description actuelle ne dit pas comment les articles sont produits ; la version ci-dessus l'ajoute (voir 8.8, question 2). Si l'utilisateur ne veut pas de cette mention, garder la description du code.
+Mise à jour du 2026-12-08 : la mention « rédigés avec Gemini et publiés par n8n » est retirée de la description (texte de `SEO.md` 6.3 validé par l'utilisateur) ; elle reste dans la bande de la page et dans l'`og:description`.
 
 ### 8.2 Bande jaune de la liste
 

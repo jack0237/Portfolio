@@ -13,6 +13,8 @@ Conventions :
 
 ## 1. Audit rapide du site actuel (CRA, jack0237.com)
 
+> **Obsolète (2026-12-08)** : historique du site CRA de septembre, remplacé par le site Next.js. Seul A7 (`www` injoignable) reste ouvert (6.1 C9, action P1-4). État actuel : section 6.
+
 Méthode : lecture du code (`public/index.html`, `public/robots.txt`, `public/manifest.json`, `vercel.json`, `src/App.js`, composants) et requêtes `curl` sur la production le 2026-09-25. **Lighthouse non exécuté** (règle de la mission : aucune installation ; `npx lighthouse` aurait installé le paquet). Score « avant » à mesurer par `ux-qa-auditor` avant la bascule, pour comparaison.
 
 ### 1.1 Constats
@@ -52,7 +54,7 @@ Le site actuel est pratiquement invisible sur son propre nom et, pire, s'annonce
 | CV + Certifications | `/resume` | `/en/resume` |
 | Blog (liste) | `/blog` | `/en/blog` |
 | Article | `/blog/[id]` (URL unique, voir 2.6) | pas de doublon |
-| Contact / services | `/contact` | `/en/contact` |
+| ~~Contact / services~~ | ~~`/contact`~~ | ~~`/en/contact`~~ (**n'existe plus** : popup de contact depuis le 2026-12-06, `/contact` répond 404) |
 | Admin | `/admin` (noindex) | aucune |
 
 Pourquoi :
@@ -71,7 +73,9 @@ Alternative à arbitrer (Q1) : si la cible prioritaire est le recrutement intern
 
 ### 2.2 Métadonnées par page
 
-Mise en oeuvre : `metadataBase: https://jack0237.com` dans le layout racine, `title.template` = `%s | Jack0237` (sauf Accueil, title absolu), `metadata` statique ou `generateMetadata` par page. Pour les articles (ISR), `generateMetadata` lit Firestore côté serveur ; Next.js détecte les robots « HTML limités » et leur sert les métadonnées dans le `<head>` initial (option `htmlLimitedBots`) : à vérifier en préproduction avec `curl -A "facebookexternalhit"` et `curl -A "LinkedInBot"`.
+> **Mise à jour 2026-12-08** : les titles et descriptions en production sont ceux de `docs/CONTENT.md` (0, 6.1, 7.1, 8.1), révisés selon 6.3 ; le tableau ci-dessous est l'historique de septembre. Les articles sont lus dans l'API `api.jack0237.com`, plus dans Firestore.
+
+Mise en oeuvre : `metadataBase: https://jack0237.com` dans le layout racine, `title.template` = `%s | Jack0237` (sauf Accueil, title absolu), `metadata` statique ou `generateMetadata` par page. Pour les articles (ISR), `generateMetadata` lit Firestore côté serveur (aujourd'hui l'API) ; Next.js détecte les robots « HTML limités » et leur sert les métadonnées dans le `<head>` initial (option `htmlLimitedBots`) : à vérifier en préproduction avec `curl -A "facebookexternalhit"` et `curl -A "LinkedInBot"`.
 
 Longueurs visées : title 50 à 60 caractères, description 140 à 160.
 
@@ -82,7 +86,7 @@ Longueurs visées : title 50 à 60 caractères, description 140 à 160.
 | CV | `CV de Wilfried NGUEGUIM, développeur full-stack` | `Wilfried NGUEGUIM resume, full-stack developer` | Parcours, compétences, certifications réelles |
 | Blog | `Blog de Jack0237 : automatisation, IA et dev web` | `Jack0237 blog: automation, AI and web development` | Thèmes réels des articles |
 | Article | `[titre de l'article]` + template | idem | Champ dédié si ajouté (P2), sinon début du contenu sans Markdown, coupé proprement vers 155 caractères |
-| Contact | `Contact et services, Wilfried NGUEGUIM` | `Contact and services, Wilfried NGUEGUIM` | Les 3 services du brief, moyen de contact réel |
+| ~~Contact~~ | sans objet : la page `/contact` n'existe plus (popup, BRIEF 2026-12-06) | | |
 | Admin | `Admin`, `robots: noindex, nofollow` | | |
 
 Les titles hors Accueil sont des propositions de principe, finalisées par `content-writer` quand chaque page sera conçue.
@@ -147,8 +151,8 @@ Le compte X s'appelle « Jason_0237 » : le relier au même `Person` n'est corre
 
 ### 2.4 Sitemap et robots
 
-- `app/sitemap.ts` : pages FR et EN avec `alternates.languages` ; articles lus dans Firestore (`blogs`) avec `lastModified` dérivé de l'identifiant. Même période de revalidation que le blog, pour que les articles publiés par n8n y entrent sans rebuild.
-- `app/robots.ts` : tout autorisé, ligne `Sitemap: https://jack0237.com/sitemap.xml`. **Ne pas bloquer `/admin` dans robots.txt** : le blocage empêche Google de lire le `noindex`. `/admin` est protégé par `noindex` et par l'authentification Firebase.
+- `app/sitemap.ts` : pages FR et EN avec `alternates.languages` ; articles lus dans l'**API `api.jack0237.com`** (`/v1/blogs`, Firebase abandonné le 2026-09-27) avec `lastModified` = date de mise à jour de l'article (`updatedAt`, sinon `publishedAt`). `lastmod` des pages : `CONTENT_UPDATED` de `src/lib/site.ts` (voir 6.7). Même période de revalidation que le blog, pour que les articles publiés par n8n y entrent sans rebuild. `/blog` et `/en/blog` n'y figurent pas tant que le blog est vide (`noindex`, 6.7).
+- `app/robots.ts` : tout autorisé, ligne `Sitemap: https://jack0237.com/sitemap.xml`. **Ne pas bloquer `/admin` dans robots.txt** : le blocage empêche Google de lire le `noindex`. `/admin` est protégé par `noindex` et par la session de l'API (connexion e-mail et mot de passe).
 - Vraies 404 : `notFound()` pour un article inexistant, page `not-found` bilingue (HTTP 404), à la place de la redirection actuelle vers `/`.
 
 ### 2.5 Images Open Graph
@@ -156,7 +160,7 @@ Le compte X s'appelle « Jason_0237 » : le relier au même `Person` n'est corre
 | Page | Image | Méthode |
 |---|---|---|
 | Accueil FR / EN | Asset n° 9 de `DESIGN.md`, 1200 x 630, une version par langue | Fichier `opengraph-image.png` statique par segment de langue |
-| Projets, CV, Contact, Blog | Même gabarit, titre de la page | Statique ou `opengraph-image.tsx` (`next/og`) |
+| Projets, CV, Blog | Même gabarit, titre de la page (**pas encore fait** : ces pages réutilisent l'image de l'Accueil, avec un `og:image:alt` propre depuis le 2026-12-08, voir 6.7) | Statique ou `opengraph-image.tsx` (`next/og`) |
 | Article | Titre de l'article + visuel de l'article si `image` est une URL valide, sinon visuel de repli n° 8 | `opengraph-image.tsx` généré puis mis en cache |
 
 Balises par page : `og:title`, `og:description`, `og:url` (= canonical), `og:image` (+ dimensions et `alt`), `og:type` (`website`, ou `article` + `article:published_time`), `og:locale` (`fr_FR` / `en_US`) + `og:locale:alternate`, `twitter:card` = `summary_large_image`, `twitter:creator` = `@Jason_0237` si validé (Q6). Mona Sans embarquée dans la génération des images OG.
@@ -327,3 +331,157 @@ Libellés de liens : toujours descriptifs et distincts (« Voir Relanceo en lign
 - Google Search Central, « Tell Google about localized versions of your page » (hreflang, réciprocité, `x-default`, pas de redirection automatique), consulté le 2026-09-25 : https://developers.google.com/search/docs/specialty/international/localized-versions
 - Next.js, `generateMetadata` et champs `metadataBase`, `alternates`, métadonnées en streaming et `htmlLimitedBots` (doc 16.3), consulté le 2026-09-25 : https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 - À revérifier au moment de l'implémentation : conventions de fichiers `sitemap`, `robots`, `opengraph-image` (https://nextjs.org/docs/app/api-reference/file-conventions/metadata), données structurées `ProfilePage` et `Article` de Google (https://developers.google.com/search/docs/appearance/structured-data/profile-page, https://developers.google.com/search/docs/appearance/structured-data/article), Core Web Vitals (https://web.dev/articles/vitals).
+
+---
+
+## 6. Refonte 2 : audit et plan (2026-12-08)
+
+Rédigé par `seo-strategist` sur la branche `redesign/v2`. Preuves : `curl` en lecture sur la production (jack0237.com, 8 pages et quelques URL de test), lecture du code, un Lighthouse local sur un build de production (port 3191, serveur arrêté ensuite). Aucune modification de code. Les sections 1 à 5 ci-dessus restent l'historique de septembre : voir 6.4 pour ce qui est devenu faux.
+
+### 6.1 Constats
+
+**Vérifié en production (curl)**
+
+| # | Constat | Preuve | Verdict |
+|---|---|---|---|
+| C1 | `robots.txt` correct : `Allow: /` et ligne `Sitemap: https://jack0237.com/sitemap.xml`. `/admin` non bloqué, il porte `noindex, nofollow`. | `curl /robots.txt`, `curl /admin` (meta robots) | OK |
+| C2 | Sitemap valide : 8 URLs (4 pages FR + 4 EN), alternates `fr`, `en`, `x-default` réciproques et identiques sur les deux versions. | `curl /sitemap.xml` | OK |
+| C3 | **`lastmod` identique pour toutes les URLs** (`2026-12-08T13:14:17.645Z` = date du build) : Google finit par ignorer un `lastmod` non fiable. Les priorités affichent `0.7000000000000001` (flottant). | `curl /sitemap.xml`, `sitemap.ts` (`BUILD_DATE_ISO`, `priority - 0.1`) | À corriger |
+| C4 | **Le blog est vide** : l'API renvoie `{"items":[],"total":0}`, `/blog` affiche « Aucun article publié pour le moment », le sitemap ne contient aucun article. Aucun `BlogPosting` ne peut être testé en production. | `curl api.../v1/blogs`, `curl /blog` | Bloquant pour le trafic via le blog |
+| C5 | Accueil, Projets, CV, Blog FR et EN : title, description, canonical auto-référent, hreflang `fr` / `en` / `x-default` (FR), `og:*` complets (image 1200x630, `alt`, `locale`, `locale:alternate`), `twitter:*`, un seul `h1`, `<html lang>` correct. HTML complet sans JavaScript (90 Ko sur `/`). | `curl` des 8 URLs | OK |
+| C6 | JSON-LD : `Person` (avec `sameAs` GitHub, LinkedIn, X) sur toutes les pages ; `WebSite` + `ProfilePage` sur Accueil FR et EN. **Pas** de `BreadcrumbList`, pas de `knowsAbout`, pas de `ProfilePage` sur le CV. | `curl` + parsing JSON-LD | Partiel |
+| C7 | **Toutes les pages partagent la même image OG** (`/og/og-home-fr.png` ou `-en.png`, 70 871 octets) et le même `og:image:alt` (celui de l'Accueil), y compris Projets, CV, Blog. | `curl` des pages internes | À améliorer |
+| C8 | Redirections : `http` vers `https` 308 ; `/projects/` vers `/projects` 308 ; `/en/` vers `/en` 308 ; `blog.jack0237.com` vers `/blog` 308 ; URL inconnue = vrai 404 avec `noindex, follow` ; `/contact` = 404 (la page n'existe plus, la popup l'a remplacée). | `curl -w %{http_code}` | OK |
+| C9 | **`www.jack0237.com` ne répond pas** (échec de connexion en http et https, code 000). Un lien en `www` tombe dans le vide. | `curl` | Ouvert depuis septembre (A7) |
+| C10 | Aucune balise ni fichier de vérification Search Console ou Bing dans le code ni dans `public/`. | `grep verification src`, `ls public` | À préparer |
+| C11 | Les CV PDF sont servis en 200 sans `X-Robots-Tag` : ils seront indexables. Aucun numéro de téléphone détecté dans les deux PDF (recherche de séquences de chiffres). | `curl -I`, `pdftotext` | OK, à garder en tête |
+| C12 | Pages `/projects`, `/resume`, `/blog` : le `<title>` est un titre absolu court et clair ; longueurs des descriptions de 122 à 149 caractères (cible 140 à 160). | calcul sur les valeurs servies | Mineur |
+
+**Vérifié par Lighthouse local** (build de production, `next start` port 3191, `lighthouse` du dépôt, Chrome headless)
+
+| Page | Profil | Perf. | SEO | Accessibilité | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | mobile | 99 | 100 | 100 | 1,1 s | 0 | 120 ms |
+| `/en` | mobile | 98 | 100 | 100 | 1,1 s | 0 | 160 ms |
+| `/` et `/en` | desktop | 100 | 100 | 100 | 0,3 s | 0 | 0 ms |
+
+Lecture : les Core Web Vitals ne sont pas un frein au référencement. Mesure de laboratoire sur une machine locale, pas de données terrain : les vraies valeurs viendront du rapport « Core Web Vitals » de Search Console (après quelques semaines de trafic). Seules les pages `/` et `/en` ont été mesurées (au plus 4 passes, pas de PageSpeed en masse).
+
+**Non vérifié** : rendu côté Google (inspection d'URL impossible sans Search Console), indexation réelle (opérateur `site:` non interrogé), validité des rich results (Rich Results Test non lancé), `BlogPosting` en production (aucun article).
+
+### 6.2 Plan d'actions
+
+Rôles : `frontend-developer` (FD), `content-writer` (CW), utilisateur (U). Effort : S moins d'une heure, M quelques heures, L une journée ou plus.
+
+**P1 : à faire maintenant**
+
+| # | Action | Fichier | Rôle | Effort |
+|---|---|---|---|---|
+| P1-1 | **Vérifier le domaine dans Google Search Console** (propriété « Domaine », enregistrement DNS TXT chez le registrar), envoyer `https://jack0237.com/sitemap.xml`, puis demander l'indexation de `/`, `/en`, `/projects`, `/resume`, `/blog` par « Inspection d'URL ». Sans cela, aucune mesure et une indexation lente. | hors code | U | S |
+| P1-2 | **Même chose sur Bing Webmaster Tools** (import possible depuis Search Console en un clic) ; Bing alimente aussi DuckDuckGo et d'autres moteurs. | hors code | U | S |
+| P1-3 | **Faire publier des articles** : le blog est vide, donc `/blog` est une page mince et le sitemap n'a aucun article. Vérifier pourquoi le workflow n8n n'alimente plus l'API (ou ne l'a jamais fait sur la nouvelle base), puis publier les premiers articles ciblant les requêtes de 6.3. C'est le levier de trafic hors marque le plus important. | workflow n8n, API | U (puis CW pour les sujets) | M |
+| P1-4 | **Créer l'enregistrement DNS `www`** et ajouter `www.jack0237.com` au projet Vercel avec redirection 308 vers l'apex (aujourd'hui injoignable). | DNS, Vercel | U | S |
+| P1-5 | **Fait le 2026-12-08** (6.7). **`lastmod` réel dans le sitemap** : date de dernière modification propre à chaque page (constante par page mise à jour avec le contenu, ou date du dernier commit qui la touche) au lieu de la date de build ; arrondir les priorités (`Math.round(x*10)/10`) ou supprimer `priority` et `changeFrequency`, ignorés par Google. | `src/app/sitemap.ts`, `src/lib/site.ts` | FD | S |
+| P1-6 | **`alt` fait le 2026-12-08 (version légère, 6.7) ; images propres à chaque page encore à faire.** **Image OG et `alt` propres à chaque page** (Projets, CV, Blog) : un gabarit 1200x630 avec le titre de la page, ou `opengraph-image.tsx`. Aujourd'hui toutes les pages partagent l'image et l'alt de l'Accueil. | `src/site/metadata.ts`, `public/og/` | FD (+ `visual-asset-curator` pour le gabarit) | M |
+| P1-7 | **Renseigner `https://jack0237.com` dans les profils GitHub, LinkedIn et X**, avec le même nom (« Wilfried NGUEGUIM ») et le même titre : réciprocité des `sameAs`, premiers liens entrants. | hors code | U | S |
+
+**P2 : dans le mois**
+
+| # | Action | Fichier | Rôle | Effort |
+|---|---|---|---|---|
+| P2-1 | **Fait le 2026-12-08** (6.7). `BreadcrumbList` sur Projets, CV, Blog et article (Accueil > page), et sur l'article Accueil > Blog > titre. | `src/site/components/`, pages | FD | S |
+| P2-2 | **Décision du 2026-12-08 : pas d'e-mail dans le JSON-LD** (`knowsAbout` et `description` restent possibles, non faits). `Person` enrichi : `knowsAbout` (stack validée uniquement, sans niveau), `description`, `email` seulement si l'utilisateur accepte de l'exposer. Le téléphone n'y figure jamais. | `src/site/RootDocument.tsx` | FD | S |
+| P2-3 | **Fait le 2026-12-08** : textes de 6.3 validés tels quels et en production. Titles et descriptions à revoir (tableau 6.3, **soumis à validation**). | pages, `src/i18n/` | CW puis FD | S |
+| P2-4 | Maillage interne : l'article renvoie vers Projets (Relanceo) et le bouton de contact ; la page Projets renvoie vers les articles qui traitent du même sujet ; l'Accueil renvoie vers `/blog` (déjà le cas) et vers chaque projet par une ancre descriptive. Vérifier que le texte des liens n'est jamais « en savoir plus » seul. | composants projets et blog | CW + FD | M |
+| P2-5 | Notifier les moteurs des nouveaux articles : revalidation à la demande déjà en place, y ajouter un ping IndexNow (Bing, Yandex) en fin de workflow n8n. Nécessite un fichier clé dans `public/` (clé générée par l'utilisateur, jamais inventée). Google n'utilise pas IndexNow : il se fie au sitemap. | `public/<clé>.txt`, workflow n8n | FD + U | M |
+| P2-6 | **Décidé et fait le 2026-12-08** : `noindex, follow` tant qu'aucun article (6.7). Décider du sort de `/blog` tant qu'il est vide : si l'envoi d'articles tarde plus de deux semaines, poser `noindex, follow` sur la liste vide pour ne pas indexer une page sans contenu, puis le retirer à la publication du premier article. | `src/app/(fr)/blog/page.tsx`, `(en)/en/blog/page.tsx` | FD | S |
+| P2-7 | **Décision du 2026-12-08 : PDF laissés indexables, rien à faire.** Poser un `X-Robots-Tag: noindex` sur les PDF si l'utilisateur ne veut pas voir le CV dans les résultats (décision à prendre ; sinon les laisser indexables : un CV bien nommé peut servir la requête de marque). | `next.config.ts` (`headers`) | FD | S |
+| P2-8 | **Préparé le 2026-12-08** (variables d'environnement, 6.7) ; jetons à fournir par l'utilisateur. Balise de vérification Search Console / Bing en repli, si la voie DNS n'est pas possible : `metadata.verification` avec le jeton fourni par l'utilisateur. Le jeton n'existe qu'après l'ouverture de la propriété : ne rien inventer. | `src/site/metadata.ts` | FD (après U) | S |
+
+**P3 : suivi et finitions**
+
+| # | Action | Fichier | Rôle | Effort |
+|---|---|---|---|---|
+| P3-1 | Après 2 à 4 semaines : lire le rapport Performances de Search Console (requêtes, pages, CTR) et réajuster les titles. | hors code | U + `seo-strategist` | S |
+| P3-2 | Valider `Person`, `WebSite`, `ProfilePage` et le premier `BlogPosting` avec le Rich Results Test et validator.schema.org. | hors code | `seo-strategist` | S |
+| P3-3 | `og:image` par article : couverture si disponible, sinon gabarit avec titre. Déjà prévu dans le code (`shareImage`), à contrôler dès le premier article. | `src/app/(fr)/blog/[id]/page.tsx` | FD | S |
+| P3-4 | Descriptions du manifeste et du `canonical` de l'Accueil : le canonical est `https://jack0237.com` (sans `/`) alors que le sitemap et le JSON-LD utilisent `https://jack0237.com/` ; Google normalise la racine, aucun effet attendu, à harmoniser lors d'une prochaine passe. | `src/site/metadata.ts` | FD | S |
+| P3-5 | Articles bilingues (`lang`, hreflang entre traductions) quand le volume le justifie. | API, blog | CW + FD | L |
+
+### 6.3 Requêtes cibles, titres et descriptions
+
+**Requêtes par page** (aucun volume mesuré : à confirmer dans Search Console)
+
+| Page | Requête principale | Requêtes secondaires |
+|---|---|---|
+| Accueil FR / EN | « Wilfried NGUEGUIM », « Jack0237 » | « développeur full-stack », « développeur n8n », « full-stack developer », « n8n developer » |
+| Projets | « Relanceo », « automatisation n8n » | « logiciel relance factures TPE », « projets développeur full-stack », « n8n IA workflow exemple » |
+| CV | « Wilfried NGUEGUIM CV » | « CV développeur full-stack React Node », « full-stack developer resume React Node » |
+| Blog et articles | une requête longue par article | « automatiser [tâche] avec n8n », « n8n Gemini workflow », « n8n tutorial », « automatiser un blog avec l'IA » |
+
+Pistes d'articles réalistes (en lien avec ce que l'utilisateur a réellement construit : blog automatique, recaps manga, Flux, Relanceo) : « Comment j'ai automatisé la publication de mon blog avec n8n et Gemini », « Pipeline n8n : de l'API Jikan à une vidéo de recap », « Relancer des factures impayées : ce que j'ai appris en construisant Relanceo ». Aucune statistique ni résultat à inventer.
+
+**Textes proposés** : **validés tels quels par l'utilisateur le 2026-12-08 (FR et EN) et en production** (`src/i18n/dictionaries.ts`, reportés dans `docs/CONTENT.md`).
+
+Les textes actuels sont corrects (nom en tête, mots-clés présents, longueurs correctes). Les propositions ajoutent seulement l'angle « n8n » et « freelance » (disponibilité CDI et freelance confirmée au BRIEF) et retirent la mention « rédigés avec Gemini » de la description du blog, qui n'aide pas à être cliqué. Les nombres entre parenthèses sont les longueurs.
+
+| Page | FR actuel | FR proposé | EN actuel | EN proposé |
+|---|---|---|---|---|
+| Accueil, description | `Wilfried NGUEGUIM (Jack0237), développeur full-stack : applis web et mobiles, automatisations n8n et IA. Relanceo en ligne, projets, blog et contact.` (149) | `Wilfried NGUEGUIM (Jack0237), développeur full-stack et freelance n8n : sites, applis web et mobiles, automatisations IA. Relanceo en ligne, projets et contact.` (160) | `Wilfried NGUEGUIM (Jack0237), full-stack developer: web and mobile apps, n8n and AI automations. Relanceo is live. Projects, blog and contact.` (142) | `Wilfried NGUEGUIM (Jack0237), full-stack developer and n8n freelancer: websites, web and mobile apps, AI automations. Relanceo is live. Projects and contact.` (157) |
+| Projets, title | `Projets : Relanceo, automatisations n8n et IA, apps` (51) | `Projets de Wilfried NGUEGUIM : Relanceo et automatisations n8n` (62) | `Projects: Relanceo, n8n and AI automations, apps` | `Projects by Wilfried NGUEGUIM: Relanceo and n8n automations` (59) |
+| Blog, title | `Blog de Jack0237 : automatisation, IA et dev web` | `Blog de Jack0237 : automatisation n8n, IA et développement web` (62) | `Jack0237 blog: automation, AI and web development` | `Jack0237 blog: n8n automation, AI and web development` (53) |
+| Blog, description | `Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation, l'IA et le développement web, rédigés avec Gemini et publiés par n8n.` (139) | `Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation n8n, l'IA et le développement web.` (103) | `Jack0237 blog by Wilfried NGUEGUIM: articles on automation, AI and web development, written with Gemini and published through n8n.` | `Jack0237 blog by Wilfried NGUEGUIM: articles on n8n automation, AI and web development.` (87) |
+
+Le title Accueil et le title CV sont conservés. Les titles proposés dépassent de peu 60 caractères en français : acceptable (Google réécrit si besoin), à raccourcir si l'utilisateur préfère. Les descriptions de Blog proposées sont courtes : à rallonger quand les premiers articles existeront.
+
+**Données structurées utiles, par ordre d'intérêt** : `Person` + `WebSite` (en place) ; `ProfilePage` (en place sur l'Accueil) ; `BlogPosting` (en place dans le code, à valider dès le premier article) ; `BreadcrumbList` (P2-1). `WebApplication` pour Relanceo reste facultatif (P3) : Google n'affiche pas de résultat enrichi pour un portfolio personnel, le gain est la compréhension d'entité, pas un rich result.
+
+### 6.4 Ce que `docs/SEO.md` dit de faux ou de périmé
+
+Corrigé le 2026-12-08 dans les sections concernées (bandeau « obsolète » en section 1, `/contact` barré en 2.1 et 2.2, API à la place de Firestore en 2.2 et 2.4, image OG en 2.5). La liste reste ici pour mémoire.
+
+- Section 1 (audit du site CRA : A1 à A13) : **obsolète**, le site Next.js l'a remplacé. A7 (`www`) reste le seul point encore ouvert (C9).
+- Section 2.1 et 2.2 : le tableau d'URLs liste `/contact` : **cette page n'existe pas** (404), la popup de contact l'a remplacée (BRIEF, décision du 2026-12-06). Les titles `Contact et services` n'ont donc plus d'objet.
+- Section 2.4 : `sitemap.ts` « articles lus dans Firestore » : la source est l'API `api.jack0237.com`. Firebase est abandonné depuis le 2026-09-27.
+- Section 2.5 : « une image OG par page » n'est pas réalisée (C7).
+- Section 2.9 : P0-1 à P0-5 sont **faits** (C1, C2, C5, C6, C8) ; P0-6 est fait (image Accueil) ; P0-7 (Search Console, Bing) est **toujours à faire** (P1-1, P1-2).
+- Section 3.2 : les descriptions proposées en septembre ne sont pas celles en production (qui sont dans 6.3) ; la production fait foi.
+- Section 4, Q8 (correctif CRA) : sans objet. Q9 et Q10 : toujours ouvertes (P1-1, P1-4).
+
+### 6.5 Indexation : qui fait quoi
+
+**Seul l'utilisateur peut** (comptes et DNS) :
+1. Ouvrir Google Search Console, propriété « Domaine » `jack0237.com`, valider par enregistrement DNS TXT.
+2. Envoyer `https://jack0237.com/sitemap.xml`, inspecter puis demander l'indexation de `/`, `/en`, `/projects`, `/resume`, `/blog` (quota quotidien limité : quelques URLs suffisent, Google suit ensuite les liens).
+3. Ouvrir Bing Webmaster Tools (import depuis Search Console), envoyer le sitemap.
+4. Créer l'enregistrement DNS `www` et l'ajouter dans Vercel.
+5. Mettre le site dans les profils GitHub, LinkedIn et X ; remettre le workflow n8n en marche.
+6. Générer une clé IndexNow si P2-5 est retenu.
+
+**Le code peut préparer** (sans valeur inventée) : `metadata.verification` ou un fichier de vérification, **seulement avec le jeton que Google ou Bing fournira** ; le fichier clé IndexNow ; `lastmod` fiable (P1-5). Rien d'autre n'est nécessaire pour l'indexation : robots, sitemap, canonical, hreflang et 404 sont déjà corrects.
+
+**À savoir** : l'indexation d'un site neuf prend de quelques jours à quelques semaines et n'est jamais garantie ; la requête « Jack0237 » dépend aussi de la concurrence sur ce pseudo et des liens entrants.
+
+### 6.6 Sources
+
+- Google Search Central : sitemaps (« `lastmod` utilisé seulement s'il est constamment exact », `priority` et `changefreq` ignorés) et hreflang, https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap, https://developers.google.com/search/docs/specialty/international/localized-versions
+- IndexNow : https://www.indexnow.org/documentation
+- Les consignes Google ci-dessus sont citées de mémoire des pages officielles, à relire au moment de l'implémentation de P1-5.
+
+### 6.7 Mise en oeuvre du 2026-12-08 (`frontend-developer`)
+
+Décisions de l'utilisateur du 2026-12-08 : textes de 6.3 validés tels quels ; `/blog` en `noindex, follow` tant qu'il est vide ; CV PDF indexables (P2-7, rien à faire) ; pas d'e-mail dans `Person` (P2-2).
+
+| Action | Mise en oeuvre | Fichiers |
+|---|---|---|
+| Textes 6.3 | Description de l'Accueil, titles Projets et Blog, description du Blog, FR et EN, recopiés à l'identique (espace insécable avant « : » en français, règle des dictionnaires). | `src/i18n/dictionaries.ts` |
+| P2-6 blog vide | `generateMetadata` des deux listes : `robots: noindex, follow` si l'API ne renvoie aucun article. Au premier article, la page redevient indexable à sa régénération (ISR 300 s ou revalidation à la demande du tag `blogs`) et entre au sitemap en même temps, FR et EN ensemble (même lecture d'API) : hreflang toujours réciproques, jamais une URL `noindex` dans le sitemap. API en erreur : page laissée indexable (seule une liste vide confirmée par l'API pose le `noindex`, AUDIT SEO-01). Le sitemap est rendu à la demande (jamais au build) ; API en erreur sans liste en cache = 500 plutôt qu'un sitemap sans articles. | `src/site/metadata.ts` (`blogMetadata`), `src/app/(fr)/blog/page.tsx`, `src/app/(en)/en/blog/page.tsx`, `src/app/sitemap.ts` |
+| P1-5 `lastmod` | Pages : `CONTENT_UPDATED` (une date par page, FR et EN ensemble), **à mettre à jour à la main dans le commit qui change le contenu** de la page ; Accueil et Blog prennent la plus récente avec la date du dernier article (l'Accueil affiche les 3 derniers). Articles : `updatedAt` de l'API, sinon `publishedAt`. Priorités en dixièmes exacts (FR 1 / 0.8 / 0.7 / 0.7, EN un dixième de moins, articles 0.6). Le `dateModified` du `ProfilePage` suit la même date (plus la date du build). | `src/lib/site.ts`, `src/app/sitemap.ts`, `src/lib/api.ts` (`postUpdatedISO`), `src/site/home/HomePage.tsx` |
+| P1-6 léger | `og:image:alt` et `twitter:image:alt` propres à chaque page, qui décrivent l'image réellement servie (image de l'Accueil : nom, métier, aperçu illustratif du tableau de bord de Relanceo) sous l'angle de la page. Article : titre si couverture, sinon le texte de l'image du site. Aucune nouvelle image. | `src/i18n/dictionaries.ts` (`ogAlt`), `src/site/metadata.ts`, `src/app/(fr)/blog/[id]/page.tsx` |
+| P2-1 | `BreadcrumbList` : Accueil > Projets, Accueil > CV, Accueil > Blog (FR et EN, noms = H1 de la page), Accueil > Blog > titre sur l'article (dans la langue de l'article, dans le même `@graph` que `BlogPosting`, qui gagne `dateModified` et un `author` / `publisher` `Person` en ligne, AUDIT SEO-02 et SEO-04). | `src/site/components/JsonLd.tsx`, `ProjectsPage.tsx`, `ResumePage.tsx`, `BlogListPage.tsx`, article |
+| P2-8 | `metadata.verification` lu dans `GOOGLE_SITE_VERIFICATION` et `BING_SITE_VERIFICATION` (`msvalidate.01`) au build ; vides = aucune balise. Documentées sans valeur dans `.env.example`. Après ajout dans Vercel : redéployer. | `src/site/metadata.ts`, `.env.example` |
+
+Preuves (build de production local, `next start` port 3192, arrêté ensuite) : sitemap de 6 URLs sans le blog, `lastmod` 2026-12-08 (Accueil, Projets) et 2026-12-05 (CV), priorités 1 / 0.9 / 0.8 / 0.7 / 0.7 / 0.6 ; `noindex, follow` sur `/blog` et `/en/blog` ; JSON-LD parsé sur les 8 pages. Avec une API simulée (2 articles, forme des types de `src/lib/api.ts`) et des jetons de test : `/blog` indexable et présent au sitemap avec `/en/blog`, `lastmod` des articles = `updatedAt` ou `publishedAt`, balises `google-site-verification` et `msvalidate.01` émises ; build propre refait ensuite sans ces valeurs.
+
+Reste ouvert : P1-1 à P1-4 et P1-7 (utilisateur), images OG par page (P1-6), P2-4, P2-5, P3.
+

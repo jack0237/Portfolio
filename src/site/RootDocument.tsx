@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { getDictionary } from "@/i18n/dictionaries";
 import { PORTRAIT_URL, SITE_URL, SOCIALS, type Locale } from "@/lib/site";
 import { fontVariables } from "./fonts";
-import { JsonLd } from "./components/JsonLd";
+import { JsonLd, PERSON_REF } from "./components/JsonLd";
 import { LogoSprite } from "./components/Logo";
 
 // Document commun aux layouts racines FR (app/(fr)) et EN (app/(en)).
@@ -20,12 +20,8 @@ export function RootDocument({
   const dict = getDictionary(locale);
   const person = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": `${SITE_URL}/#person`,
-    name: "Wilfried NGUEGUIM",
-    alternateName: "Jack0237",
+    ...PERSON_REF,
     jobTitle: dict.meta.jobTitle,
-    url: `${SITE_URL}/`,
     image: `${SITE_URL}${PORTRAIT_URL}`,
     sameAs: SOCIALS.map((s) => s.href),
   };
