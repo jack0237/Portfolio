@@ -287,13 +287,66 @@ Aucun.
 - **QL-01 Mode contraste élevé clair : le J jaune du pied de page est presque invisible.** Pied de page, `forcedColors: active` avec `colorScheme: light` : le fond passe à Canvas (blanc), le mot suit la couleur de lien, mais le J garde `--logo-j: var(--color-brand)` (jaune `#FFD43B`, 1,43:1 sur blanc) car le remplissage SVG n'est pas forcé (`logo-qa-fc-light-footer.png`). Le nom accessible reste correct, mais la lettre est à peine visible (en contraste élevé sombre, tout est jaune lisible ; en-tête OK dans les deux cas). Piste : `@media (forced-colors: active) { .brand--on-ink { --logo-j: currentColor; } }`. Rôle : `frontend-developer`. **Corrigé le 2026-12-07** : `@media (forced-colors: active) { .brand--on-ink { --logo-j: currentColor; } }` (vérifié : J en LinkText en contraste élevé, jaune sinon).
 
 ### Amélioration
-- **QL-02 `/admin` n'a ni en-tête ni logo** : la page ne rend que `<main class="legacy admin-root">` (« Loading… »), alors que DESIGN §8 prévoit « en-tête jaune simple ». Le sprite du logo y est monté pour rien. axe y signale `page-has-heading-one` (modéré, hérité, hors logo). Rôle : `frontend-developer` (à planifier avec le lot Admin).
-- **QL-03 Image OG : capture Relanceo en français sur la carte EN, et illisible en miniature** : `og-home-en.png` montre « Créer un compte gratuit » et « Voir comment ça marche » ; les textes de la capture font 8 à 10 px dans l'image, donc illisibles en aperçu. La même image `og-home-*` est aussi servie pour `/projects`, `/resume` et `/blog` (comportement antérieur). Piste : recadrer la capture sur le titre, ou la remplacer par une version anglaise. Rôle : `visual-asset-curator`.
+- **QL-02 `/admin` n'a ni en-tête ni logo** : la page ne rend que `<main class="legacy admin-root">` (« Loading… »), alors que DESIGN §8 prévoit « en-tête jaune simple ». Le sprite du logo y est monté pour rien. axe y signale `page-has-heading-one` (modéré, hérité, hors logo). Rôle : `frontend-developer` (à planifier avec le lot Admin). **Corrigé le 2026-12-08 (lot 5)** : en-tête jaune simple (logo + H1 « Administration »), le titre « COMMAND CENTER » de l'interface passe en h2 ; le reste de l'admin est inchangé.
+- **QL-03 Image OG : capture Relanceo en français sur la carte EN, et illisible en miniature** : `og-home-en.png` montre « Créer un compte gratuit » et « Voir comment ça marche » ; les textes de la capture font 8 à 10 px dans l'image, donc illisibles en aperçu. La même image `og-home-*` est aussi servie pour `/projects`, `/resume` et `/blog` (comportement antérieur). Piste : recadrer la capture sur le titre, ou la remplacer par une version anglaise. Rôle : `visual-asset-curator`. **Corrigé le 2026-12-08 : variante tableau validée par l'utilisateur.**
 - **QL-04 Aperçu d'onglet non vu** : le favicon n'a pas pu être capturé dans un onglet Chrome ; à regarder à la main (onglet clair et sombre, favoris) avant mise en ligne. Rôle : orchestrateur.
-- **QL-05 Hors logo, vu au passage : la 404 d'article** (`/blog/zzz`) affiche les deux boutons « Retour à l'accueil » et « Back to home » dans la même page FR. Rôle : `frontend-developer` (lot 5).
+- **QL-05 Hors logo, vu au passage : la 404 d'article** (`/blog/zzz`) affiche les deux boutons « Retour à l'accueil » et « Back to home » dans la même page FR. Rôle : `frontend-developer` (lot 5). **Corrigé le 2026-12-08 (lot 5)** : la 404 de groupe n'a plus qu'une langue ; la 404 globale reste bilingue (français, puis bloc anglais `lang="en"` avec bouton secondaire).
 
 ## Remise en état
 Serveur 3139 arrêté ; ports 3000 et 8080 non touchés ; scripts, mesures et JSON Lighthouse dans le répertoire de session. Captures `logo-qa-*` ajoutées à `docs/screenshots/v2/`. Aucun fichier de code modifié, aucun commit.
 
 ## Verdict Logo Bloc
 Prêt : 0 bloquant, 1 à corriger (QL-01, contraste élevé, correctif d'une ligne), 4 améliorations.
+
+## Lot 5 : revue (code-reviewer, 2026-12-08)
+Build OK ; `next start` sur 3187, arrêté (3000 et 8080 intacts). Vérifié par curl : `/zzz`, `/en/zzz`, `/en/blog/zzz`, `/projects/zzz` 404 rendues côté serveur (`<html lang="fr">`, un seul H1, section `lang="en"`, lien d'évitement, pas de JSON-LD Person, popup de contact présente) ; `/admin` 200, `noindex, nofollow`, un H1. Non vérifié : connexion, upload et enregistrement de l'admin (sur localhost la page affiche « Admin indisponible ici », cookie `SameSite=Strict` de l'API), donc lecture du diff seulement.
+
+### Bloquant
+Aucun.
+
+### À corriger
+- **L5-01 `/blog/zzz` : coquille d'erreur Next, corps serveur vide** (`src/app/(fr)/blog/[id]/page.tsx:50`, `notFound()`). Reproduit : `curl /blog/zzz` renvoie 404, `x-nextjs-prerender: 1`, `Cache-Control: s-maxage=300`, `<html id="__next_error__">` sans `lang`, `<body>` sans contenu visible. La 404 du groupe `(fr)` n'existe que dans la charge RSC : elle apparaît après hydration. Scénario : JavaScript coupé, lecteur d'écran avant hydratation ou robot sans rendu : page blanche (le texte anglais « This page could not be found. » de Next n'est lui aussi que dans la charge). Statut et `noindex` corrects, donc pas de risque SEO. Même comportement qu'avant le lot (le dev l'a vu), non introduit ici. Correctif simple : non trouvé avec certitude ; ma copie de test n'a pas pu être construite (liens symboliques de `node_modules` refusés par Turbopack), donc **aucune piste testée**. À essayer, une par une : retirer `generateStaticParams() { return []; }` (ligne 15), ou `export const dynamic = "force-dynamic"` sur cette route (perd l'ISR des articles, à mesurer). À défaut, accepter et le documenter. Rôle : `frontend-developer` (timeboxé), arbitrage `orchestrateur`. **Accepté le 2026-12-08, comportement de Next, statut 404 et noindex corrects.** Deux pistes essayées (build de production avec une API locale simulée : un article existant, port 3134) : (1) sans `generateStaticParams`, la route passe en ƒ, l'article perd l'ISR (`Cache-Control: private, no-store`) et `/blog/zzz` reste une coquille ; (2) `dynamic = "force-static"` + `dynamicParams = true`, ISR gardé (MISS puis HIT, `s-maxage=300`) mais même coquille. Le code d'origine est remis. Cause : tout `notFound()` levé pendant un rendu à la demande donne la coquille `__next_error__` (la 404 du groupe n'est que dans la charge RSC). `/en/blog/zzz` et `/blog/%ZZ` n'ont pas le problème car aucune route ne les prend : Next sert la 404 globale, prérendue au build (`/blog/%ZZ` y est réécrit par `proxy.ts`).
+
+### Amélioration
+- **L5-02 404 globale bilingue : choix acceptable** (`src/app/global-not-found.tsx:21`, `NotFoundPage.tsx:36`). Accessibilité : `lang="en"` sur la section déclare bien le changement de langue (WCAG 3.1.2), un seul H1 (FR) puis un h2 (EN), ordre des titres correct, un seul bouton primaire, cibles focusables au clavier dans l'ordre visuel. SEO : page `noindex`, `<html lang="fr">` sans conséquence d'indexation. Limite d'usage : un visiteur sur `/en/zzz` voit d'abord le français et l'en-tête FR (la page n'a pas le chemin). Piste si cela gêne : le `proxy.ts` réécrit déjà vers `/__introuvable` ; il pourrait réécrire `/en/*` inconnu vers une page sœur anglaise, mais cela rouvre la question de la 404 rendue en JS (L5-01). Ne pas faire dans ce lot. Rôle : `orchestrateur` (décision, DESIGN §8 à jour).
+- **L5-03 Deux balises robots par 404 : pas un problème** (`global-not-found.tsx:15`, `(fr)/not-found.tsx:7`). Reproduit : `noindex` (Next) puis `noindex, follow` (la nôtre), sur toutes les 404. Google fusionne les directives et retient la plus restrictive ; les deux contiennent `noindex`, `follow` est la valeur par défaut, donc aucune contradiction. On peut retirer `robots` des metadata sans changement de résultat, mais ce n'est pas utile. Rôle : aucun.
+- **L5-04 Admin : aucune régression trouvée à la lecture du diff** (`Admin.js:321,394`, `AdminLoader.js:8`, `admin/page.tsx`). Les changements portent sur une balise `h1` vers `h2` (classe `admin-main-title` conservée, `Admin.css:90` ne cible que la classe), un libellé de champ et le texte de chargement. Aucun gestionnaire, état, appel API ni `value` modifié : la connexion, l'upload (`uploadImage`) et l'enregistrement envoient les mêmes données. Le libellé de couverture est exact (`blogCoverUrl`, `api.ts:149`, n'accepte que `https://`). Hiérarchie des titres : h1 « Administration », h2 (connexion, indisponible, COMMAND CENTER), h3 (Blog Entries) : correcte. En-tête rendu avec Bootstrap déjà chargé (capture lot5-admin-1440) : pas de décalage. Reste à faire en QA sur jack0237.com ou `localhost:3000` : se connecter, téléverser une image, enregistrer un article de test, vérifier que seule l'interface change. Rôle : `qa-tester`.
+- **L5-05 Admin : langue mélangée** (`AdminLoader.js:8`). « Chargement… » et « Administration » sont en français, le reste de l'interface (« VERIFYING CREDENTIALS... », « SYSTEM ADMIN TERMINAL ») en anglais. Page privée `noindex`, usage par une seule personne : sans gravité, à unifier à la refonte de l'admin. Rôle : `frontend-developer` (plus tard).
+- **L5-06 Fidélité DESIGN** : `--nf-pad-*` ajoutés à `tokens.css` aux deux paliers, aucune valeur en dur dans `.nf` ; bouton secondaire sur jaune lisible (capture EN 390) ; aucun tiret cadratin dans les textes publics du diff (seulement des commentaires). Rien à corriger.
+
+### Remise en état
+Serveur 3187 arrêté (port libre vérifié) ; copie de test dans le répertoire temporaire supprimée ; aucun fichier de code modifié, aucun commit ; seule cette section a été ajoutée à `docs/AUDIT.md`.
+
+### Verdict
+Prêt pour la QA : 0 bloquant, 1 à corriger (L5-01, ancien, timeboxé), 5 améliorations ou constats.
+
+## Lot 5 : QA (ux-qa-auditor, 2026-12-08)
+Build de production, `next start` sur 3191 (arrêté, port libre vérifié ; 3000 et 8080 intacts). Chrome headless (puppeteer-core) + axe-core (wcag2a/aa, 21, 22aa, best-practice). Captures : `docs/screenshots/v2/lot5-qa-*`. L5-01 (coquille de `/blog/zzz`) accepté, non rouvert.
+
+### Résultats
+- **Statut et robots** : `/zzz`, `/en/zzz`, `/projects/zzz`, `/en/blog/zzz`, `/blog/zzz` renvoient 404 avec `noindex` puis `noindex, follow` (L5-03). `/admin` : 200, `noindex, nofollow`. Accueil FR et EN : 200, indexables, JSON-LD Person présent ; pas de Person sur les 404.
+- **Largeurs 1440 / 768 / 390 / 320** : aucun défilement horizontal, un seul H1, police minimale 14 px, aucune erreur console (hors la 404 du document lui-même). `/blog/zzz` affiche la même 404 après hydratation.
+- **Clavier** : ordre lien d'évitement, logo, Projets, CV, Blog, FR, EN, puis les deux boutons de la 404 ; contour 3 px visible partout. Le lien d'évitement mène à `#main` et le focus y arrive. Lien « Contact » du pied de page (404 FR 1440 et 390, 404 EN 390, accueil FR 1440, accueil EN 390) : popup ouverte, focus sur « Nom », focus gardé dans la popup, Échap la ferme et rend le focus au lien « Contact », URL inchangée.
+- **axe** : 0 violation sur les 404, `/admin` et les accueils (1440 et 390) ; seul « color-contrast » reste « à vérifier » sur l'accueil (fond jaune), sans lien avec ce lot.
+- **Zoom 200 %** (720 et 640 px CSS, DPR 2) : pas de défilement horizontal (`lot5-qa-404-zoom200-1280.png`).
+- **forced-colors** : logo, liens et boutons des 404 et de l'accueil prennent les couleurs système, boutons avec bordure de 2 px, rien d'invisible (`lot5-qa-forced-404-1440.png`, `lot5-qa-forced-home-1440.png`).
+- **Admin** : en-tête du site + carte « ADMIN INDISPONIBLE ICI », Bootstrap chargé, pas de décalage, 0 violation axe, pas de débordement à 320. **Non vérifié** : connexion, téléversement, enregistrement (hors jack0237.com et `localhost:3000`) ; à faire sur la prod (L5-04).
+- **OG** : `og-home-fr.png` et `og-home-en.png` en 1200x630, servis en 200 ; l'accueil FR et EN déclare `og:image` (bon fichier par langue), `og:image:width/height/type/alt`, `twitter:card=summary_large_image` et `twitter:image`. Rendu lisible.
+- **Texte** : aucun tiret cadratin ni numéro de téléphone dans les pages testées.
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **QF-01 Image OG anglaise : maquette Relanceo en français** (`public/og/og-home-en.png`). La carte montre « TOTAL IMPAYÉ », « en retard », « payée », « Exemple illustratif » sous un titre anglais. Cohérent avec un produit francophone, mais mélange de langues dans l'aperçu de partage EN. Rôle : `design-director` (décision), puis `frontend-developer` (`docs/directions/og/render.mjs`).
+- **QF-02 `/admin` porte le JSON-LD Person** (hérité du layout racine). Page `noindex` : sans effet SEO. Retirer si simple, sinon ignorer. Rôle : `frontend-developer`.
+- **QF-03 `/en/zzz` en français d'abord** : déjà L5-02, accepté. Aucune action.
+
+### Remise en état
+Serveur 3191 arrêté ; aucun fichier de code modifié, aucun commit ; seules cette section et les captures `lot5-qa-*` ont été ajoutées.
+
+### Verdict
+**PRÊT** : 0 bloquant, 0 à corriger, 3 améliorations (QF-03 déjà accepté). Connexion à l'admin non vérifiée (limite d'environnement).
