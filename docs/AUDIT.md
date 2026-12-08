@@ -350,3 +350,69 @@ Serveur 3191 arrêté ; aucun fichier de code modifié, aucun commit ; seules ce
 
 ### Verdict
 **PRÊT** : 0 bloquant, 0 à corriger, 3 améliorations (QF-03 déjà accepté). Connexion à l'admin non vérifiée (limite d'environnement).
+
+## SEO : revue (code-reviewer, 2026-12-08)
+
+Diff non commité relu ; `npm run build` (API réelle : 0 article) puis build avec une API simulée (2 articles, port 3196) servi sur 3195 et 3197. Serveurs et simulateur arrêtés, `.next` reconstruit avec l'API par défaut, aucun fichier de code modifié.
+Vérifié : blog vide = `noindex, follow` FR et EN, canonical et hreflang réciproques, blog absent du sitemap ; avec articles = indexable, présent au sitemap avec les articles (`lastmod` = `updatedAt` sinon `publishedAt`) ; JSON-LD du `BreadcrumbList` et du `ProfilePage` conformes ; textes 6.3 identiques (espace insécable avant « : » voulue), 0 tiret cadratin et 0 numéro de téléphone dans le diff ; `og:image:alt` et `twitter:image:alt` présents sur les 4 pages et l'article.
+Non vérifié : Rich Results Test (hors ligne) ; ISR réel sur 300 s ; build avec API coupée (lu dans le code seulement).
+
+### Bloquant
+Aucun (le blog est vide aujourd'hui). Le premier point ci-dessous le devient dès le premier article.
+
+### À corriger
+- **[Corrigé le 2026-12-08, voir « Correctifs » ci-dessous]** **SEO-01 : API coupée au build = blog `noindex` et articles hors sitemap.** `src/lib/api.ts:78` (`readList` renvoie `[]` au build) alimente `src/site/metadata.ts:112` (`hasPosts` faux, donc noindex) et `src/app/sitemap.ts:29,55` (blog et articles absents). Scénario : un déploiement tombe pendant une panne de `api.jack0237.com` alors que le blog contient des articles ; `/blog` et `/en/blog` sont servis `noindex` et le sitemap ne liste plus aucun article, jusqu'à la première régénération ISR réussie (300 s après le déploiement, plus la visite qui la déclenche, puis une seconde visite car la page périmée est servie d'abord). Un Googlebot de passage peut désindexer la liste. En production (ISR) la panne garde bien la version en cache, mais celle-ci est la version vide du build. Distinguer « API répond 0 article » de « API en erreur » : `getBlogPosts` doit renvoyer un état d'erreur, `blogMetadata` ne pose `noindex` que sur une liste vide confirmée, et le sitemap/le build doit échouer (ou reprendre le sitemap précédent) sur erreur plutôt que publier une liste vide. Rôle : `backend-developer` / `frontend-developer`.
+- **[Corrigé le 2026-12-08]** **SEO-02 : `author` et `publisher` du `BlogPosting` ne sont qu'une référence `@id`.** `src/app/(fr)/blog/[id]/page.tsx:105-106` ; le `Person` complet est dans un autre `<script>` (`src/site/RootDocument.tsx:24`). Google exige `author.name` et ne documente pas la résolution d'un `@id` d'un bloc à l'autre : risque d'avertissement « nom de l'auteur manquant » à la validation du premier article. Mettre `{ "@type": "Person", name, url }` en ligne (garder l'`@id`). À confirmer avec le Rich Results Test sur la préproduction. Rôle : `frontend-developer`.
+
+### Amélioration
+- **SEO-03 : trois caches ISR indépendants** (`/blog`, `/en/blog`, sitemap) : au premier article, pendant quelques minutes l'une des deux listes peut rester `noindex` alors que le sitemap la contient avec son hreflang. Transitoire, sans gravité ; `revalidateTag("blogs")` les réaligne. Rôle : `frontend-developer` (documenter seulement).
+- **[Corrigé le 2026-12-08 : suit `postLocale`]** **SEO-04 : article en anglais** : `src/app/(fr)/blog/[id]/page.tsx:117-120` met le fil d'Ariane en français (« Accueil > Blog ») pour un article `inLanguage: "en"`, sans alternate. Cohérent avec « URL unique, cadre français », à assumer ou à suivre `postLocale`. Rôle : `frontend-developer`.
+- **SEO-05 : `lastmod` des articles = `updatedAt` brut de l'API** (`src/lib/api.ts:141`). Si l'API met `updatedAt` à jour sans changement de contenu (revalidation, n8n), Google finira par ignorer `lastmod`. À vérifier côté API. `CONTENT_UPDATED` (`src/lib/site.ts:26`) reste manuel, sans garde-fou : une retouche de texte oubliée garde l'ancien `lastmod`. Rôle : `backend-developer`.
+- **SEO-06 : `Breadcrumbs` est émis aussi sur `/blog` en `noindex`** (`src/site/blog/BlogListPage.tsx:21`) : inoffensif, aucun changement requis.
+
+### Verdict
+0 bloquant, 2 à corriger (SEO-01 avant le premier article), 4 améliorations.
+
+### Correctifs (frontend-developer, 2026-12-08)
+- **SEO-01** : `readList` renvoie `{ items, ok }` et `getBlogList()` expose `ok` (`src/lib/api.ts`). `/blog` et `/en/blog` ne sont en `noindex` que sur une liste vide **confirmée** par l'API ; API en erreur = page indexable. Le sitemap est rendu **à la demande** (`connection()`, plus jamais au build) : le build Vercel ne dépend plus de l'API pour le sitemap et ne peut pas figer un sitemap amputé. La lecture reste en cache fetch 300 s (tag `blogs`) ; sur erreur sans liste en cache, le sitemap répond 500 (Google garde la version déjà lue et réessaie) au lieu de publier une liste sans articles. Choix préféré à « faire échouer le build » : un déploiement reste possible pendant une panne de l'API.
+- **SEO-02** : `author` et `publisher` = `PERSON_REF` en ligne (`@type`, `@id`, `name`, `alternateName`, `url`, sans e-mail), partagé avec le `Person` du layout (`src/site/components/JsonLd.tsx`).
+- **SEO-04** : fil d'Ariane de l'article dans sa langue (`Home > Blog </en/blog> > title` pour un article `en`).
+- Preuves (`next build` + `next start` port 3192, API simulée port 3193 à état commutable, forme des types de `src/lib/api.ts`) :
+  - API vide au build : `/blog`, `/en/blog` en `noindex, follow`, sitemap 200 à 6 URL ;
+  - API en erreur (503) au build : `/blog`, `/en/blog` sans balise robots (indexables), sitemap 500 ; API rétablie : sitemap 200 à 10 URL (blog FR/EN + 2 articles) ; nouvelle panne : sitemap toujours 10 URL (servi du cache, aucun appel à l'API) ;
+  - 2 articles au build : blog indexable, sitemap 10 URL, `BlogPosting.author` = Person complet, fil d'Ariane FR pour l'article `fr`, EN pour l'article `en`.
+  - Non vérifié : comportement au-delà de 300 s (revalidation en échec sur une entrée périmée), cache de données Vercel après un nouveau déploiement.
+  - Build final refait avec l'API réelle (0 article) : `noindex` sur le blog, sitemap 200 à 6 URL ; serveurs arrêtés, entrées du simulateur retirées de `.next/cache`.
+
+## SEO : QA (ux-qa-auditor, 2026-12-08)
+
+Build de production (`npm run build`, API réelle : 0 article), `next start` sur 3193 (arrêté ; 3000 et 8080 intacts). Chrome headless (puppeteer-core), axe-core (wcag2a/aa, 21aa, 22aa, best-practice), Lighthouse mobile. Captures : `docs/screenshots/v2/seo-qa-{accueil,projects,blog}-{1440,390}.png`. SEO-01, SEO-02 et SEO-04 non rouverts.
+
+### Vérifié (preuve)
+- **8 pages FR/EN** : 200, un seul H1, `lang` correct, `title`, `description`, canonical, hreflang fr/en/x-default réciproques, `og:*` (title, description, url, locale, `locale:alternate`, image 1200x630 PNG par langue), `og:image:alt` et `twitter:image:alt` propres à chaque page (EN : mention « in French » pour la maquette), `twitter:card=summary_large_image`. Titles 46 à 62 car., descriptions 87 à 160 car.
+- **Robots** : `/blog` et `/en/blog` = `noindex, follow` (0 article) ; les 6 autres pages sans balise robots (indexables) ; `/admin` = 200, `noindex, nofollow`, sans canonical ni hreflang ; `/zzz` et `/en/zzz` = 404 `noindex` (L5-03/L5-02 connus).
+- **JSON-LD analysé** (JSON.parse OK sur toutes les pages) : Person (partout, `@id` `#person`, `sameAs` 3 profils), WebSite + ProfilePage (`mainEntity` = Person, `dateModified` 2026-12-08) sur `/` et `/en`, BreadcrumbList Accueil > page sur Projets, CV, Blog (FR et EN, `item` absolus dans la bonne langue). `jobTitle` suit la langue. Aucun e-mail, `mailto`, `tel` ni numéro dans les blocs JSON-LD.
+- **sitemap.xml** : 200, `Content-Type: application/xml`, `cache-control: public, max-age=0, must-revalidate`, 25 ms au premier appel, 3 ms ensuite ; 6 URL (blog absent), alternates réciproques, `lastmod` 2026-12-08 / 2026-12-05, priorités 1 / 0.9 / 0.8 / 0.7 / 0.7 / 0.6 propres. **robots.txt** : 200, `text/plain`, 7 ms, `Allow: /` + `Sitemap: https://jack0237.com/sitemap.xml`.
+- **Régression visuelle** : accueil, `/projects`, `/blog` à 1440 et 390 px, aucun défilement horizontal, aucune erreur console, `/blog` vide affiche « Aucun article publié pour le moment ». **axe** : 0 violation sur les 6 vues ; « color-contrast » reste « à vérifier » sur l'accueil (fond jaune), comme au lot 5.
+- **Lighthouse mobile, accueil FR (3 passes)** : SEO 100 / 100 / 100, accessibilité 100, bonnes pratiques 100, performance 98 à 99 (LCP 1,1 s, CLS 0, TBT 100 à 150 ms).
+- **Texte** : 0 tiret cadratin dans le HTML rendu des 8 pages et dans les lignes ajoutées du diff `src` ; 0 numéro de téléphone.
+- **Non vérifié** : Rich Results Test et Search Console (hors ligne) ; sitemap avec articles et API en panne (déjà prouvé en revue, non rejoué) ; production Vercel (en-têtes du CDN).
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **QS-01 robots.txt n'est pas rendu à la demande** : `/robots.txt` est prérendu statique (`○` au build) ; seul `/sitemap.xml` est dynamique (`ƒ`). Sans effet (contenu constant), mais la note « robots.txt à la demande » est inexacte. Rôle : `frontend-developer` (doc `docs/SEO.md` 6.7).
+- **QS-02 Canonical de l'accueil sans barre finale** : `<link rel="canonical" href="https://jack0237.com">` alors que hreflang et sitemap utilisent `https://jack0237.com/`. Équivalent pour Google, mais harmoniser évite les comparaisons littérales ratées. Rôle : `frontend-developer` (`src/site/metadata.ts`).
+- **QS-03 Titles FR de 62 caractères** (`/projects`, `/blog`) : risque de troncature dans les résultats (~60). Optionnel. Rôle : `seo-specialist` (texte), puis `frontend-developer`.
+- **QS-04 Image OG identique sur toutes les pages** (P1-6 encore ouvert) et maquette Relanceo en français sur l'image EN (QF-01). Déjà tracés.
+- **QS-05 Connus, inchangés** : double balise robots sur les 404 (`noindex` et `noindex, follow`, L5-03), Person sur `/admin` (QF-02). Le pied de page publie `jasonngueguim@gmail.com` en clair (choix de contenu, hors JSON-LD).
+
+### Remise en état
+Serveur 3193 arrêté, port libre ; scripts et JSON Lighthouse dans le dossier temporaire de session ; aucun fichier de code modifié, aucun commit ; seules cette section et les captures `seo-qa-*` ont été ajoutées.
+
+### Verdict
+**PRÊT** : 0 bloquant, 0 à corriger, 5 améliorations.
