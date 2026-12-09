@@ -5,6 +5,12 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 export const RELANCEO_URL = "https://relanceo.cloud/";
 export const KIBLEO_URL = "https://kibleo.com/";
 
+/**
+ * Clé IndexNow (SEO.md 6.8, P2-5). Publique par conception : le moteur la vérifie en lisant
+ * `public/<clé>.txt`, qui doit contenir exactement cette valeur. Changer les deux ensemble.
+ */
+export const INDEXNOW_KEY = "b93a7a27a55724d8bd05496cf48025e1";
+
 export const SOCIALS = [
   { key: "github", label: "GitHub", href: "https://github.com/jack0237" },
   { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ngueguim-wilfried/" },
@@ -25,9 +31,9 @@ export const BUILD_DATE_ISO = process.env.NEXT_PUBLIC_BUILD_DATE ?? new Date().t
  */
 export const CONTENT_UPDATED = {
   home: "2026-12-08",
-  projects: "2026-12-08",
+  projects: "2026-12-09",
   resume: "2026-12-05",
-  blog: "2026-12-08",
+  blog: "2026-12-09",
 } as const;
 
 export type Locale = "fr" | "en";
