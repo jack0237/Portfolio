@@ -341,7 +341,7 @@ Aucun.
 Aucun.
 
 ### Amélioration
-- **QF-01 Image OG anglaise : maquette Relanceo en français** (`public/og/og-home-en.png`). La carte montre « TOTAL IMPAYÉ », « en retard », « payée », « Exemple illustratif » sous un titre anglais. Cohérent avec un produit francophone, mais mélange de langues dans l'aperçu de partage EN. Rôle : `design-director` (décision), puis `frontend-developer` (`docs/directions/og/render.mjs`).
+- **QF-01 Image OG anglaise : maquette Relanceo en français** (`public/og/og-home-en.png`). La carte montre « TOTAL IMPAYÉ », « en retard », « payée », « Exemple illustratif » sous un titre anglais. Cohérent avec un produit francophone, mais mélange de langues dans l'aperçu de partage EN. Rôle : `design-director` (décision), puis `frontend-developer` (`docs/directions/og/render.mjs`). **Traité le 2026-12-09 (lot 6 B)** : aperçu Relanceo redessiné avec ses textes en anglais (« Total unpaid », « overdue », « paid », « Illustrative example »), validé par l'utilisateur ; `public/og/og-home-en.png` remplacé, `og-home-fr.png` inchangé (même md5). Voir `docs/SEO.md` 6.10.
 - **QF-02 `/admin` porte le JSON-LD Person** (hérité du layout racine). Page `noindex` : sans effet SEO. Retirer si simple, sinon ignorer. Rôle : `frontend-developer`.
 - **QF-03 `/en/zzz` en français d'abord** : déjà L5-02, accepté. Aucune action.
 
@@ -408,7 +408,7 @@ Aucun.
 - **QS-01 robots.txt n'est pas rendu à la demande** : `/robots.txt` est prérendu statique (`○` au build) ; seul `/sitemap.xml` est dynamique (`ƒ`). Sans effet (contenu constant), mais la note « robots.txt à la demande » est inexacte. Rôle : `frontend-developer` (doc `docs/SEO.md` 6.7).
 - **QS-02 Canonical de l'accueil sans barre finale** : `<link rel="canonical" href="https://jack0237.com">` alors que hreflang et sitemap utilisent `https://jack0237.com/`. Équivalent pour Google, mais harmoniser évite les comparaisons littérales ratées. Rôle : `frontend-developer` (`src/site/metadata.ts`).
 - **QS-03 Titles FR de 62 caractères** (`/projects`, `/blog`) : risque de troncature dans les résultats (~60). Optionnel. Rôle : `seo-specialist` (texte), puis `frontend-developer`.
-- **QS-04 Image OG identique sur toutes les pages** (P1-6 encore ouvert) et maquette Relanceo en français sur l'image EN (QF-01). Déjà tracés.
+- **QS-04 Image OG identique sur toutes les pages** (P1-6 encore ouvert) et maquette Relanceo en français sur l'image EN (QF-01). Déjà tracés. **Traité le 2026-12-09 (lot 6 B, `docs/SEO.md` 6.10)** : une image par page et par langue, image générée par article, QF-01 corrigé.
 - **QS-05 Connus, inchangés** : double balise robots sur les 404 (`noindex` et `noindex, follow`, L5-03), Person sur `/admin` (QF-02). Le pied de page publie `jasonngueguim@gmail.com` en clair (choix de contenu, hors JSON-LD).
 
 ### Remise en état
@@ -416,3 +416,95 @@ Serveur 3193 arrêté, port libre ; scripts et JSON Lighthouse dans le dossier t
 
 ### Verdict
 **PRÊT** : 0 bloquant, 0 à corriger, 5 améliorations.
+
+
+## Lot 6 revue (`code-reviewer`, 2026-12-09)
+
+Périmètre : diff non commité du lot 6 (A : titres, IndexNow, `.env.example` ; B : images de partage, `opengraph-image.tsx`, polices). `npx tsc --noEmit` : 0 erreur. `npm run build` : OK (route `/blog/[id]/opengraph-image-1vfgue/[__metadata_id__]`). Vérifié sur un build de production servi sur 4123 avec une API factice sur 4010 (articles sans couverture, avec couverture https PNG, SVG, http, inconnu) ; serveurs arrêtés, 3000 et 8080 intacts, aucun fichier de code modifié.
+
+### Vérifié (preuve)
+- **Métadonnées** : `/en/projects`, `/en/blog`, `/resume` servent `og:image` et `twitter:image` = `/og/og-<page>-<langue>.png` avec le bon alt FR ou EN (`og:image:alt` et `twitter:image:alt`). Les alt FR contiennent bien l'espace insécable avant « : ».
+- **Article** : `og:image` = `/blog/<id>/opengraph-image-1vfgue/og?<hash>`, 1200 x 630, `twitter:image` identique, alt propre à l'article (variantes sans et avec couverture, FR ou EN selon `lang`). Priorité fichier contre `generateMetadata` conforme : `images` retirés de `generateMetadata`, le fichier gagne. JSON-LD : `image` = couverture, sinon `og-blog-<langue>.png`.
+- **Rendu** : couverture https PNG (gabarit à droite) et sans couverture corrects à l'oeil ; cover SVG et http : repli propre sans couverture ; article inconnu : 200 avec l'image générique, `max-age=60`.
+- **Traçage Vercel** : le `.nft.json` de la route contient `src/fonts/og/*.ttf` et `public/og/og-blog-fr.png` (Turbopack suit `join(process.cwd(), ...)`). Pas d'`outputFileTracingIncludes` nécessaire. À confirmer sur un vrai déploiement.
+- **IndexNow** : clé de 32 octets sans saut de ligne, servie 200 `text/plain` (le proxy ne l'intercepte pas) ; ping seulement si `blogs` et `VERCEL_ENV=production`, dans `after()`, timeout 3 s, corps jamais journalisé, URLs `/blog`, `/en/blog`, `/blog/<id>`.
+- **Texte** : 0 tiret cadratin et 0 téléphone dans les lignes ajoutées de `src` ; alt identiques à CONTENT.md §10.1 ; PNG de 55 à 76 Ko ; polices OFL 1.1 avec licence, Mona Sans non modifiée (nom réservé respecté).
+- **Non vérifié** : déploiement Vercel réel, ping IndexNow réel, rendu des cartes par X, Facebook ou LinkedIn.
+
+### Bloquant
+Aucun.
+
+### À corriger
+- **L6R-01 Limite de taille non appliquée en flux** (`src/app/(fr)/blog/[id]/opengraph-image.tsx`, `loadCover`) : sans `content-length` (réponse chunked), tout le corps est lu par `res.arrayBuffer()` avant le contrôle des 5 Mo ; seul le délai de 4 s borne la lecture. Scénario : couverture servie en chunked sur plusieurs centaines de Mo. Correction : lire `res.body` par `getReader()`, cumuler et annuler au-delà de 5 Mo. Rôle : `frontend-developer`. **Corrigé le 2026-12-09** : `readCapped` lit le flux et appelle `reader.cancel()` au-delà de 5 Mo ; preuve sur une API simulée : couverture https de 8 Mo servie sans `content-length`, connexion fermée par le client après 5 439 488 octets, image 200 sans couverture.
+- **L6R-02 La couverture est aussi téléchargée pendant le rendu de la page article** : `generateImageMetadata` appelle `loadArticle` donc `loadCover`, seulement pour choisir l'alt « avec la couverture ». Chaque génération de la page attend la couverture (jusqu'à 4 s, par lecture du code, non chronométré) puis la route image la retélécharge. Correction : décider l'alt sur `blogCoverUrl(post.image)` sans téléchargement. Rôle : `frontend-developer`. **Corrigé le 2026-12-09** : `generateImageMetadata` ne lit plus que l'article ; l'alt cite la couverture si l'URL passe les mêmes contrôles statiques que la route (`coverUrlOk` : https, hôte nommé, extension absente ou lisible). Preuve : pages articles chargées, aucun appel au serveur de couvertures. Écart accepté : couverture qui échoue ensuite, alt « avec la couverture » sur une image sans.
+
+### Amélioration
+- **L6R-03 SSRF : aucune restriction de redirection** (`loadCover`) : seule l'URL finale est contrôlée (https) ; un saut intermédiaire vers un hôte https interne est suivi. Risque faible (URL saisie par l'admin authentifié, fonction Vercel sans réseau privé). Durcir si voulu : `redirect: "manual"`, refus des hôtes numériques et `localhost`. Rôle : `frontend-developer`. **Corrigé le 2026-12-09** : `redirect: "manual"`, 3 sauts au plus, chaque `Location` revérifiée par `coverUrlOk` (https, ni `localhost` ni IP littérale) ; preuves : redirection vers http et vers `https://localhost` donnent le repli sans second appel, redirection https suivie (couverture affichée), URL `https://127.0.0.1` jamais appelée.
+- **L6R-04 Le build appelle `generateImageMetadata` sans `id`** : journal de l'API factice, `GET /v1/blogs/undefined` pendant `next build`. Sans effet, mais requête inutile ; ajouter `if (!id)` en tête. Rôle : `frontend-developer`. **Corrigé le 2026-12-09** : `(await params)?.id`, aucun appel sans id ; journal de l'API simulée pendant `next build` : seulement `GET /v1/blogs?limit=500`.
+- **L6R-05 URL d'image stable, contenu qui change** : le `?<hash>` est celui du build ; après mise à jour de l'article l'image se régénère (tag `blog-<id>`) mais X, LinkedIn et Facebook gardent leur copie. La couverture n'est pas taguée : un fichier changé à URL identique attend 300 s. À noter dans SEO.md. Rôle : `seo-specialist`. **Noté le 2026-12-09** dans `docs/SEO.md` 6.10 (Post Inspector, débogueur Facebook, X).
+- **L6R-06 Couverture de 2 à 5 Mo** : le cache de données de Next refuse plus de 2 Mo (erreur journalisée) alors que la limite est 5 Mo ; abaisser à 2 Mo ou `cache: "no-store"`. Rôle : `frontend-developer`. **Corrigé le 2026-12-09 : `no-store`**, parce que le cache de données de Next lit tout le corps (`arrayBuffer`, `patch-fetch.js`) avant de rendre la réponse et annulerait la limite en flux de L6R-01. Conséquence : une route ISR refuse une lecture `no-store` (« Dynamic server usage », vu au test), la route d'image passe donc en `force-dynamic`, mise en cache par le CDN (`s-maxage=300`, inchangé).
+- **L6R-07 Logo dupliqué** : `Logo()` écrit `4603` et `729` en dur au lieu de dériver de `LOGO_VIEWBOX`. Rôle : `frontend-developer`. **Corrigé le 2026-12-09** : largeur et hauteur lues dans `LOGO_VIEWBOX`.
+
+### Remise en état
+Serveur 4123 et API factice 4010 arrêtés ; scripts et PNG de test dans le dossier temporaire de session ; seule cette section de `docs/AUDIT.md` ajoutée.
+
+### Verdict
+**PRÊT AVEC RÉSERVES** : 0 bloquant, 2 à corriger (L6R-01, L6R-02), 5 améliorations.
+
+**Suivi du 2026-12-09 (`frontend-developer`)** : L6R-01 à L6R-07 traités (statut sur chaque ligne). `npx tsc --noEmit` 0 erreur, `npm run build` OK ; tests sur un build servi sur 3291 avec API simulée sur 3292 et serveur https de couvertures sur 3293 (certificat autosigné, `NODE_TLS_REJECT_UNAUTHORIZED=0` pour ce seul test) ; serveurs arrêtés, build propre refait sur l'API réelle, 3000 et 8080 intacts.
+
+
+## Lot 6 revue ciblée (`code-reviewer`, 2026-12-09)
+
+Lecture seule (aucun build ni serveur, un auditeur QA construit en parallèle) : relecture de `opengraph-image.tsx`, `Logo.tsx`, du chargeur de routes de métadonnées de `node_modules/next` (`next-metadata-route-loader.js`) et de `send-payload.js` / `base-server.js`. Non exécuté : le comportement de `force-dynamic` avec ces en-têtes n'est lu que dans le code de Next.
+
+- **L6R-01 clos** : `readCapped` lit `res.body.getReader()` par morceaux, cumule, appelle `reader.cancel()` et renvoie null dès que le total dépasse 5 Mo ; `content-length` supérieur est refusé avant lecture (corps annulé) ; le délai de 4 s est un seul `AbortSignal` partagé par tous les sauts et la lecture ; une erreur en cours de flux tombe dans le `catch` (gabarit sans couverture).
+- **L6R-02 clos** : `generateImageMetadata` décide l'alt avec `coverUrlOf(post)` (contrôle d'URL sans réseau) ; plus de téléchargement dans la page. Écart assumé et documenté : alt « avec couverture » si le téléchargement échoue ensuite.
+- **L6R-03 clos, deux limites** : `redirect: "manual"`, 3 sauts au plus, chaque `Location` résolue puis repassée par `coverUrlOk` (https, sans identifiants, hôte refusé). `new URL` normalise `0x7f.1`, `2130706433`, `127.1` en `127.0.0.1` (rejeté par `/^[\d.]+$/`), les IPv6 gardent leurs crochets (rejetés), `localhost` et `*.localhost` rejetés. Limites en Amélioration ci-dessous.
+- **L6R-04 clos** : `(await params)?.id` puis `id ? loadPost(id) : null` ; le build ne contacte plus l'API sans id. Le chargeur Next appelle `generateImageMetadata` aussi dans `GET` et `generateStaticParams` : même garde, valable.
+- **L6R-05 clos** (note SEO.md 6.10). **L6R-06 clos** : couverture en `cache: "no-store"` (la limite de 5 Mo n'est plus contournée par la lecture complète du cache de données). **L6R-07 clos** : largeur et hauteur du logo dérivées de `LOGO_VIEWBOX` (4603 et 729 retrouvés) ; `Logo.tsx` n'exporte que des constantes, aucun autre changement.
+- **`force-dynamic` + en-têtes explicites : cohérent.** Le chargeur de routes d'image Next n'ajoute aucun en-tête aux routes d'image dynamiques (`GET` renvoie telle quelle la `Response` du handler) ; `send-payload.js` ne pose `Cache-Control` que s'il est absent ; les `no-store` par défaut de `base-server.js` ne concernent que les erreurs et le 404 de sous-ressources. Les en-têtes `public, s-maxage=300, stale-while-revalidate=86400` devraient donc sortir tels quels (à confirmer par un `curl -I` en QA, je n'ai pas lancé de serveur).
+- **Régression pages** : `page.tsx` inchangé depuis la première revue (JSON-LD sur `blogCoverUrl` brut, volontaire) ; métadonnées des pages statiques non touchées.
+
+### Bloquant
+Aucun.
+### À corriger
+Aucun.
+### Amélioration
+- **L6R-08 Garde d'hôte incomplète** (`coverUrlOk`) : `localhost.` (point final) n'est pas rejeté, et un nom public qui résout vers une IP privée (`x.nip.io`, rebinding DNS) passe ; non couvrable sans résolution DNS. Risque faible (URL de l'admin authentifié, Vercel sans réseau privé). Ajouter `host.replace(/\.$/, "")` avant les tests. Rôle : `frontend-developer`. **Corrigé le 2026-12-09** : point final retiré du nom d'hôte avant les contrôles (`localhost.` refusé) ; le rebinding DNS reste non couvert, comme indiqué.
+- **L6R-09 La revalidation à la demande ne rafraîchit plus l'image** : route sans ISR, donc `revalidateTag("blog-<id>")` ne purge que la lecture de l'article ; le CDN garde l'image `s-maxage` 300 s puis la sert périmée une fois pendant la régénération (`stale-while-revalidate`). Acceptable ; réduire `stale-while-revalidate` (par exemple 600) si la fraîcheur compte. Hors Vercel (`next start`), `force-dynamic` re-rend et re-télécharge la couverture à chaque requête. Rôle : `frontend-developer` (décision).
+
+### Verdict
+**PRÊT** : les 7 constats L6R-01 à L6R-07 sont clos, 0 bloquant, 0 à corriger, 2 améliorations.
+
+
+## Lot 6 QA (`ux-qa-auditor`, 2026-12-09)
+
+Périmètre : diff non commité du lot 6. Build de production (`npm run build`) puis `next start` sur **4420**, API simulée sur 4411 (forme de `src/lib/api.ts`, via `NEXT_PUBLIC_API_URL`) et serveur https de couvertures sur 4412 (certificat autosigné, hôte `cover.example.test` résolu en local par un préchargement DNS, `NODE_TLS_REJECT_UNAUTHORIZED=0` pour ce seul test). Navigateur : Chrome headless (puppeteer-core). Captures : `docs/screenshots/v2/lot6-qa-*`.
+
+### Vérifié sur le build servi (preuve)
+- **8 pages, balises** : `title` 54 / 56 / **60** / 59 / 47 / 46 / 59 / 53 caractères (FR modifiés Projets 60 et Blog 59, ≤ 60 ; espace insécable comptée pour 1). `og:title`, `og:description`, `twitter:title` suivent. `og:image` et `twitter:image` en URL absolue `https://jack0237.com/og/og-<page>-<langue>.png`, 1200 x 630, `og:image:type` png, `twitter:card` summary_large_image, `og:locale` fr_FR / en_US (+ alternate). `og:image:alt` et `twitter:image:alt` identiques à CONTENT.md §10.1 pour les 8 pages.
+- **8 PNG** : 200, `image/png`, 1200 x 630 RVB, 57 à 76 Ko (63, 58, 74, 73, 72, 76, 57, 58), octets identiques à `public/og/`. Ouverts à l'oeil (planches `lot6-qa-og-pages-a/b.png`) : bonne page et bonne langue, EN entièrement en anglais (badges de statut compris), CV sans « EDGD Conseil ».
+- **Article (API simulée)** : FR sans couverture, EN avec couverture https, titre de 230 caractères avec et sans couverture, couverture injoignable, id inconnu. `og:image` = `/blog/<id>/opengraph-image-1vfgue/og?<hash>`, `twitter:image` identique, alt dans la langue de l'article (« with the article cover » / « avec la couverture de l'article », titre coupé en « … » dans l'alt seulement), JSON-LD `image` = couverture sinon `og-blog-<langue>.png`. Image 200 `image/png`, 1200 x 630, `cache-control: public, max-age=300, s-maxage=300, stale-while-revalidate=86400`. Id inconnu : page 404, image 200 identique octet pour octet à `og-blog-fr.png`, `max-age=60`. Rendu vérifié à l'oeil (`lot6-qa-og-articles.png`) : titre coupé proprement avec « … » (3 lignes sans couverture, 5 avec), couverture cadrée sur la plaque pâle, repli sans couverture correct.
+- **IndexNow** : `/b93a7a27a55724d8bd05496cf48025e1.txt` 200, `text/plain; charset=UTF-8`, 32 octets, contenu exact. `/api/revalidate` : 401 sans secret et avec un faux secret ; 200 avec le secret factice. Un préchargement qui journalise tout `fetch` sortant : aucun appel sans `VERCEL_ENV` ni avec `preview` ; avec `production`, un seul POST vers `api.indexnow.org`, **intercepté par le préchargement (rien d'envoyé réellement)**, corps attendu (`host`, clé, `keyLocation`, 3 URL), réponse 200 en 49 ms.
+- **Non-régression** : 8 pages x 2 largeurs (1440, 390) : 200, un seul h1, aucun débordement horizontal, console sans erreur ni avertissement. `robots.txt` identique à celui du 2026-12-08. Sitemap : seuls changements, `lastmod` de Projets FR et EN passé au 2026-12-09 ; les entrées Blog et articles n'apparaissent que parce que l'API simulée contient des articles (la base du 2026-12-08 était vide), `lastmod` Blog = 2026-12-09. Zéro tiret cadratin et zéro numéro de téléphone dans le HTML des 8 pages et de 2 articles.
+- **Aperçu de partage** (image réduite à 600 x 315 + titre + description, `lot6-qa-share-projects-fr.png`, `lot6-qa-share-article-en.png`) : lisible, titre et logo nets, statuts du tableau de Projets lisibles.
+- **Non vérifié** : déploiement Vercel réel (traçage des polices, cache CDN), ping IndexNow réel, cartes réelles de LinkedIn, X, Facebook, Lighthouse et axe (hors périmètre de ce lot), image d'un article de production.
+
+### Bloquant
+Aucun.
+
+### À corriger
+Aucun.
+
+### Amélioration
+- **L6Q-01 Pastille « Internal testing on Google Play » trop large** (`public/og/og-projects-en.png`, source `docs/directions/og/og-home.html`) : elle dépasse la marge droite du tableau (environ 9 px du bord contre 24 px pour les autres lignes) et mord sur le filet de séparation (`lot6-qa-og-projects-en-badge.png`). Cosmétique, lisible. Piste : raccourcir (« Internal test, Google Play ») ou réduire le corps de la colonne de gauche. Rôle : `visual-asset-curator` (+ `design-director`). **Corrigé le 2026-12-09** : texte inchangé ; dans `og-home.html`, noms de projet en 26 px et pastilles des projets en 18 px (les 5, FR et EN), les 5 pastilles alignées sur la même marge droite ; `og-projects-{fr,en}.png` et `planche.png` régénérés, contrôlés à l'oeil, les 6 autres PNG de `public/og/` identiques (md5).
+- **L6Q-02 Alt « avec la couverture » alors que la couverture est ignorée** : article dont l'URL passe les contrôles statiques mais injoignable (cas `fr_dead`) : l'image sort sans couverture et l'alt la cite, `JSON-LD.image` pointe l'URL morte. Écart déjà accepté (L6R-02) ; à noter pour le premier article réel. Rôle : `frontend-developer` (priorité basse).
+- **L6Q-03 Cache des PNG statiques** : `/og/*.png` répond `Cache-Control: public, max-age=0` sous `next start` (comportement de Next) ; sur Vercel le CDN gère, à confirmer en production. Rôle : `seo-specialist`.
+- **L6Q-04 `<html lang="fr">` sur un article EN** : l'attribut reste `fr`, le contenu a `lang="en"`. Héritage du choix d'URL unique `/blog/<id>` (SEO.md 2.6), sans lien avec ce lot ; rappel de AUDIT Q4-04. Rôle : `orchestrateur` (décision).
+
+### Remise en état
+Serveurs 4420, 4411 et 4412 arrêtés (3000 et 8080 intacts, vérifiés avec `ss`) ; dossier temporaire de session supprimé ; build propre refait sur l'API réelle ; aucun fichier de code modifié, aucun commit. Seuls ajouts : cette section et six captures `lot6-qa-*`.
+
+### Verdict
+**PRÊT** : 0 bloquant, 0 à corriger, 4 améliorations (aucune ne retarde la mise en production). À contrôler après déploiement : traçage des polices sur Vercel, premier article réel dans le Post Inspector de LinkedIn et le validateur de X, ligne `[indexnow]` dans les journaux Vercel.

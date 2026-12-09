@@ -30,7 +30,7 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160). Le nom est en tête (
 | `description` (validée le 2026-12-08, `SEO.md` 6.3) | Wilfried NGUEGUIM (Jack0237), développeur full-stack et freelance n8n : sites, applis web et mobiles, automatisations IA. Relanceo en ligne, projets et contact. (160) | Wilfried NGUEGUIM (Jack0237), full-stack developer and n8n freelancer: websites, web and mobile apps, AI automations. Relanceo is live. Projects and contact. (157) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Dev full-stack et automatisation n8n / IA. Projets, services et blog. | Full-stack developer and n8n / AI automation. Projects, services and blog. |
-| `og:image:alt` et `twitter:image:alt` (2026-12-08, décrit l'image servie ; proposé par `frontend-developer`, à relire) | Wilfried NGUEGUIM, dev full-stack et automatisation IA, à côté d'un aperçu du tableau de bord de Relanceo (exemple illustratif) | Wilfried NGUEGUIM, full-stack and AI automation developer, next to a preview of the Relanceo dashboard (illustrative example, in French) |
+| `og:image:alt` et `twitter:image:alt` (validé le 2026-12-09, §10) | Wilfried NGUEGUIM, dev full-stack et automatisation IA, à côté d'un aperçu du tableau de bord de Relanceo (exemple illustratif) | Wilfried NGUEGUIM, full-stack and AI automation developer, next to a preview of the Relanceo dashboard (illustrative example) |
 | Fil d'Ariane (JSON-LD `BreadcrumbList`, premier maillon) | Accueil | Home |
 | JSON-LD `jobTitle` | Développeur full-stack et automatisation IA | Full-stack and AI automation developer |
 
@@ -355,11 +355,11 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160).
 
 | Champ | FR | EN |
 |---|---|---|
-| `title` (absolu, validé le 2026-12-08, `SEO.md` 6.3) | Projets de Wilfried NGUEGUIM : Relanceo et automatisations n8n (62) | Projects by Wilfried NGUEGUIM: Relanceo and n8n automations (59) |
+| `title` (absolu, validé le 2026-12-08, raccourci le 2026-12-09, `SEO.md` 6.8) | Projets de Wilfried NGUEGUIM : Relanceo, automatisations n8n (60) | Projects by Wilfried NGUEGUIM: Relanceo and n8n automations (59) |
 | `description` | Les projets de Wilfried NGUEGUIM (Jack0237) : Relanceo en ligne, automatisations n8n et IA, apps web et mobiles, avec leur stack. (129) | Projects by Wilfried NGUEGUIM (Jack0237): Relanceo is live, n8n and AI automations, web and mobile apps, with their stack. (122) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Relanceo, automatisations n8n et IA, apps web et mobiles : ce que j'ai construit et avec quoi. | Relanceo, n8n and AI automations, web and mobile apps: what I built and with what. |
-| `og:image:alt` et `twitter:image:alt` (2026-12-08, image de l'Accueil ; à relire) | Aperçu du tableau de bord de Relanceo, le SaaS de relance de factures de Wilfried NGUEGUIM (exemple illustratif) | Preview of the dashboard of Relanceo, the invoice reminder SaaS built by Wilfried NGUEGUIM (illustrative example, in French) |
+| `og:image:alt` et `twitter:image:alt` (validé le 2026-12-09, §10) | Projets de Wilfried NGUEGUIM : Relanceo, Manga Recap Studio, Mass Gain Tracker, Kibleo et Pacy Gaming Studio, avec leur statut | Wilfried NGUEGUIM's projects: Relanceo, Manga Recap Studio, Mass Gain Tracker, Kibleo and Pacy Gaming Studio, with status |
 
 ### 6.2 Bande jaune
 
@@ -529,7 +529,7 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160).
 | `description` | CV de Wilfried NGUEGUIM (Jack0237), développeur full-stack : expérience, formation et compétences en React, Node.js, React Native et n8n. (137) | Resume of Wilfried NGUEGUIM (Jack0237), full-stack developer: experience, education and skills in React, Node.js, React Native and n8n. (135) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Parcours, formation et compétences de Wilfried NGUEGUIM, dev full-stack. CV en PDF. | Experience, education and skills of Wilfried NGUEGUIM, full-stack developer. Resume as a PDF. |
-| `og:image:alt` et `twitter:image:alt` (2026-12-08, image de l'Accueil ; à relire) | Wilfried NGUEGUIM, dev full-stack et automatisation IA, avec le logo Jack0237 et l'adresse jack0237.com | Wilfried NGUEGUIM, full-stack and AI automation developer, with the Jack0237 logo and the jack0237.com address |
+| `og:image:alt` et `twitter:image:alt` (validé le 2026-12-09, §10) | CV de Wilfried NGUEGUIM, développeur full-stack, avec son expérience (alternance, Relanceo) et son master à Sup de Vinci | Resume of Wilfried NGUEGUIM, full-stack developer: work-study experience, Relanceo and a master's at Sup de Vinci |
 
 ### 7.2 Bande jaune
 
@@ -666,11 +666,11 @@ Longueurs vérifiées (title ≤ 60, description ≤ 160). Le title de `SEO.md` 
 
 | Champ | FR (`/blog`) | EN (`/en/blog`) |
 |---|---|---|
-| `title` (absolu, validé le 2026-12-08, `SEO.md` 6.3) | Blog de Jack0237 : automatisation n8n, IA et développement web (62) | Jack0237 blog: n8n automation, AI and web development (53) |
+| `title` (absolu, validé le 2026-12-08, raccourci le 2026-12-09, `SEO.md` 6.8) | Blog Jack0237 : automatisation n8n, IA et développement web (59) | Jack0237 blog: n8n automation, AI and web development (53) |
 | `description` (validée le 2026-12-08, `SEO.md` 6.3) | Blog de Jack0237 (Wilfried NGUEGUIM) : articles sur l'automatisation n8n, l'IA et le développement web. (103) | Jack0237 blog by Wilfried NGUEGUIM: articles on n8n automation, AI and web development. (87) |
 | `og:title` | identique au `title` | identique au `title` |
 | `og:description` | Articles sur l'automatisation, l'IA et le développement web, publiés par un workflow n8n. | Articles on automation, AI and web development, published by an n8n workflow. |
-| `og:image:alt` et `twitter:image:alt` (2026-12-08, image de l'Accueil ; à relire) | Logo Jack0237 et nom de l'auteur du blog, Wilfried NGUEGUIM, dev full-stack et automatisation IA | Jack0237 logo and the name of the blog's author, Wilfried NGUEGUIM, full-stack and AI automation developer |
+| `og:image:alt` et `twitter:image:alt` (validé le 2026-12-09, §10) | Blog Jack0237 : automatisation n8n, IA et développement web, avec la chaîne de publication Telegram, Gemini, API, lien | Jack0237 blog on n8n automation, AI and web development, with the publishing chain Telegram, Gemini, API, link |
 | `robots` | `noindex, follow` tant qu'aucun article n'est publié (décision du 2026-12-08), indexable ensuite | idem |
 
 Mise à jour du 2026-12-08 : la mention « rédigés avec Gemini et publiés par n8n » est retirée de la description (texte de `SEO.md` 6.3 validé par l'utilisateur) ; elle reste dans la bande de la page et dans l'`og:description`.
@@ -853,3 +853,32 @@ Le champ piège et le délai minimal (anti-spam) n'affichent rien de particulier
 ### 9.9 Contrôle
 
 Recherche du tiret cadratin dans la §9 : voir le rapport. Aucun `[À COMPLÉTER]`.
+
+## 10. Textes alternatifs des images de partage, lot 6 (2026-12-09)
+
+Statut : **validé le 2026-12-09** par l'utilisateur, avec une modification (CV EN, ci-dessous), et en place dans `src/i18n/dictionaries.ts` (`meta.ogAlt` de chaque page, `blog.articleOgAlt` pour l'article). Source : `docs/directions/og/planche.png` et les PNG du même dossier. Ces textes remplacent les `meta.ogAlt` précédents ; pour l'article, `{title}` est rempli par `src/app/(fr)/blog/[id]/opengraph-image.tsx` (modèle FR ou EN selon la langue de l'article, titre coupé vers 70 caractères sur une frontière de mot dans l'alt seulement).
+
+Règles : une phrase, 125 caractères environ au plus, ce qui est écrit sur l'image et rien d'autre, aucun tiret cadratin. Espace insécable avant « : » en français (règle des dictionnaires). Les dates et statuts de l'image ne sont pas répétés (ils changent avec les données).
+
+### 10.1 Textes
+
+| Page | FR | EN |
+|---|---|---|
+| Accueil | Wilfried NGUEGUIM, dev full-stack et automatisation IA, à côté d'un aperçu du tableau de bord de Relanceo (exemple illustratif) (inchangé, juste) | Wilfried NGUEGUIM, full-stack and AI automation developer, next to a preview of the Relanceo dashboard (illustrative example) |
+| Projets | Projets de Wilfried NGUEGUIM : Relanceo, Manga Recap Studio, Mass Gain Tracker, Kibleo et Pacy Gaming Studio, avec leur statut | Wilfried NGUEGUIM's projects: Relanceo, Manga Recap Studio, Mass Gain Tracker, Kibleo and Pacy Gaming Studio, with status |
+| CV | CV de Wilfried NGUEGUIM, développeur full-stack, avec son expérience (alternance, Relanceo) et son master à Sup de Vinci | Resume of Wilfried NGUEGUIM, full-stack developer: work-study experience, Relanceo and a master's at Sup de Vinci (modifié par l'utilisateur le 2026-12-09) |
+| Blog (liste) | Blog Jack0237 : automatisation n8n, IA et développement web, avec la chaîne de publication Telegram, Gemini, API, lien | Jack0237 blog on n8n automation, AI and web development, with the publishing chain Telegram, Gemini, API, link |
+| Article sans couverture | {title}, article du blog Jack0237 par Wilfried NGUEGUIM | {title}, an article on the Jack0237 blog by Wilfried NGUEGUIM |
+| Article avec couverture | {title}, article du blog Jack0237 par Wilfried NGUEGUIM, avec la couverture de l'article | {title}, an article on the Jack0237 blog by Wilfried NGUEGUIM, with the article cover |
+
+### 10.2 Remarques
+
+- **Accueil EN** : « in French » retiré, l'aperçu est maintenant en anglais. Accueil FR : l'image montre le logo, le nom, « Dev full-stack & automatisation IA », jack0237.com et l'aperçu avec la mention « Exemple illustratif » : le texte actuel reste fidèle.
+- **CV** : « EDGD Conseil » étant retiré de l'image, le texte ne le cite pas. « Alternance » correspond à l'intitulé du poste, « Relanceo » à la seconde ligne d'expérience, « Sup de Vinci » à la formation. Si l'intitulé change sur l'image, ajuster la parenthèse.
+- **Article** : la longueur dépend du titre. Hors titre, le modèle FR fait environ 55 caractères (60 avec couverture) ; le titre d'exemple de la planche (« Comment j'ai automatisé la publication de mon blog avec n8n et Gemini », 70 caractères) mène à environ 125, la limite. Un titre plus long dépasse : le développeur peut couper le titre à environ 70 caractères (avec « … ») dans l'alt, sans toucher à `og:title`.
+- **Article avec couverture** : la couverture est celle de l'article, de contenu inconnu ; l'alt ne la décrit pas plus que « la couverture de l'article ». Si l'API fournit un jour une description de l'image, la préférer.
+- Les images de l'article sont servies selon la langue de l'article (`postLocale`), pas celle de l'interface : choisir le modèle FR ou EN avec la même règle.
+
+### 10.3 Contrôle
+
+Recherche du tiret cadratin dans la §10 : zéro occurrence. Aucun `[À COMPLÉTER]`.

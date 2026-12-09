@@ -160,8 +160,8 @@ Le compte X s'appelle « Jason_0237 » : le relier au même `Person` n'est corre
 | Page | Image | Méthode |
 |---|---|---|
 | Accueil FR / EN | Asset n° 9 de `DESIGN.md`, 1200 x 630, une version par langue | Fichier `opengraph-image.png` statique par segment de langue |
-| Projets, CV, Blog | Même gabarit, titre de la page (**pas encore fait** : ces pages réutilisent l'image de l'Accueil, avec un `og:image:alt` propre depuis le 2026-12-08, voir 6.7) | Statique ou `opengraph-image.tsx` (`next/og`) |
-| Article | Titre de l'article + visuel de l'article si `image` est une URL valide, sinon visuel de repli n° 8 | `opengraph-image.tsx` généré puis mis en cache |
+| Projets, CV, Blog | Même gabarit, titre de la page et carte de contenu (**fait le 2026-12-09**, 6.10) | PNG statiques `public/og/og-{projects,resume,blog}-{fr,en}.png` |
+| Article | Titre de l'article, et couverture de l'article si c'est une image https lisible, sinon titre seul (**fait le 2026-12-09**, 6.10 ; le visuel de repli n° 8 n'existe plus) | `opengraph-image.tsx` rendu à la demande, cache CDN 300 s |
 
 Balises par page : `og:title`, `og:description`, `og:url` (= canonical), `og:image` (+ dimensions et `alt`), `og:type` (`website`, ou `article` + `article:published_time`), `og:locale` (`fr_FR` / `en_US`) + `og:locale:alternate`, `twitter:card` = `summary_large_image`, `twitter:creator` = `@Jason_0237` si validé (Q6). Mona Sans embarquée dans la génération des images OG.
 
@@ -382,7 +382,7 @@ Rôles : `frontend-developer` (FD), `content-writer` (CW), utilisateur (U). Effo
 | P1-3 | **Faire publier des articles** : le blog est vide, donc `/blog` est une page mince et le sitemap n'a aucun article. Vérifier pourquoi le workflow n8n n'alimente plus l'API (ou ne l'a jamais fait sur la nouvelle base), puis publier les premiers articles ciblant les requêtes de 6.3. C'est le levier de trafic hors marque le plus important. | workflow n8n, API | U (puis CW pour les sujets) | M |
 | P1-4 | **Créer l'enregistrement DNS `www`** et ajouter `www.jack0237.com` au projet Vercel avec redirection 308 vers l'apex (aujourd'hui injoignable). | DNS, Vercel | U | S |
 | P1-5 | **Fait le 2026-12-08** (6.7). **`lastmod` réel dans le sitemap** : date de dernière modification propre à chaque page (constante par page mise à jour avec le contenu, ou date du dernier commit qui la touche) au lieu de la date de build ; arrondir les priorités (`Math.round(x*10)/10`) ou supprimer `priority` et `changeFrequency`, ignorés par Google. | `src/app/sitemap.ts`, `src/lib/site.ts` | FD | S |
-| P1-6 | **`alt` fait le 2026-12-08 (version légère, 6.7) ; images propres à chaque page encore à faire.** **Image OG et `alt` propres à chaque page** (Projets, CV, Blog) : un gabarit 1200x630 avec le titre de la page, ou `opengraph-image.tsx`. Aujourd'hui toutes les pages partagent l'image et l'alt de l'Accueil. | `src/site/metadata.ts`, `public/og/` | FD (+ `visual-asset-curator` pour le gabarit) | M |
+| P1-6 | **Fait le 2026-12-09 (6.10)** : une image et un `alt` par page et par langue, image générée par article. **Image OG et `alt` propres à chaque page** (Projets, CV, Blog) : un gabarit 1200x630 avec le titre de la page, ou `opengraph-image.tsx`. Aujourd'hui toutes les pages partagent l'image et l'alt de l'Accueil. | `src/site/metadata.ts`, `public/og/` | FD (+ `visual-asset-curator` pour le gabarit) | M |
 | P1-7 | **Renseigner `https://jack0237.com` dans les profils GitHub, LinkedIn et X**, avec le même nom (« Wilfried NGUEGUIM ») et le même titre : réciprocité des `sameAs`, premiers liens entrants. | hors code | U | S |
 
 **P2 : dans le mois**
@@ -393,7 +393,7 @@ Rôles : `frontend-developer` (FD), `content-writer` (CW), utilisateur (U). Effo
 | P2-2 | **Décision du 2026-12-08 : pas d'e-mail dans le JSON-LD** (`knowsAbout` et `description` restent possibles, non faits). `Person` enrichi : `knowsAbout` (stack validée uniquement, sans niveau), `description`, `email` seulement si l'utilisateur accepte de l'exposer. Le téléphone n'y figure jamais. | `src/site/RootDocument.tsx` | FD | S |
 | P2-3 | **Fait le 2026-12-08** : textes de 6.3 validés tels quels et en production. Titles et descriptions à revoir (tableau 6.3, **soumis à validation**). | pages, `src/i18n/` | CW puis FD | S |
 | P2-4 | Maillage interne : l'article renvoie vers Projets (Relanceo) et le bouton de contact ; la page Projets renvoie vers les articles qui traitent du même sujet ; l'Accueil renvoie vers `/blog` (déjà le cas) et vers chaque projet par une ancre descriptive. Vérifier que le texte des liens n'est jamais « en savoir plus » seul. | composants projets et blog | CW + FD | M |
-| P2-5 | Notifier les moteurs des nouveaux articles : revalidation à la demande déjà en place, y ajouter un ping IndexNow (Bing, Yandex) en fin de workflow n8n. Nécessite un fichier clé dans `public/` (clé générée par l'utilisateur, jamais inventée). Google n'utilise pas IndexNow : il se fie au sitemap. | `public/<clé>.txt`, workflow n8n | FD + U | M |
+| P2-5 | **Fait le 2026-12-09 (6.9), dans `/api/revalidate`, sans changement du workflow n8n.** Notifier les moteurs des nouveaux articles : revalidation à la demande déjà en place, y ajouter un ping IndexNow (Bing, Yandex) en fin de workflow n8n. Nécessite un fichier clé dans `public/` (clé générée par l'utilisateur, jamais inventée). Google n'utilise pas IndexNow : il se fie au sitemap. | `public/<clé>.txt`, workflow n8n | FD + U | M |
 | P2-6 | **Décidé et fait le 2026-12-08** : `noindex, follow` tant qu'aucun article (6.7). Décider du sort de `/blog` tant qu'il est vide : si l'envoi d'articles tarde plus de deux semaines, poser `noindex, follow` sur la liste vide pour ne pas indexer une page sans contenu, puis le retirer à la publication du premier article. | `src/app/(fr)/blog/page.tsx`, `(en)/en/blog/page.tsx` | FD | S |
 | P2-7 | **Décision du 2026-12-08 : PDF laissés indexables, rien à faire.** Poser un `X-Robots-Tag: noindex` sur les PDF si l'utilisateur ne veut pas voir le CV dans les résultats (décision à prendre ; sinon les laisser indexables : un CV bien nommé peut servir la requête de marque). | `next.config.ts` (`headers`) | FD | S |
 | P2-8 | **Préparé le 2026-12-08** (variables d'environnement, 6.7) ; jetons à fournir par l'utilisateur. Balise de vérification Search Console / Bing en repli, si la voie DNS n'est pas possible : `metadata.verification` avec le jeton fourni par l'utilisateur. Le jeton n'existe qu'après l'ouverture de la propriété : ne rien inventer. | `src/site/metadata.ts` | FD (après U) | S |
@@ -404,7 +404,7 @@ Rôles : `frontend-developer` (FD), `content-writer` (CW), utilisateur (U). Effo
 |---|---|---|---|---|
 | P3-1 | Après 2 à 4 semaines : lire le rapport Performances de Search Console (requêtes, pages, CTR) et réajuster les titles. | hors code | U + `seo-strategist` | S |
 | P3-2 | Valider `Person`, `WebSite`, `ProfilePage` et le premier `BlogPosting` avec le Rich Results Test et validator.schema.org. | hors code | `seo-strategist` | S |
-| P3-3 | `og:image` par article : couverture si disponible, sinon gabarit avec titre. Déjà prévu dans le code (`shareImage`), à contrôler dès le premier article. | `src/app/(fr)/blog/[id]/page.tsx` | FD | S |
+| P3-3 | **Fait le 2026-12-09 (6.10)**, avec P1-6 : image générée par article (`opengraph-image.tsx`), à contrôler sur le premier article publié. `og:image` par article : couverture si disponible, sinon gabarit avec titre. | `src/app/(fr)/blog/[id]/page.tsx` | FD | S |
 | P3-4 | Descriptions du manifeste et du `canonical` de l'Accueil : le canonical est `https://jack0237.com` (sans `/`) alors que le sitemap et le JSON-LD utilisent `https://jack0237.com/` ; Google normalise la racine, aucun effet attendu, à harmoniser lors d'une prochaine passe. | `src/site/metadata.ts` | FD | S |
 | P3-5 | Articles bilingues (`lang`, hreflang entre traductions) quand le volume le justifie. | API, blog | CW + FD | L |
 
@@ -456,7 +456,7 @@ Corrigé le 2026-12-08 dans les sections concernées (bandeau « obsolète » en
 3. Ouvrir Bing Webmaster Tools (import depuis Search Console), envoyer le sitemap.
 4. Créer l'enregistrement DNS `www` et l'ajouter dans Vercel.
 5. Mettre le site dans les profils GitHub, LinkedIn et X ; remettre le workflow n8n en marche.
-6. Générer une clé IndexNow si P2-5 est retenu.
+6. Générer une clé IndexNow si P2-5 est retenu (fait le 2026-12-09, voir 6.9).
 
 **Le code peut préparer** (sans valeur inventée) : `metadata.verification` ou un fichier de vérification, **seulement avec le jeton que Google ou Bing fournira** ; le fichier clé IndexNow ; `lastmod` fiable (P1-5). Rien d'autre n'est nécessaire pour l'indexation : robots, sitemap, canonical, hreflang et 404 sont déjà corrects.
 
@@ -483,5 +483,64 @@ Décisions de l'utilisateur du 2026-12-08 : textes de 6.3 validés tels quels ; 
 
 Preuves (build de production local, `next start` port 3192, arrêté ensuite) : sitemap de 6 URLs sans le blog, `lastmod` 2026-12-08 (Accueil, Projets) et 2026-12-05 (CV), priorités 1 / 0.9 / 0.8 / 0.7 / 0.7 / 0.6 ; `noindex, follow` sur `/blog` et `/en/blog` ; JSON-LD parsé sur les 8 pages. Avec une API simulée (2 articles, forme des types de `src/lib/api.ts`) et des jetons de test : `/blog` indexable et présent au sitemap avec `/en/blog`, `lastmod` des articles = `updatedAt` ou `publishedAt`, balises `google-site-verification` et `msvalidate.01` émises ; build propre refait ensuite sans ces valeurs.
 
-Reste ouvert : P1-1 à P1-4 et P1-7 (utilisateur), images OG par page (P1-6), P2-4, P2-5, P3.
+Reste ouvert : P1-1 à P1-4 et P1-7 (utilisateur), images OG par page (P1-6, fait le 2026-12-09, 6.10), P2-4, P2-5 (fait le 2026-12-09, 6.9), P3.
+
+
+### 6.8 Lot 6 (validé le 2026-12-09, variantes A, mis en oeuvre en 6.9) : titles trop longs (QS-03) et IndexNow (P2-5)
+
+**Mesure** (HTML de production du 2026-12-09, espace insécable compté pour 1). Les titles sont absolus (`title.absolute`), sans gabarit `| Jack0237` ; `og:title` et `twitter:title` sont identiques au title (même source, `dictionaries.ts`).
+
+| Page | Title actuel | Long. | Proposition |
+|---|---|---|---|
+| `/` | Wilfried NGUEGUIM \| Dev full-stack & automatisation IA | 54 | inchangé |
+| `/projects` | Projets de Wilfried NGUEGUIM : Relanceo et automatisations n8n | 62 | A : `Projets de Wilfried NGUEGUIM : Relanceo, automatisations n8n` (60) ; B : `Projets Wilfried NGUEGUIM : Relanceo et automatisations n8n` (59) |
+| `/resume` | CV de Wilfried NGUEGUIM, développeur full-stack | 47 | inchangé |
+| `/blog` | Blog de Jack0237 : automatisation n8n, IA et développement web | 62 | A : `Blog Jack0237 : automatisation n8n, IA et développement web` (59) ; B : `Blog de Jack0237 : automatisation n8n, IA et dev web` (52) |
+| `/en`, `/en/projects`, `/en/resume`, `/en/blog` | | 56, 59, 46, 53 | inchangés |
+
+Recommandation : A pour les deux (mot-clé « développement web » entier). Espace insécable avant « : » à conserver. Descriptions hors 120-160 : `/blog` 103 et `/en/blog` 87 (courtes, volontaire tant que le blog est vide, à étoffer au premier article) ; les autres sont dans la plage (122 à 160).
+
+**IndexNow** (https://www.indexnow.org/documentation, https://www.indexnow.org/faq) :
+- Clé : 8 à 128 caractères (a-z, A-Z, 0-9, tirets), générée par l'utilisateur ; fichier UTF-8 `public/<clé>.txt` à la racine, contenant la clé seule. `keyLocation` facultatif si le fichier est à la racine.
+- Endpoint : `POST https://api.indexnow.org/indexnow` (ou `https://www.bing.com/indexnow`), un seul suffit, partagé entre moteurs (Bing, Yandex, Naver, Seznam, Yep). Google n'en fait pas partie : il se fie au sitemap.
+- Corps : `Content-Type: application/json; charset=utf-8`, `{"host":"jack0237.com","key":"...","keyLocation":"https://jack0237.com/<clé>.txt","urlList":["https://jack0237.com/blog/ID", ...]}` (10 000 URL max, toutes sur l'hôte).
+- Réponses : 200 reçu, 202 reçu (clé en cours de validation), 400 format, 403 clé invalide, 422 URL hors hôte ou clé non conforme, 429 trop de requêtes (lire `Retry-After`).
+Règles :
+1. Envoyer dans un seul POST : `/blog/<id>` et `/en/blog/<id>` de l'article, plus `/blog` et `/en/blog` (URL absolues `https://jack0237.com`).
+2. Collection `blogs` seulement (pas projects, experiences, skills, certifications) ; actions create, update, delete (une suppression 404/410 est à soumettre, la doc le demande).
+3. Ne pas pinguer si le secret est refusé, si la clé `INDEXNOW_KEY` est absente (no-op silencieux), hors production (`VERCEL_ENV` ou `NODE_ENV` différent de production), ni pour un brouillon non publié.
+4. Ne pas renvoyer la même URL dans les 10 minutes sauf changement réel (la FAQ cite 5 et 10 minutes) : mémoire simple par URL.
+5. Appel après `revalidateTag` / `revalidatePath`, jamais avant : le moteur doit voir la nouvelle page.
+6. Ne jamais bloquer ni faire échouer la réponse : lancer sans `await` (ou `after()` de `next/server`), `AbortSignal.timeout(3000)`, tout `catch` journalisé sans la clé ; la réponse 200 de revalidation reste inchangée.
+7. 429 : ne pas réessayer en boucle, journaliser et abandonner. Pas de ping pour les 404 de pages statiques ni au build.
+8. Clé hors dépôt (variable d'environnement), seul le fichier `.txt` public (elle est publique par conception).
+
+### 6.9 Mise en oeuvre du 2026-12-09 (`frontend-developer`, lot 6 partie A)
+
+Décisions de l'utilisateur du 2026-12-09 : variantes A des titles ; clé IndexNow `b93a7a27a55724d8bd05496cf48025e1` générée par l'orchestrateur et validée. Deux écarts assumés à 6.8 : la clé est une **constante du code** (publique par conception, déjà servie en clair dans le `.txt`), pas une variable d'environnement (règle 8) ; **pas de mémoire anti-doublon** (règle 4) : une écriture de l'API = un ping, et une mémoire en fonction serverless ne survivrait pas d'une invocation à l'autre.
+
+| Action | Mise en oeuvre | Fichiers |
+|---|---|---|
+| QS-03 | Titles FR : `Projets de Wilfried NGUEGUIM : Relanceo, automatisations n8n` (60), `Blog Jack0237 : automatisation n8n, IA et développement web` (59), espace insécable avant « : ». `og:title` et `twitter:title` suivent (même source). `CONTENT_UPDATED` de Projets et Blog passé au 2026-12-09. | `src/i18n/dictionaries.ts`, `src/lib/site.ts`, `docs/CONTENT.md` |
+| P2-5 | Fichier clé `public/<clé>.txt` (32 octets, sans saut de ligne). Après `revalidateTag` / `revalidatePath`, collection `blogs` et `VERCEL_ENV === "production"` seulement : un POST vers `https://api.indexnow.org/indexnow` dans `after()` (part après l'envoi de la réponse, qui reste identique), `AbortSignal.timeout(3000)`, une ligne de journal `[indexnow]` (statut, nombre d'URL, jamais le corps ni la clé), aucun nouvel essai (429 compris). `urlList` : `/blog`, `/en/blog` et, si `id` est fourni, `/blog/<id>` ; **pas de `/en/blog/<id>`**, l'article a une URL unique (2.6), cette URL répond 404. Création, mise à jour et suppression pinguent toutes (la doc demande de soumettre les URL supprimées). | `src/lib/indexnow.ts`, `src/app/api/revalidate/route.ts`, `public/b93a7a27a55724d8bd05496cf48025e1.txt`, `.env.example` |
+
+Preuves (build de production local, `next start` port 3197, arrêté ensuite ; `fetch` vers IndexNow intercepté par un préchargement, aucun appel réel) : `.txt` servi en 200 `text/plain; charset=UTF-8`, 32 octets ; sans `VERCEL_ENV`, revalidation `blogs` = 200 avec le même corps qu'avant et aucun appel IndexNow ; avec `VERCEL_ENV=production`, réponse 200 en 24 ms alors que l'appel simulé prend 500 ms, puis un POST avec le corps attendu ; `projects` ne pingue pas ; 401 et 400 inchangés.
+
+À surveiller après le premier article publié : la ligne `[indexnow] 200` ou `202` dans les journaux Vercel de `/api/revalidate`, et la soumission dans Bing Webmaster Tools (rubrique IndexNow).
+
+### 6.10 Mise en oeuvre du 2026-12-09 (`frontend-developer`, lot 6 partie B) : images de partage (P1-6, P3-3, AUDIT QF-01)
+
+Décisions de l'utilisateur du 2026-12-09 : proposition du `design-director` validée (`docs/directions/og/planche.png`), « EDGD Conseil » retiré de l'image du CV ; textes alternatifs de `docs/CONTENT.md` §10 validés (CV EN modifié).
+
+| Action | Mise en oeuvre | Fichiers |
+|---|---|---|
+| Pages | Chaque page sert sa propre image dans sa langue (`/og/og-<page>-<langue>.png`, 1200 x 630, `image/png`) et son `ogAlt`, mêmes valeurs pour `og:image*` et `twitter:image*` (URL, alt, largeur, hauteur, type). Accueil FR inchangé (même md5), Accueil EN avec l'aperçu Relanceo en anglais (QF-01). PNG de 56 à 75 Ko, rendus par `render.mjs --public`. | `src/site/metadata.ts`, `src/i18n/dictionaries.ts`, `public/og/`, `docs/directions/og/` |
+| Article | `opengraph-image.tsx` + `generateImageMetadata` (une image, `alt` par article : modèle FR ou EN selon `postLocale`, titre coupé à 70 caractères sur un mot dans l'alt seulement). Gabarit des maquettes `og-article-*.png` ; titre coupé ici sur un mot avec « … » (mesure par les chasses de la police, `src/lib/font-metrics.ts`) plutôt que par `lineClamp`, qui coupe au milieu d'un mot et casse `text-wrap: balance` dans Satori. Espace insécable avant « : ; ! ? » en français. Couverture : https sur un hôte nommé (ni `localhost` ni IP), extension absente ou lisible, 4 s et 5 Mo au plus contrôlés en flux (lecture annulée au-delà, même sans `content-length`), 3 redirections au plus revérifiées à chaque saut, PNG, JPEG ou GIF reconnus aux octets de tête ; sinon (injoignable, http, WebP, AVIF, redirection refusée, erreur de rendu) gabarit sans couverture. L'alt annonce la couverture sur ces seuls contrôles d'URL, sans la télécharger (la page article n'attend pas la couverture). Article introuvable ou API en erreur : image générique `og-blog-fr.png` (cache 60 s). Route rendue à la demande (`force-dynamic`, lecture `no-store` de la couverture : le cache de données de Next lirait tout le corps avant la limite) et mise en cache par le CDN (`s-maxage=300, stale-while-revalidate=86400`) ; l'article est lu par le cache de données (tags `blogs`, `blog-<id>`). | `src/app/(fr)/blog/[id]/opengraph-image.tsx`, `src/lib/font-metrics.ts`, `src/fonts/og/` |
+| Priorité | Next.js 16.3.6 (`resolve-metadata.js`, `mergeStaticMetadata`) n'applique le fichier que si `generateMetadata` du même segment ne déclare pas `openGraph.images` (ni `twitter.images`) : `shareImage` et ces deux clés sont supprimés de `page.tsx` ; `twitter:image` est complété depuis `og:image` par Next.js. JSON-LD `BlogPosting.image` : couverture, sinon `og-blog-<langue>.png` (l'URL de l'image générée porte un suffixe propre au build). | `src/app/(fr)/blog/[id]/page.tsx` |
+
+Preuves (build de production local, `next start` port 3291, arrêté ensuite) : sur l'API réelle (vide), les 8 pages servent leur `og:image`, `og:image:alt`, `twitter:image` attendus et chaque PNG répond 200 `image/png` ; `/blog/<id inconnu>/opengraph-image-…/og` répond 200 `image/png`, octets identiques à `og-blog-fr.png`. Avec une API simulée (build dédié, forme de `src/lib/api.ts`) : articles FR et EN, avec et sans couverture, titre long, couverture WebP, 404 et http : balises et alt attendus, images 200 `image/png` de 52 à 88 Ko, ouvertes et contrôlées. Build propre refait ensuite sur l'API réelle.
+
+À contrôler au premier article publié : l'aperçu dans le Post Inspector de LinkedIn et le validateur de cartes de X, et le format des couvertures fournies par le workflow n8n (une couverture WebP donne le gabarit sans couverture).
+
+**Mise à jour d'un article déjà partagé (AUDIT L6R-05)** : l'URL de l'image (`…/opengraph-image-…/og?<hash du build>`) ne change pas quand le titre ou la couverture changent. Notre image se régénère (cache CDN de 300 s au plus), mais les réseaux gardent la copie qu'ils ont lue au premier partage. Pour la rafraîchir : LinkedIn Post Inspector (https://www.linkedin.com/post-inspector/, nouvelle inspection de l'URL de l'article), débogueur de partage de Facebook (https://developers.facebook.com/tools/debug/, « Récupérer à nouveau ») ; X n'a plus d'outil public et relit la carte de lui-même après quelques jours. Un fichier de couverture remplacé à URL identique n'apparaît dans notre image qu'à l'expiration du cache CDN.
 

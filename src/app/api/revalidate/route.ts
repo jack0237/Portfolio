@@ -1,5 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { after } from "next/server";
+import { blogUrls, pingIndexNow } from "@/lib/indexnow";
 
 // Revalidation à la demande appelée par portfolio-api après chaque écriture (création, mise à jour,
 // suppression), voir README de l'API, section « Intégration côté site ».
@@ -12,6 +14,11 @@ import { revalidatePath, revalidateTag } from "next/cache";
 // Les tags sont ceux posés par src/lib/api.ts sur les fetch ISR : ils couvrent aussi les pages EN.
 // `{ expire: 0 }` : la prochaine visite relit l'API au lieu de servir la version périmée, pour qu'un
 // article publié ou supprimé soit visible (ou retiré) tout de suite. Le trafic est faible, le coût nul.
+//
+// Collection `blogs` en production Vercel seulement : ping IndexNow (src/lib/indexnow.ts, SEO.md 6.8,
+// https://www.indexnow.org/documentation) après la revalidation, dans `after()` : il part une fois la réponse
+// envoyée et ne peut ni la retarder ni la changer. Jamais en local ni en préversion (VERCEL_ENV absent ou
+// "preview").
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -74,6 +81,11 @@ export async function POST(request: Request) {
   const allTags = Array.from(new Set([collection, ...tags]));
   for (const tag of allTags) revalidateTag(tag, { expire: 0 });
   for (const path of paths) revalidatePath(path);
+
+  if (collection === "blogs" && process.env.VERCEL_ENV === "production") {
+    const urlList = blogUrls(id as string | undefined);
+    after(() => pingIndexNow(urlList));
+  }
 
   return json(200, { revalidated: true, tags: allTags, paths, now: Date.now() });
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getDictionary } from "@/i18n/dictionaries";
-import { blogCoverUrl, getBlogPost, postDateISO, postLocale, postUpdatedISO, type BlogPost as Post } from "@/lib/api";
+import { blogCoverUrl, getBlogPost, postDateISO, postLocale, postUpdatedISO } from "@/lib/api";
 import { SITE_URL, localePath } from "@/lib/site";
 import { ArticlePage } from "@/site/blog/ArticlePage";
 import { JsonLd, PERSON_REF, breadcrumbList } from "@/site/components/JsonLd";
@@ -22,17 +22,6 @@ type Props = { params: Promise<{ id: string }> };
 
 const loadPost = cache(async (id: string) => getBlogPost(id));
 
-/**
- * Image de partage : couverture de l'article si c'est une vraie image (texte alternatif : le titre, faute de
- * description de l'image), sinon l'image de partage du site avec son propre texte alternatif.
- */
-function shareImage(post: Post): { url: string; width?: number; height?: number; alt: string } {
-  const cover = blogCoverUrl(post.image);
-  const locale = postLocale(post);
-  return cover
-    ? { url: cover, alt: post.title }
-    : { url: `/og/og-home-${locale}.png`, width: 1200, height: 630, alt: getDictionary(locale).meta.ogAlt };
-}
 
 /**
  * Début du texte courant sans Markdown, coupé proprement vers 155 caractères (SEO 2.2). Les lignes de titre
@@ -61,7 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = describe(post.content);
   const published = postDateISO(post);
   const modified = postUpdatedISO(post);
-  const image = shareImage(post);
+  // Image de partage : opengraph-image.tsx (og:image et, par complétion de Next.js, twitter:image). Ne pas
+  // déclarer `images` ici : Next.js garderait ces valeurs et ignorerait le fichier.
   return {
     title: post.title,
     description,
@@ -77,14 +67,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [`${SITE_URL}/`],
       tags: post.tags,
       locale: postLocale(post) === "fr" ? "fr_FR" : "en_US",
-      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       creator: "@Jason_0237",
       title: post.title,
       description,
-      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }
@@ -105,7 +93,9 @@ export default async function Page({ params }: Props) {
     // Person en ligne, pas seulement son `@id` : Google lit `author.name` dans ce bloc (AUDIT SEO-02).
     author: PERSON_REF,
     publisher: PERSON_REF,
-    image: new URL(shareImage(post).url, SITE_URL).toString(),
+    // Couverture si c'est une vraie image, sinon l'image de partage du blog (l'URL de l'image générée par
+    // opengraph-image.tsx porte un suffixe propre au build, elle n'est connue que des métadonnées).
+    image: blogCoverUrl(post.image) ?? `${SITE_URL}/og/og-blog-${postLocale(post)}.png`,
     inLanguage: postLocale(post),
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,

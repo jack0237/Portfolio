@@ -1,19 +1,32 @@
 <!DOCTYPE html>
 <!--
-  Source des images OG de l'Accueil (DESIGN.md §9, asset n° 4), charte « Jaune signal » et logo « Bloc ».
-  Paramètres : ?lang=fr|en ; ?cadre=accueil (par défaut : capture n° 1, hero de relanceo.cloud)
-  ou ?cadre=tableau (variante sans le bouton « Créer un compte gratuit », aperçu du tableau de bord seul).
+  Source des images de partage (Open Graph, 1200 × 630), charte « Jaune signal » et logo « Bloc ».
+  Accueil : DESIGN.md §9, asset n° 4 (variante « tableau » validée le 2026-12-08).
+  Pages et articles : lot 6 (SEO.md P1-6, AUDIT QF-01), validés par l'utilisateur le 2026-12-09 ;
+  CV : « EDGD Conseil » retiré à sa demande (intitulé du poste et dates gardés).
+
+  Paramètres :
+    ?page=home|projects|resume|blog|article   (défaut : home)
+    &lang=fr|en
+    home    : &cadre=accueil (capture n° 1, hero de relanceo.cloud) ou &cadre=tableau (aperçu du tableau de bord).
+              En anglais, le cadre « tableau » est redessiné en HTML avec ses textes en anglais (QF-01) ;
+              &cadre=tableau-html force ce redessin en français (contrôle de fidélité à la capture).
+    article : &title=<titre>  &cover=<url ou chemin d'image, ou « exemple »> (facultatif). Sans couverture :
+              titre seul pleine largeur ; avec couverture : titre à gauche, couverture 16:9 sur la plaque à droite.
+              Gabarit limité au flexbox et aux propriétés gérées par Satori (next/og) : il sert de modèle à
+              l'implémentation dynamique.
   Régénérer : node docs/directions/og/render.mjs (serveur inutile, rendu en file://).
 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>OG Accueil</title>
+<title>OG</title>
 <style>
   @font-face { font-family: "Bricolage"; src: url("../../../src/fonts/bricolage-grotesque-700-latin.woff2") format("woff2"); font-weight: 700; }
   @font-face { font-family: "Mona"; src: url("../../../src/fonts/mona-sans-var-latin.woff2") format("woff2"); font-weight: 200 900; }
   :root {
-    --brand: #ffd43b; --brand-pale: #fff3c4; --ink: #16140f;
+    --brand: #ffd43b; --brand-pale: #fff3c4; --ink: #16140f; --paper: #f7f5ee;
+    --surface: #ffffff; --text-2: #57534a; --line: #d9d3c2;
     --m: 64px;            /* marges ≥ 64 px */
     --col-gap: 40px;
     --text-w: 400px;
@@ -27,6 +40,9 @@
     font-family: "Mona", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+  [hidden] { display: none !important; }
+
+  /* ---------- Colonne de texte (Accueil et pages) ---------- */
   .texte {
     position: absolute;
     left: var(--m); top: var(--m); bottom: var(--m);
@@ -38,15 +54,18 @@
   .nom { font-family: "Bricolage"; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.01em; }
   .metier { margin-top: 20px; font-weight: 600; font-size: 30px; line-height: 1.25; }
   .url { font-weight: 600; font-size: 26px; line-height: 1; }
-  .plaque {
+  /* Pages : le titre de la page prend la place du nom, l'accroche celle du métier. */
+  .titre { font-family: "Bricolage"; font-weight: 700; font-size: 96px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+  .accroche { margin-top: 24px; font-weight: 600; font-size: 30px; line-height: 1.25; text-wrap: balance; }
+
+  /* ---------- Plaque et capture (Accueil) ---------- */
+  .droite {
     position: absolute;
     right: var(--m);
     top: 50%; transform: translateY(-50%);
     left: calc(var(--m) + var(--text-w) + var(--col-gap));
-    padding: 24px;
-    background: var(--brand-pale);
-    border-radius: 6px;
   }
+  .plaque { padding: 24px; background: var(--brand-pale); border-radius: 6px; }
   .capture {
     position: relative;
     overflow: hidden;
@@ -67,29 +86,268 @@
      (« Gratuit », « Compte gratuit ») et la ligne « 100 % gratuit, sans carte bancaire ». */
   .capture[data-cadre="accueil"] { --cx: 290; --cy: 215; --cw: 2220; --ch: 740; }
   /* Variante : aperçu du tableau de bord seul (même cadre que l'asset n° 2), aucune mention de gratuité. */
-  .capture[data-cadre="tableau"] { --cx: 1560; --cy: 320; --cw: 960; --ch: 620; }
+  .capture[data-cadre="tableau"], .capture[data-cadre="html"] { --cx: 1560; --cy: 320; --cw: 960; --ch: 620; }
+
+  /* ---------- QF-01 : aperçu du tableau de bord de Relanceo redessiné en HTML ----------
+     Reprise de relanceo/apps/landing (index.html .landing-hero-visual, styles.css .mock-*), même géométrie
+     que la capture : fenêtre de 480 × 310 px CSS (la capture est en 2x), mise à l'échelle de la plaque.
+     Polices de Relanceo : Inter et Space Grotesk (OFL), installées sur la machine de rendu. */
+  .rl {
+    position: absolute; left: 0; top: 0;
+    width: 480px; height: 310px;
+    transform-origin: 0 0;
+    background: #f7f5f1;
+    font-family: "Inter", sans-serif; line-height: 1.5; color: #0b211f;
+    -webkit-font-smoothing: auto;
+  }
+  .rl .mock-window {
+    position: absolute; left: 33px; top: 24px;
+    width: 416px;
+    background: #fff; border: 1px solid #e1ded7; border-radius: 12px;
+    box-shadow: 0 12px 32px -16px rgba(11, 33, 31, 0.25);
+    padding: 1.1rem 1.25rem 1.4rem;
+  }
+  .rl .mock-window-head { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+  .rl .mock-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #e1ded7; display: inline-block; }
+  .rl .mock-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+  .rl .mock-stat { display: flex; flex-direction: column; gap: 0.2rem; background: #e4f0ee; border-radius: 8px; padding: 0.6rem 0.5rem; }
+  .rl .mock-stat-label { font-size: 0.62rem; color: #5b6664; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rl .mock-stat-value { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; font-size: 0.95rem; font-variant-numeric: tabular-nums; color: #0a403c; }
+  .rl .mock-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 0.5rem 0; border-top: 1px solid #e1ded7; }
+  .rl .mock-chip { font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; }
+  .rl .mock-chip-retard { background: #fbeae8; color: #c93e3e; }
+  .rl .mock-chip-payee { background: #e8f5f1; color: #1f8a6f; }
+  .rl .mock-caption { margin: 0.75rem 0 0; font-size: 0.7rem; color: #5b6664; text-align: center; }
+
+  /* ---------- Carte blanche des pages (même carte que RelanceoCard : bordure encre 2 px, rayon 8) ---------- */
+  .carte {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 28px 32px;
+  }
+  .carte h2 { font-family: "Bricolage"; font-weight: 700; font-size: 30px; line-height: 1.1; }
+  .pastille {
+    display: inline-block; flex: none;
+    background: var(--brand); color: var(--ink);
+    font-weight: 600; font-size: 20px; line-height: 1;
+    padding: 8px 12px; border-radius: 4px;
+    white-space: nowrap;
+  }
+  /* Projets : lignes à filets, nom + statut en pastille (comme « Autres projets ») */
+  .lignes { list-style: none; }
+  .lignes li {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
+  }
+  .lignes li:first-child { border-top: 0; padding-top: 4px; }
+  .lignes li:last-child { padding-bottom: 4px; }
+  .lignes .projet { font-family: "Bricolage"; font-weight: 700; font-size: 26px; line-height: 1.1; white-space: nowrap; }
+  /* L6Q-01 : pastilles des projets en 18 px (toutes, FR et EN) pour que « Internal testing on Google Play »
+     tienne avec « Mass Gain Tracker » dans la carte ; les 5 pastilles restent alignées sur la marge droite. */
+  .lignes .pastille { font-size: 18px; }
+  /* CV : postes en lignes à filets, intitulé puis organisme et dates */
+  .cv h2 + .postes { margin-top: 10px; }
+  .postes { list-style: none; }
+  .postes li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .postes li:first-child { border-top: 0; }
+  .postes .poste { font-weight: 600; font-size: 24px; line-height: 1.25; }
+  .postes .ou { margin-top: 4px; font-size: 20px; line-height: 1.3; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .cv .postes + h2 { margin-top: 18px; }
+  /* Blog : le procédé, en pastilles d'étapes avec flèches (comme Automations.tsx) */
+  .blog .phrase { margin-top: 14px; font-size: 23px; line-height: 1.45; text-wrap: pretty; }
+  .etapes { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .etapes .pastille { font-size: 23px; padding: 10px 14px; }
+  .fleche { width: 22px; height: 14px; flex: none; }
+
+  /* ---------- Article ---------- */
+  .article {
+    position: absolute; inset: var(--m);
+    display: flex; flex-direction: column;
+  }
+  .article .haut { display: flex; align-items: center; justify-content: space-between; }
+  .article .rubrique { background: var(--ink); color: var(--brand); font-weight: 600; font-size: 22px; line-height: 1; padding: 10px 14px; border-radius: 4px; }
+  .article .t { margin-top: auto; margin-bottom: auto; font-family: "Bricolage"; font-weight: 700; letter-spacing: -0.01em;
+    display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance; }
+  .article .bas { display: flex; align-items: baseline; gap: 28px; font-weight: 600; font-size: 26px; line-height: 1; }
+  /* Sans couverture : titre pleine largeur (max 3 lignes). */
+  .article[data-cover="non"] .t { max-width: 1000px; -webkit-line-clamp: 3; line-clamp: 3; }
+  /* Avec couverture : titre dans la colonne gauche (max 5 lignes), couverture à droite. */
+  .article[data-cover="oui"] { right: auto; width: 440px; }
+  .article[data-cover="oui"] .t { -webkit-line-clamp: 5; line-clamp: 5; }
+  .article[data-cover="oui"] .haut { justify-content: flex-start; gap: 20px; }
+  .article[data-cover="oui"] .bas { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .couverture-plaque { position: absolute; right: var(--m); top: 50%; transform: translateY(-50%); width: 592px; }
+  .couverture { width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; background: var(--paper); }
+  .couverture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .couverture .exemple { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-2); font-size: 22px; font-weight: 600; background: repeating-linear-gradient(135deg, #efece2 0 18px, #e7e3d6 18px 36px); }
 </style>
 </head>
 <body>
-  <div class="texte">
+  <!-- Accueil et pages : colonne de texte -->
+  <div class="texte" id="texte">
     <img class="logo" src="../logo/kit/logo/jack0237-logo.svg" alt="Jack0237">
-    <div class="bloc">
+    <div class="bloc" id="bloc-home">
       <p class="nom">Wilfried NGUEGUIM</p>
       <p class="metier" id="metier">Dev full-stack &amp; automatisation IA</p>
     </div>
-    <p class="url">jack0237.com</p>
+    <div class="bloc" id="bloc-page" hidden>
+      <p class="titre" id="titre"></p>
+      <p class="accroche" id="accroche"></p>
+    </div>
+    <p class="url" id="url">jack0237.com</p>
   </div>
-  <div class="plaque">
-    <div class="capture" id="capture" data-cadre="accueil">
-      <img src="../../assets-staging/relanceo-accueil-2880x1800-2026-12-05.png" alt="">
+
+  <!-- Accueil : plaque + capture -->
+  <div class="droite" id="droite-home">
+    <div class="plaque">
+      <div class="capture" id="capture" data-cadre="accueil">
+        <img id="capture-img" src="../../assets-staging/relanceo-accueil-2880x1800-2026-12-05.png" alt="">
+        <div class="rl" id="rl" hidden>
+          <div class="mock-window">
+            <div class="mock-window-head"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+            <div class="mock-stat-grid">
+              <div class="mock-stat"><span class="mock-stat-label" data-rl="s1"></span><span class="mock-stat-value" data-rl="v1"></span></div>
+              <div class="mock-stat"><span class="mock-stat-label" data-rl="s2"></span><span class="mock-stat-value">2</span></div>
+              <div class="mock-stat"><span class="mock-stat-label" data-rl="s3"></span><span class="mock-stat-value" data-rl="v3"></span></div>
+            </div>
+            <div class="mock-row"><span>Cabinet Rivière Conseil</span><span class="mock-chip mock-chip-retard" data-rl="c1"></span></div>
+            <div class="mock-row"><span>Atelier Bois &amp; Sens</span><span class="mock-chip mock-chip-payee" data-rl="c2"></span></div>
+            <p class="mock-caption" data-rl="cap"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- Pages : carte blanche -->
+  <div class="droite" id="droite-page" hidden>
+    <div class="carte" id="carte"></div>
+  </div>
+
+  <!-- Article -->
+  <div class="article" id="article" data-cover="non" hidden>
+    <div class="haut">
+      <img class="logo" src="../logo/kit/logo/jack0237-logo.svg" alt="Jack0237">
+      <span class="rubrique">Blog</span>
+    </div>
+    <p class="t" id="article-titre"></p>
+    <p class="bas"><span>Wilfried NGUEGUIM</span><span>jack0237.com/blog</span></p>
+  </div>
+  <div class="couverture-plaque plaque" id="couverture" hidden>
+    <div class="couverture" id="couverture-cadre"></div>
+  </div>
+
 <script>
   const q = new URLSearchParams(location.search);
   const lang = q.get("lang") === "en" ? "en" : "fr";
+  const page = q.get("page") || "home";
   document.documentElement.lang = lang;
-  if (lang === "en") document.getElementById("metier").textContent = "Full-stack & AI automation developer";
-  document.getElementById("capture").dataset.cadre = q.get("cadre") === "tableau" ? "tableau" : "accueil";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const fleche = '<svg class="fleche" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h19M13 1l6 6-6 6" fill="none" stroke="#16140f" stroke-width="2.4"/></svg>';
+
+  /* Textes : repris de src/i18n/dictionaries.ts (titres de page, statuts, postes, étapes, intro du blog) ;
+     accroches = fin du title SEO validé (SEO.md 6.3, CONTENT.md). Textes nouveaux marqués « à valider ». */
+  const T = {
+    fr: {
+      metier: "Dev full-stack & automatisation IA",
+      rl: { s1: "Total impayé", v1: "4 115,50 €", s2: "Factures en retard", s3: "Retard moyen", v3: "12 j",
+            c1: "en retard", c2: "payée", cap: "Exemple illustratif" },
+      projects: { titre: "Projets", accroche: "Relanceo et automatisations n8n", url: "jack0237.com/projects",
+        lignes: [["Relanceo", "SaaS, en production"], ["Manga Recap Studio", "En service, accès privé"],
+                 ["Mass Gain Tracker", "Test interne Google Play"], ["Kibleo", "En production, pilote"],
+                 ["Pacy Gaming Studio", "En développement"]] },
+      resume: { titre: "CV", accroche: "Wilfried NGUEGUIM, développeur full-stack", url: "jack0237.com/resume",
+        exp: "Expérience", form: "Formation",
+        postes: [["Développeur IT automatisation, alternance", "Depuis juillet 2025"],
+                 ["Produits et automatisations", "Relanceo · Depuis septembre 2026"]],
+        formation: [["Master Développement Full stack", "Sup de Vinci, Nantes (alternance) · Depuis septembre 2025"]] },
+      blog: { titre: "Blog", accroche: "Automatisation n8n, IA et développement web", url: "jack0237.com/blog",
+        nom: "Blog automatique",
+        phrase: "Je donne un sujet à un bot, Gemini rédige, un workflow n8n publie, sans relecture de ma part.",
+        etapes: ["Telegram", "Gemini", "API", "Lien"] },
+      exempleCouverture: "Couverture de l'article (exemple)",
+    },
+    en: {
+      metier: "Full-stack & AI automation developer",
+      /* QF-01, textes nouveaux à valider */
+      rl: { s1: "Total unpaid", v1: "€4,115.50", s2: "Overdue invoices", s3: "Average delay", v3: "12 days",
+            c1: "overdue", c2: "paid", cap: "Illustrative example" },
+      projects: { titre: "Projects", accroche: "Relanceo and n8n automations", url: "jack0237.com/en/projects",
+        lignes: [["Relanceo", "SaaS, live"], ["Manga Recap Studio", "In use, private access"],
+                 ["Mass Gain Tracker", "Internal testing on Google Play"], ["Kibleo", "Live, pilot phase"],
+                 ["Pacy Gaming Studio", "In development"]] },
+      resume: { titre: "Resume", accroche: "Wilfried NGUEGUIM, full-stack developer", url: "jack0237.com/en/resume",
+        exp: "Experience", form: "Education",
+        postes: [["IT automation developer, work-study", "Since July 2025"],
+                 ["Products and automations", "Relanceo · Since September 2026"]],
+        formation: [["Master's in Full-stack Development", "Sup de Vinci, Nantes (work-study) · Since September 2025"]] },
+      blog: { titre: "Blog", accroche: "n8n automation, AI and web development", url: "jack0237.com/en/blog",
+        nom: "Self-publishing blog",
+        phrase: "I give a topic to a bot, Gemini writes it, an n8n workflow publishes it, with no review on my side.",
+        etapes: ["Telegram", "Gemini", "API", "Link"] },
+      exempleCouverture: "Article cover (example)",
+    },
+  }[lang];
+
+  if (page === "home") {
+    $("metier").textContent = T.metier;
+    const cadre = q.get("cadre");
+    // Anglais : la capture (en français) est remplacée par le redessin HTML aux textes anglais (QF-01).
+    const html = cadre === "tableau-html" || (cadre === "tableau" && lang === "en");
+    $("capture").dataset.cadre = html ? "html" : cadre === "tableau" ? "tableau" : "accueil";
+    if (html) {
+      $("capture-img").hidden = true;
+      $("rl").hidden = false;
+      for (const el of document.querySelectorAll("[data-rl]")) el.textContent = T.rl[el.dataset.rl];
+      $("rl").style.transform = `scale(${$("capture").clientWidth / 480})`;
+    }
+  } else if (page === "article") {
+    $("texte").hidden = true; $("droite-home").hidden = true;
+    $("article").hidden = false;
+    // Français : espace insécable avant « : ; ! ? » (règle des dictionnaires), sinon la ponctuation part seule en début de ligne.
+    const brut = q.get("title") || "";
+    const titre = lang === "fr" ? brut.replace(/ ([:;!?])/g, "\u00a0$1") : brut;
+    const cover = q.get("cover");
+    const el = $("article-titre");
+    el.textContent = titre;
+    // Corps du titre selon sa longueur (règle à reprendre telle quelle dans le gabarit next/og).
+    const n = titre.length;
+    if (cover) {
+      $("article").dataset.cover = "oui";
+      el.style.fontSize = (n <= 50 ? 52 : n <= 80 ? 46 : 40) + "px";
+      el.style.lineHeight = "1.08";
+      $("couverture").hidden = false;
+      $("couverture-cadre").innerHTML = cover === "exemple"
+        ? `<div class="exemple">${esc(T.exempleCouverture)}</div>`
+        : `<img src="${esc(cover)}" alt="">`;
+    } else {
+      el.style.fontSize = (n <= 45 ? 80 : n <= 75 ? 68 : 56) + "px";
+      el.style.lineHeight = "1.05";
+    }
+  } else {
+    const P = T[page];
+    $("droite-home").hidden = true; $("bloc-home").hidden = true;
+    $("bloc-page").hidden = false; $("droite-page").hidden = false;
+    $("titre").textContent = P.titre;
+    $("accroche").textContent = P.accroche;
+    $("url").textContent = P.url;
+    const carte = $("carte");
+    carte.classList.add(page === "resume" ? "cv" : page);
+    if (page === "projects") {
+      carte.innerHTML = `<ul class="lignes">${P.lignes.map(([nom, statut]) =>
+        `<li><span class="projet">${esc(nom)}</span><span class="pastille">${esc(statut)}</span></li>`).join("")}</ul>`;
+    } else if (page === "resume") {
+      const liste = (rows) => `<ul class="postes">${rows.map(([p, o]) =>
+        `<li><p class="poste">${esc(p)}</p><p class="ou">${esc(o)}</p></li>`).join("")}</ul>`;
+      carte.innerHTML = `<h2>${esc(P.exp)}</h2>${liste(P.postes)}<h2>${esc(P.form)}</h2>${liste(P.formation)}`;
+    } else if (page === "blog") {
+      carte.innerHTML = `<h2>${esc(P.nom)}</h2><p class="phrase">${esc(P.phrase)}</p>
+        <div class="etapes">${P.etapes.map((e, i) => `<span class="pastille">${esc(e)}</span>${i < P.etapes.length - 1 ? fleche : ""}`).join("")}</div>`;
+    }
+  }
 </script>
 </body>
 </html>

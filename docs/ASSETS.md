@@ -369,9 +369,32 @@ Remplace les lignes favicon des sections « Refonte 2 » et « Lot 1 bis » (tou
 | `public/apple-touch-icon.png` (180) | iOS | idem | carré encre plein (iOS arrondit), J jaune | 1,5 Ko |
 | `public/icon-192.png`, `public/icon-512.png` | manifest | idem | tuile encre arrondie, J jaune | 3,0 / 8,4 Ko |
 | `public/icon-512-maskable.png` | manifest (`purpose: maskable`) | idem | fond encre plein, J jaune dans la zone sûre de 80 % | 3,7 Ko |
-| `public/og/og-home-fr.png`, `public/og/og-home-en.png` | partage social (Accueil, Projets, CV, Blog ; article sans couverture) | **variante « tableau »** rendue par `docs/directions/og/render.mjs` depuis `og-home.html?cadre=tableau` (copies de contrôle `docs/directions/og/og-home-{fr,en}-variante-tableau.png`, identiques octet pour octet) ; capture : `docs/assets-staging/relanceo-accueil-2880x1800-2026-12-05.png`, fenêtre x 1560, y 320, 960 × 620 (même cadre que l'asset n° 2) | 1200 × 630, fond jaune, logo encre, « Wilfried NGUEGUIM », métier FR ou EN, « jack0237.com », aperçu du tableau de bord Relanceo (« Exemple illustratif ») sur plaque jaune pâle bordée d'encre ; aucune mention de gratuité ni bouton « Créer un compte gratuit » | 61,7 / 61,9 Ko |
+| `public/og/og-home-fr.png`, `public/og/og-home-en.png` | partage social de l'Accueil (jusqu'au 2026-12-09 aussi Projets, CV, Blog et articles : voir « Lot 6 B » plus bas) | **variante « tableau »** rendue par `docs/directions/og/render.mjs` depuis `og-home.html?cadre=tableau` (copies de contrôle `docs/directions/og/og-home-{fr,en}-variante-tableau.png`, identiques octet pour octet) ; capture : `docs/assets-staging/relanceo-accueil-2880x1800-2026-12-05.png`, fenêtre x 1560, y 320, 960 × 620 (même cadre que l'asset n° 2) | 1200 × 630, fond jaune, logo encre, « Wilfried NGUEGUIM », métier FR ou EN, « jack0237.com », aperçu du tableau de bord Relanceo (« Exemple illustratif ») sur plaque jaune pâle bordée d'encre ; aucune mention de gratuité ni bouton « Créer un compte gratuit » | 61,7 / 61,9 Ko |
 
 - Variante validée par l'utilisateur le 2026-12-08 (QA QL-03). L'aperçu du tableau de bord reste en français sur la carte EN (« Total impayé », « en retard ») : c'est l'interface réelle de Relanceo, accepté avec la variante.
 - `render.mjs` écrit désormais la variante « tableau » dans `public/og/` ; l'ancien cadre « accueil » (hero de relanceo.cloud avec « Créer un compte gratuit ») n'est plus produit qu'en aperçu (`docs/directions/og/og-home-{fr,en}-variante-accueil.png`).
 - Avatars (non servis par le site) : `docs/directions/logo/kit/social/avatar-400.png` et `avatar-encre-400.png`.
+
+## Lot 6 B : images de partage par page et image d'article (2026-12-09, `frontend-developer`)
+
+Proposition du `design-director` validée par l'utilisateur le 2026-12-09 (`docs/directions/og/planche.png`), avec une modification : « EDGD Conseil » retiré de l'image du CV (FR et EN), intitulé du poste et dates gardés. Création pour le site, propriété de l'utilisateur. Attribution : non. Source unique : `docs/directions/og/og-home.html` (`?page=home|projects|resume|blog|article&lang=fr|en`), rendu par `node docs/directions/og/render.mjs --public` (Chrome headless). Textes alternatifs : `docs/CONTENT.md` §10.
+
+| Fichier | Page | Contenu | Poids |
+|---|---|---|---|
+| `public/og/og-home-fr.png` | Accueil FR | inchangé (md5 `43a5ddb8bf9af97d3f3ef9467f0486ad`, identique à `docs/directions/og/og-home-fr-variante-tableau.png`) | 61,7 Ko |
+| `public/og/og-home-en.png` | Accueil EN | aperçu du tableau de bord Relanceo redessiné en HTML avec ses textes en anglais (AUDIT QF-01) ; polices Inter et Space Grotesk (OFL 1.1, celles de Relanceo) installées sur la machine de rendu | 57,0 Ko |
+| `public/og/og-projects-{fr,en}.png` | Projets | titre « Projets » / « Projects », accroche, carte blanche bordée d'encre : 5 projets et leur statut en pastilles | 67,8 / 67,9 Ko (pastilles en 18 px depuis L6Q-01) |
+| `public/og/og-resume-{fr,en}.png` | CV | titre « CV » / « Resume », accroche, carte : 2 expériences (intitulé et dates, sans « EDGD Conseil ») et la formation | 70,6 / 74,1 Ko |
+| `public/og/og-blog-{fr,en}.png` | Blog (et repli des articles introuvables, version FR) | titre « Blog », accroche, carte « Blog automatique » avec les étapes Telegram, Gemini, API, Lien | 55,6 / 56,5 Ko |
+| image générée `/blog/<id>/opengraph-image-…/og` | article | `src/app/(fr)/blog/[id]/opengraph-image.tsx` (next/og), gabarit « article » de `og-home.html` : logo, pastille « Blog », titre de l'article (Bricolage 700, corps selon la longueur, 3 lignes sans couverture ou 5 avec, coupé sur un mot avec « … »), « Wilfried NGUEGUIM » et « jack0237.com/blog » ; couverture de l'article (https, PNG, JPEG ou GIF) sur plaque jaune pâle si elle se charge | 50 à 90 Ko mesurés |
+
+Polices embarquées dans l'image d'article (next/og ne lit que ttf, otf et woff ; le woff2 du site ne convient pas), fichiers **non modifiés** :
+
+| Fichier | Rôle | Source | Licence | Poids |
+|---|---|---|---|---|
+| `src/fonts/og/BricolageGrotesque-Bold.ttf` | titre, logo exclu (le logo est en tracés, `src/site/components/Logo.tsx`) | copie de `docs/directions/v2-couleur/fonts/BricolageGrotesque-Bold.ttf` (même source que le woff2 du site) | SIL OFL 1.1, sans nom réservé (`src/fonts/og/OFL-bricolage-grotesque.txt`) | 89 Ko |
+| `src/fonts/og/MonaSans-SemiBold.ttf` | texte courant (pastille, auteur, adresse), graisse 600 comme sur le site | instance statique officielle de github/mona-sans, version v2.0.27 (`fonts/static/ttf/MonaSans-SemiBold.ttf`, sha256 `67636cd7…211811f2`), téléchargée le 2026-12-09 | SIL OFL 1.1, nom réservé « Mona » (`src/fonts/og/OFL-mona-sans.txt`, licence de cette version) : fichier servi tel quel, ni sous-ensemble ni instance faite par nous | 140 Ko |
+
+- Les polices ne sont lues que par la route d'image (serveur), jamais envoyées au navigateur.
+- Couverture WebP ou AVIF (non lues par next/og) : gabarit sans couverture.
 
