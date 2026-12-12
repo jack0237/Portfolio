@@ -2,7 +2,7 @@ import Markdown, { type Components, type UrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 // Corps Markdown d'un article (DESIGN.md 8, Article), rendu côté serveur par react-markdown + GFM.
-// Le contenu vient d'un LLM publié sans relecture : il est traité comme non fiable.
+// Le contenu vient d'un LLM (validé sur Telegram, mais sans relecture ligne à ligne) : il est traité comme non fiable.
 // - Aucun HTML brut interprété : `skipHtml` retire les balises du Markdown (pas de rehype-raw).
 // - URL filtrées par `safeUrl` : images en https seulement ; liens en https, http, mailto ou chemins
 //   relatifs du site ; tout le reste (javascript:, data:, `//hôte`, `/\hôte`…) est retiré.
