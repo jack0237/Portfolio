@@ -680,7 +680,7 @@ Mise à jour du 2026-12-08 : la mention « rédigés avec Gemini et publiés par
 | Élément | Balise | FR | EN |
 |---|---|---|---|
 | Titre de page | **H1** | Blog | Blog |
-| Intro | `p` | Des articles sur l'automatisation, l'IA et le développement web. Je donne un sujet à un bot, Gemini rédige, un workflow n8n publie, sans relecture de ma part. | Articles on automation, AI and web development. I give a topic to a bot, Gemini writes it, an n8n workflow publishes it, with no review on my side. |
+| Intro | `p` | Des articles sur l'automatisation, l'IA et le développement web. Je donne un sujet à un bot, Gemini rédige, je lis l'aperçu et je valide, puis un workflow n8n publie. | Articles on automation, AI and web development. I give a topic to a bot, Gemini writes it, I read the preview and approve it, then an n8n workflow publishes it. |
 
 Même mécanisme que la carte « Blog automatique » de la page Projets (§6.4) : pas de contradiction. Si l'API reste vide, la bande décrit quand même le fonctionnement, ce qui reste vrai.
 
@@ -728,7 +728,7 @@ Méta sur une ligne (exemple de forme) : « 5 déc. 2026 · 5 min de lecture · 
 
 | Élément | Balise | FR | EN |
 |---|---|---|---|
-| Note de production | `p` 15 gris | Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié automatiquement, sans relecture. | This article was written by Gemini from a topic I gave, then published automatically, with no review. |
+| Note de production | `p` 15 gris | Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié par un workflow après ma validation. | This article was written by Gemini from a topic I gave, then published by a workflow once I approved it. |
 | Lien de retour | `a` | ← Tout le blog | ← All posts |
 | Lien vers le procédé | `a` | Voir comment fonctionne le blog automatique | See how the self-publishing blog works |
 
@@ -757,7 +757,7 @@ Recommandation : garder la 404 générique (une seule page à maintenir, lot 5) 
 - Langue : **non déterminée par le workflow**. Le prompt système est en français (« Tu es un Creative Developer cyberpunk nommé Jack »), le jargon en anglais, l'exemple de sujet de la note de setup en français, et **aucun champ `lang` n'est envoyé** (le JSON n'écrit que `title`, `eyebrow`, `content`, `tags`, `readTime`, `date`, `image`). La langue de sortie suit donc le sujet donné au bot. L'affirmation de `SEO.md` 2.6 (« en anglais aujourd'hui ») vient de l'ancien article de test, pas d'une règle. Conséquence dans le code : `lang` absent est traité comme `en` (`BlogPost.js`, `BlogSection.tsx`), donc un article rédigé en français serait étiqueté « en anglais » et aurait `lang="en"`.
 - Recommandation : que le workflow écrive `lang` et un titre en casse normale (prompt à modifier, hors de ma portée), ou que le site détecte la langue. Tant que ce n'est pas fait, le badge de langue peut être faux.
 
-**(b) Dire que le blog est publié sans relecture.** Oui, une fois, sobrement : la page Projets le dit déjà (carte « Blog automatique », §6.4, décision du BRIEF), donc la liste et l'article ne doivent pas dire moins. Retenu : une phrase dans la bande de la liste (8.2) et une note de 15 px en fin d'article (8.5), parce qu'un article ouvert depuis un lien direct ne passe jamais par la liste. Pas de bandeau, pas d'avertissement en tête d'article.
+**(b) Dire que le blog est publié sans relecture.** *Mise à jour du 2026-12-12 : le workflow demande désormais une validation sur Telegram (boutons Publier / Refuser) avant toute publication ; les textes de la bande, de la note de fin d'article et des cartes Projets le disent.* Oui, une fois, sobrement : la page Projets le dit déjà (carte « Blog automatique », §6.4, décision du BRIEF), donc la liste et l'article ne doivent pas dire moins. Retenu : une phrase dans la bande de la liste (8.2) et une note de 15 px en fin d'article (8.5), parce qu'un article ouvert depuis un lien direct ne passe jamais par la liste. Pas de bandeau, pas d'avertissement en tête d'article.
 
 **(c) L'export du workflow écrit-il encore dans Firestore ?** **Confirmé.** Le nœud `Firestore Create` (`n8n-nodes-base.googleFirebase`, `operation: create`, `collection: blogs`, `documentId: Date.now()`) écrit dans Firestore ; il n'y a aucun appel à `api.jack0237.com`. Le fichier du vault est donc périmé ou antérieur à la migration (Firebase abandonné le 2026-09-27, BRIEF) ; le texte du site (« l'enregistre via l'API du site ») décrit le workflow réellement déployé, que je n'ai pas pu lire. Autres écarts de l'export : `date` en anglais majuscules (« 26 MAY 2026 »), `image` fixé à `blogImg1`, pas de `publishedAt` (le site retombe sur l'identifiant `Date.now()`). Rien n'a été modifié.
 

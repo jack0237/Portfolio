@@ -147,9 +147,9 @@ const fr = {
             name: "Blog automatique",
             stack: "n8n, Gemini, Telegram, API du site",
             description:
-              "J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le workflow l'enregistre dans la base du site, le blog l'affiche, et le bot me renvoie le lien.",
+              "J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le bot m'envoie l'aperçu, et je valide ou refuse. Une fois validé, le workflow l'enregistre dans la base du site et le bot me renvoie le lien.",
             note: "Les articles de la section Blog, plus bas, arrivent par ce chemin.",
-            steps: ["Telegram", "Gemini", "API", "Lien"],
+            steps: ["Telegram", "Gemini", "Validation", "API", "Lien"],
             diagramLabel:
               "Message Telegram, rédaction par Gemini, enregistrement via l'API du site, envoi du lien de l'article.",
           },
@@ -285,10 +285,10 @@ const fr = {
           name: "Blog automatique",
           stack: "n8n, Gemini, Telegram, API du site",
           problem: "Publier régulièrement demande de rédiger, mettre en forme et poster à la main.",
-          does: "J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le workflow l'enregistre via l'API du site, le blog l'affiche, et le bot me renvoie le lien.",
+          does: "J'envoie un sujet à un bot Telegram. Gemini rédige l'article, le bot m'envoie l'aperçu, et je valide ou refuse. Une fois validé, le workflow l'enregistre via l'API du site et le bot me renvoie le lien.",
           detail:
             "Le workflow publie en appelant la même API que celle qui alimente ce site. Les articles de la section Blog arrivent par ce chemin.",
-          steps: ["Telegram", "Gemini", "API", "Lien"],
+          steps: ["Telegram", "Gemini", "Validation", "API", "Lien"],
           diagramLabel:
             "Message Telegram, rédaction par Gemini, enregistrement via l'API du site, envoi du lien de l'article.",
         },
@@ -518,7 +518,7 @@ const fr = {
     },
     title: "Blog",
     intro:
-      "Des articles sur l'automatisation, l'IA et le développement web. Je donne un sujet à un bot, Gemini rédige, un workflow n8n publie, sans relecture de ma part.",
+      "Des articles sur l'automatisation, l'IA et le développement web. Je donne un sujet à un bot, Gemini rédige, je lis l'aperçu et je valide, puis un workflow n8n publie.",
     empty: "Aucun article publié pour le moment.",
     minRead: "min de lecture",
     readAria: "Lire l'article :",
@@ -526,7 +526,7 @@ const fr = {
     inLang: { fr: "en français", en: "en anglais" } as Record<Locale, string>,
     /** Lien de retour à la liste (flèche « ← » ajoutée par le composant, masquée aux lecteurs d'écran). */
     back: "Tout le blog",
-    note: "Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié automatiquement, sans relecture.",
+    note: "Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié par un workflow après ma validation.",
     process: "Voir comment fonctionne le blog automatique",
   },
   notFound: {
@@ -615,9 +615,9 @@ const en: Dictionary = {
             name: "Self-publishing blog",
             stack: "n8n, Gemini, Telegram, site API",
             description:
-              "I send a topic to a Telegram bot. Gemini writes the article, the workflow saves it to the site's database, the blog displays it, and the bot replies with the link.",
+              "I send a topic to a Telegram bot. Gemini writes the article, the bot sends me a preview, and I approve or reject it. Once approved, the workflow saves it to the site's database and the bot replies with the link.",
             note: "The posts in the Blog section below come in this way.",
-            steps: ["Telegram", "Gemini", "API", "Link"],
+            steps: ["Telegram", "Gemini", "Approval", "API", "Link"],
             diagramLabel:
               "Telegram message, article written by Gemini, saved through the site API, article link sent back.",
           },
@@ -751,10 +751,10 @@ const en: Dictionary = {
           name: "Self-publishing blog",
           stack: "n8n, Gemini, Telegram, site API",
           problem: "Publishing regularly means writing, formatting and posting by hand.",
-          does: "I send a topic to a Telegram bot. Gemini writes the article, the workflow saves it through the site API, the blog displays it, and the bot replies with the link.",
+          does: "I send a topic to a Telegram bot. Gemini writes the article, the bot sends me a preview, and I approve or reject it. Once approved, the workflow saves it through the site API and the bot replies with the link.",
           detail:
             "The workflow publishes by calling the same API that feeds this site. The posts in the Blog section come in this way.",
-          steps: ["Telegram", "Gemini", "API", "Link"],
+          steps: ["Telegram", "Gemini", "Approval", "API", "Link"],
           diagramLabel:
             "Telegram message, article written by Gemini, saved through the site API, article link sent back.",
         },
@@ -977,13 +977,13 @@ const en: Dictionary = {
     },
     title: "Blog",
     intro:
-      "Articles on automation, AI and web development. I give a topic to a bot, Gemini writes it, an n8n workflow publishes it, with no review on my side.",
+      "Articles on automation, AI and web development. I give a topic to a bot, Gemini writes it, I read the preview and approve it, then an n8n workflow publishes it.",
     empty: "No posts published yet.",
     minRead: "min read",
     readAria: "Read the article:",
     inLang: { fr: "in French", en: "in English" },
     back: "All posts",
-    note: "This article was written by Gemini from a topic I gave, then published automatically, with no review.",
+    note: "This article was written by Gemini from a topic I gave, then published by a workflow once I approved it.",
     process: "See how the self-publishing blog works",
   },
   notFound: {
