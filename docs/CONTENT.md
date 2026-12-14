@@ -734,6 +734,18 @@ Méta sur une ligne (exemple de forme) : « 5 déc. 2026 · 5 min de lecture · 
 
 Le lien du procédé mène à `/projets` (FR) ou `/en/projects` (EN), section « Blog automatique » (§6.4) ; l'ancre exacte dépend de `frontend-developer`. Pas de partage (aucun bouton social à justifier), pas de formulaire de contact, pas de « n'hésitez pas ». Les tags (`#NEURAL`, `#WEB3`) ne sont pas affichés : voir question 6.
 
+#### 8.5 bis Colonne de droite de l'article (2026-12-14, demande de l'utilisateur)
+
+Au bureau (1100 px et plus), une colonne de 300 px à droite du texte, collée en haut de la fenêtre au défilement. Sur mobile et tablette, elle passe sous la fin d'article, sans le sommaire. Libellés dans la langue du cadre ; intertitres, thèmes et titres d'articles dans la langue de leur article.
+
+| Bloc | FR | EN | Contenu |
+|---|---|---|---|
+| Nom de la colonne (`aria-label`) | Autour de l'article | About this article | |
+| Sommaire (bureau seulement, à partir de 2 intertitres) | Sommaire | Contents | Les h2 du corps, liens d'ancre ; la section en cours est marquée par un filet jaune (`aria-current="location"`) |
+| Thèmes | Thèmes | Topics | Les tags de l'article en pastilles jaunes, sans lien |
+| Partage | Partager | Share | LinkedIn ↗, X ↗ (nouvel onglet), bouton « Copier le lien » / « Copy link », qui affiche « Lien copié » / « Link copied » deux secondes |
+| Autres articles | Autres articles | More articles | Les 3 derniers articles sauf celui qu'on lit : titre (lien) et date |
+
 ### 8.6 Article introuvable (vraie 404)
 
 Le code appelle `notFound()` dans `[id]/page.tsx` (identifiant inconnu ou au mauvais format, voir `ID_PATTERN` dans `api.ts`) ; la `generateMetadata` renvoie `title: "404"` et `noindex`. Il affiche aujourd'hui la 404 générique du groupe (`NotFoundPage`), refaite au lot 5.

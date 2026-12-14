@@ -151,7 +151,7 @@ const fr = {
             note: "Les articles de la section Blog, plus bas, arrivent par ce chemin.",
             steps: ["Telegram", "Gemini", "Validation", "API", "Lien"],
             diagramLabel:
-              "Message Telegram, rédaction par Gemini, enregistrement via l'API du site, envoi du lien de l'article.",
+              "Message Telegram, rédaction par Gemini, validation sur Telegram, enregistrement via l'API du site, envoi du lien de l'article.",
           },
           {
             id: "manga",
@@ -290,7 +290,7 @@ const fr = {
             "Le workflow publie en appelant la même API que celle qui alimente ce site. Les articles de la section Blog arrivent par ce chemin.",
           steps: ["Telegram", "Gemini", "Validation", "API", "Lien"],
           diagramLabel:
-            "Message Telegram, rédaction par Gemini, enregistrement via l'API du site, envoi du lien de l'article.",
+            "Message Telegram, rédaction par Gemini, validation sur Telegram, enregistrement via l'API du site, envoi du lien de l'article.",
         },
         {
           id: "manga",
@@ -528,6 +528,16 @@ const fr = {
     back: "Tout le blog",
     note: "Cet article a été rédigé par Gemini à partir d'un sujet que j'ai donné, puis publié par un workflow après ma validation.",
     process: "Voir comment fonctionne le blog automatique",
+    /** Colonne de droite de l'article (bureau ; sous l'article sur mobile, sans le sommaire). */
+    aside: {
+      label: "Autour de l'article",
+      toc: "Sommaire",
+      tags: "Thèmes",
+      share: "Partager",
+      copy: "Copier le lien",
+      copied: "Lien copié",
+      related: "Autres articles",
+    },
   },
   notFound: {
     title: "Page introuvable",
@@ -619,7 +629,7 @@ const en: Dictionary = {
             note: "The posts in the Blog section below come in this way.",
             steps: ["Telegram", "Gemini", "Approval", "API", "Link"],
             diagramLabel:
-              "Telegram message, article written by Gemini, saved through the site API, article link sent back.",
+              "Telegram message, article written by Gemini, approval on Telegram, saved through the site API, article link sent back.",
           },
           {
             id: "manga",
@@ -756,7 +766,7 @@ const en: Dictionary = {
             "The workflow publishes by calling the same API that feeds this site. The posts in the Blog section come in this way.",
           steps: ["Telegram", "Gemini", "Approval", "API", "Link"],
           diagramLabel:
-            "Telegram message, article written by Gemini, saved through the site API, article link sent back.",
+            "Telegram message, article written by Gemini, approval on Telegram, saved through the site API, article link sent back.",
         },
         {
           id: "manga",
@@ -985,6 +995,15 @@ const en: Dictionary = {
     back: "All posts",
     note: "This article was written by Gemini from a topic I gave, then published by a workflow once I approved it.",
     process: "See how the self-publishing blog works",
+    aside: {
+      label: "About this article",
+      toc: "Contents",
+      tags: "Topics",
+      share: "Share",
+      copy: "Copy link",
+      copied: "Link copied",
+      related: "More articles",
+    },
   },
   notFound: {
     title: "Page not found",
