@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getDictionary } from "@/i18n/dictionaries";
-import { blogCoverUrl, getBlogPost, postDateISO, postLocale, postUpdatedISO } from "@/lib/api";
+import { blogCoverUrl, getBlogPost, getLatestPosts, postDateISO, postLocale, postUpdatedISO } from "@/lib/api";
 import { SITE_URL, localePath } from "@/lib/site";
 import { ArticlePage } from "@/site/blog/ArticlePage";
 import { JsonLd, PERSON_REF, breadcrumbList } from "@/site/components/JsonLd";
@@ -113,7 +113,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <ArticlePage locale="fr" post={post} />
+      <ArticlePage locale="fr" post={post} related={await getLatestPosts(4)} />
     </>
   );
 }

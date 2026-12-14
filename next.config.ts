@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
         destination: "https://jack0237.com/blog",
         permanent: true,
       },
+      // Icônes demandées à la racine du sous-domaine (navigateurs, robot favicon de Google) : vers les icônes
+      // du site, pas vers /blog/<fichier> qui n'existe pas.
+      {
+        source: "/:icon(favicon\\.ico|apple-touch-icon\\.png|icon\\.svg|icon-[0-9a-z-]+\\.png)",
+        has: [{ type: "host", value: BLOG_HOST }],
+        destination: "https://jack0237.com/:icon",
+        permanent: true,
+      },
       {
         source: "/:path+",
         has: [{ type: "host", value: BLOG_HOST }],
